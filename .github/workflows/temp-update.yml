@@ -25,16 +25,22 @@ jobs:
           set -eux
           git config user.name "psyche-silent"
           git config user.email "psyche-silent@users.noreply.github.com"
-          git branch -D update-from-archive 2>/dev/null || true
-          git checkout -b update-from-archive
+          git checkout -B update-from-archive
           if [ -d /tmp/pkg/psyche-silent-forge ]; then SRC=/tmp/pkg/psyche-silent-forge; else SRC=/tmp/pkg; fi
           echo "Source dir: $SRC"
           find "$SRC" -type d -name __MACOSX -exec rm -rf {} + 2>/dev/null || true
           find "$SRC" -type f -name "._*" -delete || true
           rsync -a --delete --exclude=.git "$SRC/" ./
           rm -rf psyche-silent-forge
-          python3 skills/psyche-forge/scripts/validate_package.py > /tmp/validate.log 2>&1 || { echo "::error::validate_package.py failed"; while IFS= read -r line; do echo "::error::$line"; done < /tmp/validate.log; exit 1; }
-          python3 -m unittest discover -s skills/psyche-forge/tests -v > /tmp/tests.log 2>&1 || { echo "::error::unit tests failed"; tail -n 40 /tmp/tests.log | while IFS= read -r line; do echo "::error::$line"; done; exit 1; }
+          git status --short
+      - name: Validate updated package
+        run: |
+          set -eux
+          python3 skills/psyche-forge/scripts/validate_package.py
+          python3 -m unittest discover -s skills/psyche-forge/tests -v
+      - name: Commit and push update branch
+        run: |
+          set -eux
           COUNT=$(find . -path ./.git -prune -o -type f -print | wc -l)
           echo "file count=$COUNT"
           test "$COUNT" -eq 37
