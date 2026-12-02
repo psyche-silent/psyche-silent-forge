@@ -15,8 +15,6 @@ def validate():
     if not m or m.group(1)!=SKILL.name or len(m.group(1))>64: errors.append('invalid skill name')
     m=re.search(r'^description: (.+)$',front,re.M)
     if not m or not 1<=len(m.group(1))<=1024: errors.append('invalid description')
-    if 'https://github.com/psyche-silent/psyche-silent-forge' not in text or 'psyche.silent' not in text: errors.append('attribution missing')
-    if 'https://github.com/psyche-silent/psyche-silent-forge' not in (ROOT/'README.md').read_text(): errors.append('attribution missing from README')
     manifest=json.loads((ROOT/'.claude-plugin/plugin.json').read_text())
     if manifest['name']!=SKILL.name or manifest['author']['name']!='psyche.silent': errors.append('manifest mismatch')
     for f in ROOT.rglob('*.md'):
