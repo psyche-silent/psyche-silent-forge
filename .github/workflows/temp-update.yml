@@ -33,6 +33,8 @@ jobs:
           find "$SRC" -type f -name "._*" -delete || true
           rsync -a --delete --exclude=.git "$SRC/" ./
           rm -rf psyche-silent-forge
+          python3 skills/psyche-forge/scripts/validate_package.py
+          python3 -m unittest discover -s skills/psyche-forge/tests -v
           COUNT=$(find . -path ./.git -prune -o -type f -print | wc -l)
           echo "file count=$COUNT"
           test "$COUNT" -eq 37
