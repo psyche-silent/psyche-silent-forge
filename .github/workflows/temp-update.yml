@@ -41,8 +41,12 @@ jobs:
       - name: Commit and push update branch
         run: |
           set -eux
+          echo "::notice::HEAD is $(git rev-parse HEAD) on branch $(git branch --show-current)"
+          echo "::notice::HEAD commit: $(git log -1 --oneline)"
           COUNT=$(find . -path ./.git -prune -o -type f -print | wc -l)
-          echo "file count=$COUNT"
+          echo "::notice::file count is $COUNT"
+          git status --short | while IFS= read -r l; do echo "::notice::status $l"; done
+          find . -path ./.git -prune -o -type f -print | sort | while IFS= read -r l; do echo "::notice::file $l"; done
           test "$COUNT" -eq 37
           test -f README.md
           test -f skills/psyche-forge/SKILL.md
@@ -53,8 +57,7 @@ jobs:
           test ! -e docs/source-inventory.json
           test ! -e psyche-forge-update-ready.zip
           test ! -e .github/workflows/temp-update.yml
-          git status --short
           git add -A
-          git status --short
-          git commit -m "Update skill from Archive zip"
-          git push --force -u origin update-from-archive
+          git status --short | while IFS= read -r l; do echo "::notice::staged $l"; done
+          git commit -m "Update skill from Archive zip" || { echo "::error::git commit failed"; exit 1; }
+          git push --force -u origin update-from-archive || { echo "::error::git push failed"; exit 1; }
