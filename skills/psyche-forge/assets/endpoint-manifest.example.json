@@ -1,0 +1,73 @@
+{
+  "operations": [
+    {
+      "id": "updateProject",
+      "method": "PATCH",
+      "path": "/v1/projects/{id}",
+      "source": "synthetic example; proposed",
+      "consumers": [
+        "project-edit-form"
+      ],
+      "policy": "active project owner in same tenant; version precondition",
+      "dimensions": [
+        {
+          "name": "principal",
+          "values": [
+            "owner",
+            "anonymous",
+            "expired",
+            "other-owner",
+            "cross-tenant"
+          ],
+          "baseline": "owner"
+        },
+        {
+          "name": "displayName",
+          "values": [
+            "valid",
+            "omitted",
+            "null",
+            "empty",
+            "wrong-type",
+            "length-1",
+            "length-80",
+            "length-81"
+          ],
+          "baseline": "valid"
+        },
+        {
+          "name": "version",
+          "values": [
+            "current",
+            "stale"
+          ],
+          "baseline": "current"
+        },
+        {
+          "name": "body",
+          "values": [
+            "valid",
+            "unknown-field",
+            "malformed"
+          ],
+          "baseline": "valid"
+        }
+      ],
+      "oracle": "200 owner + valid body + current version; 401 anonymous/expired; 404 out-of-scope; 409 stale; 422 invalid field; 400 malformed. Resolve precedence for multi-failure cases before executing. Rejected requests do not change DB.",
+      "high_risk": [
+        {
+          "principal": "cross-tenant",
+          "displayName": "valid",
+          "version": "current",
+          "body": "valid"
+        },
+        {
+          "principal": "owner",
+          "displayName": "valid",
+          "version": "stale",
+          "body": "valid"
+        }
+      ]
+    }
+  ]
+}

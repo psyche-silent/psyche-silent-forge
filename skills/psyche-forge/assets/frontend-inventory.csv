@@ -1,0 +1,2 @@
+route,role,theme,state,action_id,control,handler_source,network_operation,classification,expected_ui,expected_server_effect,evidence,status
+/projects,owner,light,loaded,EXAMPLE_EDIT,Edit project,src/example.ts:1,updateProject,proposed,updated project,one committed update,synthetic example,NOT_RUN

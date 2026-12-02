@@ -1,0 +1,10 @@
+{
+  "name": "psyche-forge",
+  "version": "1.0.0",
+  "description": "Evidence-first engineering, frontend-to-backend contracts, anti-template design and scoped release review.",
+  "author": {
+    "name": "psyche.silent",
+    "url": "https://github.com/psyche-silent"
+  },
+  "license": "MIT"
+}

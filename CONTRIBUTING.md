@@ -1,0 +1,2 @@
+# Contributing
+Keep changes small, evidence-based and scoped. Add tests for script changes. Preserve legacy IDs and change interpretation through explicit versioned overrides. Document source, licence and limitations; never submit proprietary skills, secrets, private logs or copied unlicensed code. Run package validation and unit tests locally. Do not add auto-install, remote execution, broad permissions or mandatory production operations. Maintainer reviews contributions before release.

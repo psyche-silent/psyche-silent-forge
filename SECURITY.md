@@ -1,0 +1,2 @@
+# Security policy
+Do not post real secrets, private data, access tokens or exploit details from third-party systems in public issues. Report issues privately to the maintainer through an available GitHub private vulnerability reporting channel; if unavailable, request a private channel without including sensitive details. Describe affected version, minimal safe local reproduction and impact. Do not test systems without authorisation. This project has no network runtime or telemetry. Review scripts before running them.

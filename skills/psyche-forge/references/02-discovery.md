@@ -1,0 +1,8 @@
+# Repository reconnaissance and change impact
+Start from git status/diff (do not reset), README, manifests and lockfiles, build/test configs, app entry points and routes. Map frameworks, boundaries, dependency graph, database/ORM migrations, services, background jobs, environment variable names (not values), auth, webhooks, assets, deploy topology and current contracts. For monorepos identify affected workspaces and shared packages. For brownfield preserve product patterns; inspect actual rendered views if available.
+
+## Inventory outputs
+Record path:line, symbol, caller, data owner, platform, state variants, risks, test references. List entry points and public/private surfaces. Route discovery must include file-based routing, dynamic routes, nested layouts, lazy-loaded routes, catch-alls, redirect rules, IPC, deep links and feature flags. Track source coverage separately from rendered coverage. Use code search plus app walkthrough; reconcile disagreement. For missing repo access state blocker; never infer code from screenshots alone.
+
+## Change plan
+Define user job and non-goals, baseline behaviour, acceptance tests, compatibility and migrations. Choose smallest viable patch; search existing helpers and standard library first. Reuse licensed dependencies only after checking version, maintenance, transitive deps, security, accessibility, bundle cost and integration fit. If reuse does not fit, write small original code with rationale; do not copy random code or create abstractions prematurely. Keep decisions in an ADR when long-lived. Separate pre-existing failures from regressions, but report both.
