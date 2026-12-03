@@ -12,3 +12,4 @@ jobs:
           python-version: '3.11'
       - run: python skills/psyche-forge/scripts/validate_package.py
       - run: python -m unittest discover -s skills/psyche-forge/tests -v
+      - run: node --test skills/psyche-forge/tests/test_board.cjs
