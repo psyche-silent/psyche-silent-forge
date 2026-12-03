@@ -8,3 +8,15 @@ Apply to public indexable websites, not private dashboards or local-only work. L
 5. GEO/AEO: clear factual content, crawlable semantic structure, transparent authorship, useful citations and consistent entities. Optional emerging mechanisms such as llms.txt are not guaranteed ranking factors or universal requirements. Do not manufacture backlinks or scrape personal information. Search Console and analytics are optional approved sources, not necessary for local checks.
 
 Output per template: URL/pattern, intended indexability, evidence, issue, severity, fix, regression test, deferred live verification. Distinguish SEO health heuristic from actual ranking or search traffic.
+
+## Template-specific sampling
+
+| Page family | Questions to answer locally | Release-only evidence if requested |
+|---|---|---|
+| Editorial | Does the rendered page answer the query, identify the author where useful and link to the next relevant page? Check title, heading, image alternatives and publication/update dates against visible facts. | Actual queries and landing-page clicks, compared over a stated period. |
+| Catalogue | Compare category, filtered, sorted, paginated, empty and retired URLs. Check internal links and consistent canonical targets. | Search engine selection of representative canonical URLs. |
+| Product | Reconcile visible price, currency, availability and variants with generated structured data and server response. Check an unavailable variant and a removed product. | Sample rich-result eligibility and Search Console reports. |
+| Local or multilingual | Check locale-specific content, reciprocal hreflang where used, consistent public business details and a reachable fallback locale. | Verified listing data or field performance by region if available. |
+| Signed-in/private | Verify access boundaries and absence of private URLs from the public sitemap. | No search submissions for private content. |
+
+For a static generation or SPA change, compare initial HTML, hydrated headings, link hrefs, meta robots and status codes. A JavaScript-rendered error at HTTP 200 can look like a soft 404. Test a nonexistent route. Report field metrics by device and observation window when they actually exist. A single lab trace cannot establish real-user INP or search traffic. Validate JSON-LD syntax, page-to-markup agreement and eligibility as three separate questions.

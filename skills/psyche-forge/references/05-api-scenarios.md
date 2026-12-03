@@ -16,3 +16,11 @@ For each case record operation ID, fixture/role, input partition, expected statu
 
 ## Example: PATCH /v1/projects/{id}
 Contract: signed-in owner in same tenant, active project, displayName required 1..80 chars when included, optional nullable description, unknown keys rejected; require version precondition; 200 success, 401 no session, 404 out-of-scope, 409 stale version, 422 invalid fields. Test owner valid update; anonymous; expired; other owner; other tenant; missing ID; empty name; 80/81 chars; null name; wrong type; unexpected role field; stale version; duplicate retries; two concurrent edits. Read persisted record and check no changes on all rejected operations. If implementation uses different consistent status semantics, update contract before testing rather than silently adapting expected results.
+
+## Conditional shapes and exhaustive mode
+
+Represent genuinely impossible combinations with an `exclude` entry containing `when` and a human-readable `reason`. Conditions are conjunctive across dimensions. A malformed JSON envelope can have an unparsed field, but cannot have a parsed 80-character name. A forbidden cross-tenant request **is feasible** and belongs in the negative test suite. Excluding a security denial would hide a required test.
+
+`scenarios --strategy exhaustive` and `review --strategy exhaustive` enumerate every feasible tuple of the declared finite partitions. Pairwise is the default; it covers feasible pairs plus baseline, feasible single variations and explicit high-risk cases. Conditional and exhaustive planning examine at most 20,000 raw combinations per operation; output is limited separately by `--cap` per operation. If limits are exceeded, split by payload family or transport phase and keep policy-changing cross-family cases. A cap error is visible and never becomes partial success. Keep a high-risk witness for every precedence rule that needs three or more interacting dimensions.
+
+Freeze exactly what “empty”, “absent” and “wrong type” mean in test code. An omitted object member differs from JSON null; an empty multipart file differs from a missing part. Write at least one real serialization per accepted media type. Record what the frontend actually sends after trimming, optional field stripping, string-to-number conversion and browser form defaults.

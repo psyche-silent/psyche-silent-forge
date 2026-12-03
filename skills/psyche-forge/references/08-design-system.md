@@ -20,3 +20,16 @@ For each control document default, hover, focus-visible, active, disabled, pendi
 
 ## Design review
 Score each criterion 0 absent, 1 mixed, 2 proven: product fit, hierarchy, typography, spacing, colour, accessibility, responsive behaviour, state completeness, motion, copy/assets. A score is a review aid, not objective quality or launch proof. Any broken core journey or accessibility blocker fails regardless of aesthetic score. Use visual evidence and concrete changes, not subjective 'premium' claims.
+
+## Pick a layout from the actual work
+
+| Product surface | Primary material | Example decision | Reject the treatment when |
+|---|---|---|---|
+| Operations queue | Many similarly shaped records with exceptions | Align comparable values in rows; group filters above the list and keep row actions predictable. | Cards hide the column a user needs to scan across records. |
+| Booking or checkout | One decision at a time with a real commitment | Put price, availability and next action together. Keep the entered form state after a recoverable error. | A promotional hero pushes the next required field out of view. |
+| Portfolio, magazine or studio | Distinct work with context and a human point of view | Use one owned image at a legible crop. Align caption and credit to its edge. Vary scale only as the story changes. | Decorative images displace the work or invented claims fill an empty column. |
+| Analytics | A decision based on units, time range and change | Choose table for precise lookup, line for trend, bars for comparison. Show units, range, gaps and accessible data. | A dashboard widget implies precision unsupported by the data. |
+
+**Design redline.** At actual size mark the first element you notice, the next action and the first place you hesitate. Replace one generic decision with a product-specific one. For example, replace a hero promising efficiency with the next appointment and a reschedule control in an existing client portal. In a dense queue, move repeated status text into a labelled column before adding more color. Preserve familiar navigation, real content and existing user flows.
+
+Set token values from actual content. Use tabular figures where numeric widths must align, logical margins for RTL, and a tested fallback font for mixed scripts. Expand translations, use two-line names, zero records, missing avatars and long values. Test system theme changes and forced colors. Pair hover with focus and touch equivalents. For illustration choose appropriate owned/licensed art and leave room for important copy at every crop.

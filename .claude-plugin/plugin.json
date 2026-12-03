@@ -1,10 +1,12 @@
 {
   "name": "psyche-forge",
-  "version": "1.0.0",
-  "description": "Evidence-first engineering, frontend-to-backend contracts, anti-template design and scoped release review.",
+  "version": "2.0.0",
+  "description": "Reconstruct backends from existing interfaces, refine product UI, and verify scoped engineering work locally.",
   "author": {
     "name": "psyche.silent",
     "url": "https://github.com/psyche-silent"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "repository": "https://github.com/psyche-silent/psyche-silent-forge",
+  "homepage": "https://github.com/psyche-silent/psyche-silent-forge"
 }

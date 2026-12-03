@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project board · contract fixture</title>
+<main><h1>Project board</h1>
+<p id="notice" role="status"></p><ul id="projects"></ul>
+<button id="reload" type="button">Refresh projects</button>
+<form id="session"><label>Test email <input type="email" name="email" required></label>
+<label>Sign-in method <select name="method"><option value="link">Email link</option><option value="password">Password</option></select></label>
+<label>Test password <input type="password" name="password" autocomplete="off"></label>
+<button>Continue</button></form>
+<form id="edit" hidden><label>Project name <input name="displayName" required maxlength="80"></label>
+<button>Save name</button><button id="cancel" type="button">Cancel edit</button></form>
+</main><script src="board.js" defer></script></html>

@@ -1,39 +1,32 @@
-# Reference registry
+# Technical reference directory
 
-All 13 public repository landing pages were opened on 2026-12-02. Commit identifiers below are from the supplied pack, not verified checkouts. Direct container network access failed; no full remote repository clone or file-by-file remote audit occurred. The supplied archive included local skill copies for many of these. Reference only; no runtime install or dependency. Verify licence and commit before copying anything.
+Use the documentation for the particular decision under review. All entries are optional reading. The skill works offline with its bundled guides, examples and tools.
 
-| Source | Pack pin | Licence evidence | Use |
-|---|---|---|---|
-| [Animata (animated React/Tailwind components)](https://github.com/codse/animata) | `25c27e5` | not verified | Animation component patterns and reusable interactions |
-| [React Bits (animated React components)](https://github.com/DavidHDev/react-bits) | `e12c221` | not verified | Interactive React components; fit and licence check |
-| [UI/UX Pro Max (styles, palettes, fonts, UX rules)](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | `28b3b8d` | MIT (repository listing) | Product direction, token systems, UX/stack guidance |
-| [ECC (314-skill engineering set)](https://github.com/affaan-m/ECC) | `b38be6a7` | not verified | Research-first, coding patterns, testing and verification |
-| [Ponytail (lazy senior-dev working method)](https://github.com/dietrichgebert/ponytail) | `09c434a` | not verified | Smallest complete change; reuse-first |
-| [Unslop (anti-AI-slop design pass)](https://github.com/heydamir/unslop) | `a6f121e` | CC BY 4.0 (repository listing) | Nine-pass UI refinement and anti-template review |
-| [Claude SEO (full SEO audit and optimisation)](https://github.com/AgricIDaniel/claude-seo) | `6be93f4` | MIT (repository listing) | Technical SEO, content, schema and crawl checks |
-| [Cloudflare Security Audit (source-first security audits)](https://github.com/cloudflare/security-audit-skill) | `c1c8a8c` | not verified | Evidence-based security findings and scope |
-| [Astryx (design system / component checks)](https://github.com/meta/astryx) | `78ac0b1` | not verified | Design-system tokens and component consistency |
-| [REA — Reverse Engineer Anything](https://github.com/morluto/rea) | `3b24249` | not verified | Authorised source/behaviour mapping only |
-| [wshobson/agents (183-skill agent/skill collection)](https://github.com/wshobson/agents) | `9c61ab2` | not verified | Architecture, testing, platform and workflow routing |
-| [Android Skills (official Android skill set)](https://github.com/android/skills) | `45fd173` | not verified | Native Android architecture and quality |
-| [Jakub Krehel Skills (design skills — motion, typography)](https://github.com/jakubkrehel/skills) | `592aedc` | not verified | Motion, typography and deliberate interactions |
+## Specifications and official documentation
 
-## Standards and documentation (reference links; verify current versions as needed)
-- https://agentskills.io/specification — skill format (opened).
-- https://code.claude.com/docs/en/plugins/manifest-reference — plugin manifest (opened).
-- https://developers.openai.com/codex/skills — host documentation route (opened, redirected).
-- https://www.iamnamang.in/ — portfolio public text inspected, see 16.
-- https://spec.openapis.org/oas/latest.html — API contracts.
-- https://www.rfc-editor.org/rfc/rfc9110 — HTTP semantics; https://www.rfc-editor.org/rfc/rfc9457 — problem details; https://www.rfc-editor.org/rfc/rfc9449 — DPoP.
-- https://owasp.org/www-project-application-security-verification-standard/ ; https://owasp.org/www-project-api-security/ — security checks.
-- https://www.w3.org/TR/WCAG22/ ; https://www.w3.org/WAI/ARIA/apg/ — accessibility.
-- https://developers.google.com/search/docs ; https://schema.org/ ; https://web.dev/vitals/ — SEO and performance.
-- https://playwright.dev/docs/intro ; https://www.deque.com/axe/ — browser and accessibility testing.
-- https://modelcontextprotocol.io/ — MCP documentation.
-- https://ui.shadcn.com/ ; https://www.radix-ui.com/ ; https://headlessui.com/ — optional component references.
-- https://www.electronjs.org/docs/latest/tutorial/security ; https://developer.android.com/ ; https://developer.apple.com/documentation/ — platform docs.
+| Decision | Primary reference | What to verify |
+|---|---|---|
+| Portable skill discovery and file layout | [Agent Skills specification](https://agentskills.io/specification), [Codex skills](https://developers.openai.com/codex/skills) | Directory name, frontmatter, loading and resource paths. |
+| Claude Code plugin and distribution | [Manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference), [Marketplace authoring](https://code.claude.com/docs/en/plugins/create-marketplace) | Plugin root, discovery rules, manifest version and component paths. |
+| MCP capability selection | [Server concepts](https://modelcontextprotocol.io/docs/learn/server-concepts) | Tools for actions, resources for data and prompts for reusable interactions. |
+| HTTP/JSON contract | [OpenAPI 3.1.1](https://spec.openapis.org/oas/v3.1.1.html), [HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110), [Problem Details](https://www.rfc-editor.org/rfc/rfc9457) | Schemas, unions, status precedence, response fields and client recovery. |
+| Access control and defensive review | [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/), [API Security](https://owasp.org/www-project-api-security/) | Select verifiable controls for the affected trust boundaries. |
+| Accessible interaction | [WCAG 2.2](https://www.w3.org/TR/WCAG22/), [ARIA patterns](https://www.w3.org/WAI/ARIA/apg/), [Playwright accessibility testing](https://playwright.dev/docs/accessibility-testing) | Verify the actual keyboard, focus and announcement behaviour. |
+| Search pages and performance | [Google Search guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide), [structured data policies](https://developers.google.com/search/docs/appearance/structured-data/sd-policies), [Web Vitals](https://web.dev/articles/vitals) | Content, index intent, schema eligibility and field measurement. |
+| Native trust boundaries | [Electron security](https://www.electronjs.org/docs/latest/tutorial/security), [Android](https://developer.android.com/), [Apple Developer](https://developer.apple.com/documentation/) | Inspect bridge permissions, storage and lifecycle in the actual platform. |
 
-Other standards links are established reference pointers, not claims of full current-page inspection. For a new job check exact relevant document versions and licensing before use.
+## Tools and design references
 
-## Source-to-module crosswalk
-Local archive skill families inspected in targeted excerpts and structural inventory: unslop, ui-ux-pro-max, frontend-design-direction, motion-foundations, motion-advanced, app walk, theme matrix, fresh install and variant sweep → 08/09/14; contract-first, api-design, server-enforced guards → 04/05/06; untouched live state and admin governance → 07; cloudflare-security-audit and verification-loop → 06/10/15; search-first and ponytail → 02/03; claude-seo → 11; MCP and host compatibility → 12/18. This is a synthesis, not a claim that every source line was manually evaluated. See docs/source-inventory.json for complete byte-level inventory.
+| Use | Direct project documentation |
+|---|---|
+| Inspect a local rendered flow or diagnose layout instability | [Playwright MCP](https://github.com/microsoft/playwright-mcp) · [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) |
+| Choose a design direction, audit information density and plan component states | [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/9ef93c0d87e466c23a5352ca0bc59f10c5fcca9f) · [Unslop](https://github.com/heydamir/unslop/tree/620163eedb3529d9cd23a3994ed8d287d06f760d) · [Astryx](https://github.com/meta/astryx) |
+| Study interactive component behaviour and motion | [Animata](https://github.com/codse/animata) · [React Bits](https://github.com/DavidHDev/react-bits) · [Jakub Krehel skills](https://github.com/jakubkrehel/skills) |
+| Evaluate semantics for complex accessible controls | [Radix Primitives](https://www.radix-ui.com/) · [Headless UI](https://headlessui.com/) · [shadcn/ui](https://ui.shadcn.com/) |
+| Technical SEO by template | [Claude SEO](https://github.com/AgriciDaniel/claude-seo/tree/b209a0976b2bf5b1363c537c2505a53c2680316f) |
+| Tighten engineering scope, assumptions and acceptance criteria | [Karpathy guidelines](https://github.com/multica-ai/andrej-karpathy-skills/tree/2c606141936f1eeef17fa3043a72095b4765b9c2) · [Ponytail](https://github.com/dietrichgebert/ponytail) |
+| Project architecture, code review and native platform conventions | [ECC](https://github.com/affaan-m/ECC) · [wshobson/agents](https://github.com/wshobson/agents) · [Android skills](https://github.com/android/skills) |
+| Source-level defensive review or authorized behaviour mapping | [Cloudflare security audit](https://github.com/cloudflare/security-audit-skill) · [REA](https://github.com/morluto/rea) |
+| Editorial hierarchy and scroll transitions | [Public portfolio](https://www.iamnamang.in/) · [Design study](16-portfolio-study.md) |
+
+Check the exact version and license before redistributing a component. For example, React Bits' referenced license includes the Commons Clause; the Unslop guide uses CC BY 4.0. A reference URL does not make an asset part of the repository's MIT license.

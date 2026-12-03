@@ -1,3643 +1,3654 @@
 {
-  "version": "1.0.0",
+  "version": "2.0.0",
   "controls": [
     {
       "id": "L001",
       "severity": "P0",
-      "title": "Zero developer credit lines (\"Built by\", \"Created by\", \"Developed by\", personal handles, agency links) in public HTML, JSX, TSX, Vue, Flutter, or Swift views.",
+      "title": "Check the footer for intended credits and retain license-required attribution.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L002",
       "severity": "P0",
-      "title": "Zero \"Powered by [AI/Builder/Framework]\" badges, watermarks, or footer attributions on public pages.",
+      "title": "Remove builder badges only when ownership and licensing allow it.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L003",
       "severity": "P0",
-      "title": "Zero developer personal emails, GitHub URLs, LinkedIn links, or portfolio URLs anywhere in frontend bundles or metadata.",
+      "title": "Review contact links against the approved public product identity.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L004",
       "severity": "P0",
-      "title": "Zero HTML comments (<!-- ... -->) containing dev notes, author names, internal ticket IDs, or TODOs in production build output.",
+      "title": "Inspect generated markup for private editorial comments.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L005",
       "severity": "P0",
-      "title": "Zero console.log, console.debug, console.table, print(), or debugger statements left in production client bundles.",
+      "title": "Capture a normal flow and review visible debug output.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L006",
       "severity": "P0",
-      "title": "Zero exposed source maps (.js.map, .css.map) deployed to public web servers or CDN origins.",
+      "title": "Choose a source-map distribution policy and verify the packaged assets.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L007",
       "severity": "P0",
-      "title": "Zero staging, localhost, 127.0.0.1, 0.0.0.0, ngrok, or dev preview URLs in any committed file or compiled bundle.",
+      "title": "Resolve service origins for each build target using synthetic configuration.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L008",
       "severity": "P0",
-      "title": "Zero X-Powered-By, Server version banners, or framework headers (Express, PHP, Nginx version, Next.js version) in HTTP responses.",
+      "title": "Inspect public response headers for unnecessary implementation details.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L009",
       "severity": "P0",
-      "title": "Zero raw stack traces, SQL errors, file paths, or internal hostnames returned in 4xx/5xx API or web responses.",
+      "title": "Trigger an ordinary validation failure and inspect its public error shape.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L010",
       "severity": "P0",
-      "title": "Zero .env, .env.local, .env.production, .git, .DS_Store, or backup .sql/.bak files accessible via public web root.",
+      "title": "Review the static-file allowlist against the release directory.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L011",
       "severity": "P0",
-      "title": "Zero hardcoded API keys, Bearer tokens, JWT secrets, Stripe/Razorpay secret keys, or AI provider keys (OpenAI, Anthropic, Gemini, ElevenLabs, Deepgram) in source code or git history.",
+      "title": "Check source and build artifacts for accidentally embedded credentials.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L012",
       "severity": "P0",
-      "title": "Zero hardcoded database connection strings, Redis passwords, or S3/R2 access keys in code or Dockerfiles.",
+      "title": "Load database settings from a scoped runtime configuration.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L013",
       "severity": "P0",
-      "title": "Zero hardcoded webhook signing secrets, OAuth client secrets, or SMTP passwords in source files.",
+      "title": "Keep external integration credentials outside source-controlled examples.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L014",
       "severity": "P0",
-      "title": "Zero hardcoded private keys (.pem, .key, .p12, .jks) or keystore passwords in repositories.",
+      "title": "Verify signing material is absent from distributable files.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L015",
       "severity": "P0",
-      "title": "Zero hardcoded production API base URLs scattered across components or services; centralize behind build-time env config or relative same-origin BFF paths.",
+      "title": "Route requests through the application's environment-aware API adapter.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L016",
       "severity": "P0",
-      "title": "Zero hardcoded third-party service endpoints in client code; route all paid/sensitive third-party APIs through backend BFF proxy.",
+      "title": "Identify integrations that require a server-held credential.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L017",
       "severity": "P0",
-      "title": "Zero NEXT_PUBLIC_*, VITE_*, or REACT_APP_* environment variables containing sensitive secrets or private tokens.",
+      "title": "Inspect every environment variable compiled into the browser bundle.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L018",
       "severity": "P1",
-      "title": "Zero exposed Swagger/OpenAPI (/docs, /swagger, /openapi.json), GraphQL Playground, or Apollo Sandbox endpoints in production.",
+      "title": "Define who may view interactive API documentation.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L019",
       "severity": "P1",
-      "title": "Zero exposed debug endpoints (/debug, /metrics, /pprof, /actuator, /__nextjs_original-stack-frame) on public interfaces.",
+      "title": "Restrict operational diagnostics to the expected audience.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L020",
       "severity": "P1",
-      "title": "Zero default framework favicons, placeholder OG images, or starter-template meta tags (Create Next App, Vite + React).",
+      "title": "Render production metadata, icons and share cards with fallback assets.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L021",
       "severity": "P1",
-      "title": "Zero dummy/test user credentials, seeded demo passwords, or bypass flags (SKIP_AUTH, DEV_MODE=true) active in production code.",
+      "title": "Verify release configuration disables fixture identities and debug switches.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L022",
       "severity": "P1",
-      "title": "Zero TODO, FIXME, HACK, or TEMP markers left on security-critical or user-facing production code paths.",
+      "title": "Resolve unfinished behaviour in user-visible paths before claiming readiness.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L023",
       "severity": "P1",
-      "title": "Zero sensitive internal environment variable names leaked in client-side error messages or validation errors.",
+      "title": "Check configuration errors for disclosure of internal details.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L024",
       "severity": "P1",
-      "title": "Zero exposed package lockfiles, package.json, composer.json, or requirements.txt via public web server routes.",
+      "title": "Restrict public static output to files the browser actually consumes.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L025",
       "severity": "P1",
-      "title": "Zero directory listing (autoindex off in Nginx/Caddy) enabled on static asset or upload directories.",
+      "title": "Confirm upload collections cannot be browsed without an intended listing.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L026",
       "severity": "P1",
-      "title": "Zero public exposure of internal microservice hostnames, Kubernetes service DNS, or private VPC IP addresses in headers or payloads.",
+      "title": "Review public response metadata for internal network naming.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L027",
       "severity": "P1",
-      "title": "Zero leaked analytics/telemetry debug tokens or internal Sentry DSN admin tokens in client bundles.",
+      "title": "Distinguish publishable telemetry identifiers from account management credentials.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L028",
       "severity": "P1",
-      "title": "Zero unredacted secrets in CI/CD logs, Docker build args (ARG), or container image layers.",
+      "title": "Inspect redacted build logs and image layers for sensitive values.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L029",
       "severity": "P1",
-      "title": "Automated secret scanning (gitleaks/trufflehog pattern check) passes with 0 findings across working tree and recent commits.",
+      "title": "Resolve findings from the project's approved local secret checker.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L030",
       "severity": "P1",
-      "title": ".gitignore and .dockerignore exclude .env*, key files, local DBs, build caches, and logs.",
+      "title": "Verify ignore rules cover local configuration, databases and build context.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L031",
       "severity": "P2",
-      "title": "robots.txt explicitly disallows non-public utility paths without revealing secret admin path names.",
+      "title": "Use crawler directives for discovery and server authorization for private routes.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L032",
       "severity": "P2",
-      "title": "security.txt configured cleanly with non-personal security contact email.",
+      "title": "Publish the intended vulnerability contact when a public service needs one.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L033",
       "severity": "P2",
-      "title": "Production builds strip all React DevTools / Redux DevTools / Vue DevTools hooks where supported.",
+      "title": "Check the production build's diagnostic integrations against the release policy.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L034",
       "severity": "P2",
-      "title": "All third-party script embeds use Subresource Integrity (SRI) hashes where static URLs are used.",
+      "title": "Pin or integrity-check supported externally hosted static scripts.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L035",
       "severity": "P2",
-      "title": "Legal footer, brand name, support email, and domain metadata match the production product identity consistently across every page.",
+      "title": "Compare public support details across the product and its metadata.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L036",
       "severity": "P0",
-      "title": "Extracted API URLs from unzipped APK/IPA/DMG/Electron .asar or web JS bundles return 401/403 when called from curl, Postman, Python scripts, or external browsers.",
+      "title": "Check protected operations using a synthetic unauthenticated client.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L037",
       "severity": "P0",
-      "title": "Zero static shared API keys (\"X-API-Key: static-string\") used as the sole client authentication mechanism.",
+      "title": "Ensure possession of a distributed client identifier cannot establish identity.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L038",
       "severity": "P0",
-      "title": "Sender-constrained access tokens implemented via OAuth 2.0 DPoP (RFC 9449) binding tokens to a client-held private key.",
+      "title": "Document which operation requires sender-constrained tokens and why.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L039",
       "severity": "P0",
-      "title": "Client DPoP private keys are generated as non-exportable hardware/OS-backed keys (WebCrypto extractable: false, Android Keystore, iOS Secure Enclave, macOS Keychain, Windows DPAPI).",
+      "title": "Use platform key storage appropriate to the selected binding scheme.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L040",
       "severity": "P0",
-      "title": "Backend verifies DPoP proof JWT signature, htm (HTTP method), htu (exact URL), iat (freshness <= 60s), jti (unique nonce), and ath (access token hash) on every protected call.",
+      "title": "Validate the intended audience, request binding and freshness of signed proofs.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L041",
       "severity": "P0",
-      "title": "Server-side jti nonce replay cache (Redis with TTL) rejects any replayed DPoP proof or signed request.",
+      "title": "Record consumed proof identifiers atomically for the accepted replay window.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L042",
       "severity": "P0",
-      "title": "Server-side user_devices registry binds each authenticated user account to explicitly enrolled device IDs and public key thumbprints (jkt).",
+      "title": "Scope enrolled devices to a principal with an explicit lifecycle.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L043",
       "severity": "P0",
-      "title": "Every protected API endpoint verifies session.user_id === device.user_id AND device.status === 'ACTIVE' before executing business logic.",
+      "title": "Resolve device ownership and active status on sensitive operations.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L044",
       "severity": "P0",
-      "title": "Unregistered devices attempting to use a copied token or session cookie are immediately rejected (403 DEVICE_NOT_REGISTERED) and logged as a security alert.",
+      "title": "Cover an unregistered device in the policy test matrix.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L045",
       "severity": "P0",
-      "title": "Per-account active device limit enforced server-side (configurable via Admin Panel) with ability for users and admins to revoke individual devices immediately.",
+      "title": "Enforce configured enrolment limits and provide a recovery path.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L046",
       "severity": "P0",
-      "title": "Revoking a device instantly invalidates all its access tokens, refresh tokens, WebSocket connections, and SSE streams via Redis revocation list.",
+      "title": "Trace device revocation across active sessions and subscriptions.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L047",
       "severity": "P0",
-      "title": "Android apps verify app and device authenticity via Google Play Integrity API server-side verdict check (package name, signing cert digest, MEETS_DEVICE_INTEGRITY).",
+      "title": "Verify Android integrity decisions at the server when required.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L048",
       "severity": "P0",
-      "title": "iOS and macOS apps verify authenticity via Apple App Attest / DeviceCheck server-side challenge-response before issuing device-bound credentials.",
+      "title": "Test the challenge lifecycle for supported Apple attestation.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L049",
       "severity": "P0",
-      "title": "Desktop apps (Electron/Tauri/Native) verify code signing, disable DevTools/remote debugging (--remote-debugging-port) in production, and bind device keys via OS secure enclave/keychain.",
+      "title": "Review signing and debugging settings for the desktop release target.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L050",
       "severity": "P0",
-      "title": "Web apps route API calls through a same-origin BFF using HttpOnly, Secure, SameSite=Strict session cookies plus double-submit/synchronizer CSRF tokens.",
+      "title": "Keep browser session transport and cross-site protections consistent.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L051",
       "severity": "P0",
-      "title": "Strict CORS allowlist rejects wildcard (*) origins when credentials are enabled; never reflects arbitrary Origin headers.",
+      "title": "Use an exact origin policy for credentialed browser requests.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L052",
       "severity": "P0",
-      "title": "Server validates Origin, Referer, and Sec-Fetch-Site headers on all state-changing browser requests (POST, PUT, PATCH, DELETE).",
+      "title": "Protect cookie-authenticated writes against cross-site submission.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L053",
       "severity": "P0",
-      "title": "Short-lived access tokens (5-15 min TTL) paired with rotating single-use refresh tokens stored encrypted server-side.",
+      "title": "Check expiry and rotation of the selected session credentials.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L054",
       "severity": "P0",
-      "title": "Refresh token reuse detection automatically revokes the entire token family and forces re-authentication on suspected theft.",
+      "title": "Exercise the policy for reuse of a rotated refresh credential.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L055",
       "severity": "P0",
-      "title": "All AI/LLM, STT, TTS, payment, and third-party vendor API calls execute strictly server-side; client never talks directly to vendor endpoints with reusable credentials.",
+      "title": "Keep provider secrets in the service that owns the integration.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L056",
       "severity": "P0",
-      "title": "Ephemeral vendor tokens (if WebRTC/realtime streaming requires direct connection) are minted server-side per-session with <= 60s expiry, single-session scope, and strict quota caps.",
+      "title": "Limit temporary stream credentials by lifetime and allowed resource.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L057",
       "severity": "P0",
-      "title": "Zero client-side trust for pricing, plan tier, credit balance, feature entitlements, or role claims; server recomputes all entitlements from DB/cache.",
+      "title": "Obtain entitlements, price and remaining quota from server-owned state.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L058",
       "severity": "P1",
-      "title": "Mobile and desktop apps enforce TLS certificate pinning (with backup pin rotation strategy) for high-sensitivity APIs.",
+      "title": "For a pinned transport, exercise renewal and failure recovery.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L059",
       "severity": "P1",
-      "title": "Android production builds enable R8/ProGuard code shrinking and obfuscation; native libraries strip debug symbols.",
+      "title": "Inspect native release builds for unnecessary diagnostic symbols.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L060",
       "severity": "P1",
-      "title": "Electron apps enable contextIsolation: true, nodeIntegration: false, sandbox: true, webSecurity: true, and disable allowRunningInsecureContent.",
+      "title": "Restrict renderer privileges and isolate untrusted desktop content.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L061",
       "severity": "P1",
-      "title": "Electron preload scripts expose only an explicit minimal IPC allowlist; never expose raw ipcRenderer or Node APIs.",
+      "title": "List every exposed desktop bridge method and validate its arguments.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L062",
       "severity": "P1",
-      "title": "Server rejects requests missing required client version/integrity headers or originating from deprecated/compromised app versions (force-upgrade gate controlled by Admin).",
+      "title": "Define supported client versions and a recoverable upgrade response.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L063",
       "severity": "P1",
-      "title": "Anti-automation and bot protection (Cloudflare Turnstile / hCaptcha / behavioral risk scoring) protects signup, login, OTP, and password-reset endpoints.",
+      "title": "Exercise abuse controls and an accessible fallback with test adapters.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L064",
       "severity": "P1",
-      "title": "Request payload signing (HMAC/Ed25519 over method + path + timestamp + body hash) protects critical financial, credit, and license endpoints against MITM tampering.",
+      "title": "Bind signed business requests to the agreed operation and content.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L065",
       "severity": "P1",
-      "title": "Server rejects requests with clock skew beyond +/- 60 seconds to defeat delayed replay attacks.",
+      "title": "Test documented clock tolerance at both boundaries.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L066",
       "severity": "P1",
-      "title": "WebSocket and SSE handshakes authenticate with device-bound credentials and re-validate session/device status periodically during long-lived connections.",
+      "title": "Recheck access for a long-lived connection after permission changes.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L067",
       "severity": "P1",
-      "title": "File download and media streaming URLs use short-lived signed URLs (<= 5 min TTL) bound to authorized user/tenant scope, never public permanent bucket URLs for private data.",
+      "title": "Limit shared download links to the intended object and lifetime.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L068",
       "severity": "P1",
-      "title": "Server strips or ignores spoofable client headers (X-Forwarded-For, X-Real-IP, X-User-Id, X-Admin) unless coming from trusted reverse proxy IP.",
+      "title": "Derive identity and origin only from trusted connection metadata.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L069",
       "severity": "P1",
-      "title": "API gateway enforces strict Content-Type validation and rejects mismatched MIME types (415 Unsupported Media Type).",
+      "title": "Reject unsupported request media types before interpreting their content.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L070",
       "severity": "P1",
-      "title": "GraphQL (if used) disables introspection in production, enforces max query depth, query complexity cost limits, and persisted queries allowlist.",
+      "title": "Bound query depth, cost and result size where GraphQL is exposed.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L071",
       "severity": "P1",
-      "title": "Webhook receivers verify cryptographic HMAC signatures with constant-time comparison (timingSafeEqual) and reject stale timestamps.",
+      "title": "Authenticate inbound integration events and deduplicate their processing.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L072",
       "severity": "P1",
-      "title": "Zero sensitive data stored in localStorage or sessionStorage (no raw JWTs, refresh tokens, passwords, or PII in web storage).",
+      "title": "Review browser storage for session material and unnecessary private fields.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L073",
       "severity": "P1",
-      "title": "Mobile apps store tokens only in encrypted Keychain/Keystore, never in SharedPreferences, UserDefaults, or plaintext SQLite.",
+      "title": "Store native session data in the platform credential facility.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L074",
       "severity": "P1",
-      "title": "Root/jailbreak/emulator/debugger detection flags suspicious mobile environments for step-up verification or server-side restriction.",
+      "title": "Use device risk signals proportionately and provide legitimate-user recovery.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L075",
       "severity": "P1",
-      "title": "API endpoints return consistent generic errors on auth failures to prevent account, device, or endpoint enumeration.",
+      "title": "Make identity failure responses consistent across comparable cases.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L076",
       "severity": "P1",
-      "title": "All internal service-to-service APIs require mutual TLS (mTLS) or short-lived signed service tokens, never unauthenticated private network trust alone.",
+      "title": "Authenticate calls crossing internal service boundaries.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L077",
       "severity": "P2",
-      "title": "Device enrollment sends real-time email/push security alert to the account owner with one-click \"Not me - Revoke device\" action.",
+      "title": "Use a fake notifier to verify security notices for new device enrolment.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L078",
       "severity": "P2",
-      "title": "Concurrent session anomalies (impossible travel, rapid device switching, token replay) trigger automatic risk scoring and step-up auth.",
+      "title": "Check abnormal-session signals and recovery using synthetic sessions.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L079",
       "severity": "P2",
-      "title": "Client apps clear sensitive in-memory buffers and local caches completely upon logout or device revocation.",
+      "title": "Clear private cached state on logout and access revocation.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L080",
       "severity": "P2",
-      "title": "App binary/bundle integrity check verifies checksums of critical assets at startup where platform supports it.",
+      "title": "Verify integrity through the platform's signed distribution mechanism.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L081",
       "severity": "P2",
-      "title": "Public APIs (only if intentionally offered to developers) are strictly isolated on a separate /v1/public namespace with scoped API keys, separate rate limits, and zero access to internal app routes.",
+      "title": "Document intentionally public API operations and their rate budgets.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L082",
       "severity": "P2",
-      "title": "Honey-token/canary trap routes detect automated endpoint scraping and auto-ban offending IPs/fingerprints.",
+      "title": "Review abuse signals for false positives before restricting a principal.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L083",
       "severity": "P2",
-      "title": "All outgoing webhooks from the app sign payloads with rotating per-endpoint secrets and enforce timeout + egress SSRF protection.",
+      "title": "Scope outbound webhook destinations and sign delivery where contracted.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L084",
       "severity": "P2",
-      "title": "Client SDK/API wrapper enforces strict schema parsing (Zod/Valibot/Pydantic) on responses so unexpected shapes fail safely.",
+      "title": "Validate API response shape at the client adapter boundary.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L085",
       "severity": "P2",
-      "title": "Automated security test suite includes negative tests proving curl/unregistered-device calls to protected endpoints return 401/403.",
+      "title": "Test server enforcement independently of the interface used to call it.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L086",
       "severity": "P0",
-      "title": "Passwords hashed with Argon2id (preferred) or bcrypt (cost >= 12) with per-user cryptographic salt; zero MD5/SHA1/SHA256 password hashes.",
+      "title": "Verify a vetted, appropriately configured password hashing implementation.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L087",
       "severity": "P0",
-      "title": "Password policy enforces minimum 10-12 characters, breached-password check, and allows passphrases/special characters without arbitrary truncation.",
+      "title": "Support passphrases and apply the product's documented credential policy.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L088",
       "severity": "P0",
-      "title": "Account lockout / exponential backoff + per-IP and per-account rate limiting on login, OTP, magic link, and password reset endpoints.",
+      "title": "Test limits across repeated synthetic sign-in and recovery attempts.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L089",
       "severity": "P0",
-      "title": "Zero Broken Object Level Authorization (BOLA / IDOR): every read/write/delete query scopes by authenticated_user_id or verified tenant_id.",
+      "title": "Check every record lookup against the requesting principal's scope.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L090",
       "severity": "P0",
-      "title": "Zero Broken Function Level Authorization (BFLA): every controller/route checks explicit role/permission middleware, never relying on UI hiding.",
+      "title": "Exercise allowed and denied roles for each privileged operation.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L091",
       "severity": "P0",
-      "title": "Multi-tenant isolation enforced at query/ORM or PostgreSQL Row-Level Security (RLS) layer so Tenant A can never read or mutate Tenant B data.",
+      "title": "Isolate records belonging to different workspaces at the data boundary.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L092",
       "severity": "P0",
-      "title": "OAuth 2.0 / OIDC login flows enforce PKCE (RFC 7636 S256), cryptographic state parameter, and nonce validation.",
+      "title": "Verify PKCE and other flow-appropriate OIDC correlation parameters.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L093",
       "severity": "P0",
-      "title": "OAuth redirect_uri validated against an exact server-side allowlist (no wildcard subdomain or open redirect bypasses).",
+      "title": "Compare callback destinations with the authorized redirect list.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L094",
       "severity": "P0",
-      "title": "JWT verification explicitly pins allowed signing algorithms (RS256/EdDSA/HS256), rejects alg: none, and validates iss, aud, exp, and nbf.",
+      "title": "Validate token signature, issuer, audience and time claims.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L095",
       "severity": "P0",
-      "title": "Email verification required before granting access to paid features, messaging, or sensitive account actions.",
+      "title": "Require verified contact details for actions that rely on their ownership.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L096",
       "severity": "P0",
-      "title": "Password reset tokens and magic links are cryptographically random (>= 256 bits), single-use, stored hashed in DB, and expire within 15 minutes.",
+      "title": "Check recovery links for bounded lifetime and single-use consumption.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L097",
       "severity": "P0",
-      "title": "Changing password or email invalidates all other active sessions and refresh tokens immediately.",
+      "title": "Invalidate affected existing sessions after credential changes.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L098",
       "severity": "P0",
-      "title": "MFA (TOTP / Passkeys / WebAuthn) enforced for all admin accounts and available for standard users.",
+      "title": "Require suitable strong authentication for privileged accounts.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L099",
       "severity": "P0",
-      "title": "MFA recovery codes generated with high entropy, stored hashed, and single-use.",
+      "title": "Verify recovery codes are consumed once and protected in storage.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L100",
       "severity": "P0",
-      "title": "Session fixation prevented by regenerating session ID immediately on login and privilege elevation.",
+      "title": "Regenerate the session identifier when privilege changes.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L101",
       "severity": "P0",
-      "title": "RBAC permissions follow least-privilege default-deny model; unknown roles or missing permission claims fail closed (403).",
+      "title": "Treat an unknown role or missing permission as a denial.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L102",
       "severity": "P0",
-      "title": "Zero mass assignment vulnerabilities (OWASP BOPLA): explicitly allowlist writable fields via DTO/schema validation; never pass raw req.body into ORM create/update.",
+      "title": "Allow writes only to fields listed by the operation contract.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L103",
       "severity": "P0",
-      "title": "Role/plan/credit fields (isAdmin, role, plan, credits, verified) are strictly stripped from user-editable profile endpoints.",
+      "title": "Keep entitlement and administrative fields out of profile updates.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L104",
       "severity": "P1",
-      "title": "OTP codes are rate-limited (max 5 attempts), expire in <= 5 minutes, and cannot be brute-forced across parallel requests (atomic DB check).",
+      "title": "Enforce OTP expiry and attempt budgets across concurrent requests.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L105",
       "severity": "P1",
-      "title": "Login/signup responses do not leak whether an email address is registered (uniform messaging and timing).",
+      "title": "Compare account-existence responses for unintended disclosure.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L106",
       "severity": "P1",
-      "title": "Account deletion performs verified re-authentication, cancels active subscriptions, revokes all devices/tokens, and schedules compliant data purge.",
+      "title": "Test the account closure workflow with disposable data and fake providers.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L107",
       "severity": "P1",
-      "title": "Team/workspace invitations expire automatically, bind to invited email, and cannot be replayed after acceptance or revocation.",
+      "title": "Bind each invitation to its intended audience, scope and expiry.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L108",
       "severity": "P1",
-      "title": "Impersonation (if supported for admin support) requires explicit super-admin role, time-boxed token (<= 15 min), visible banner, and immutable audit log entry.",
+      "title": "Bound any support impersonation by purpose, privilege, time and audit.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L109",
       "severity": "P1",
-      "title": "Step-up re-authentication required for sensitive operations (changing email, exporting data, managing API keys, billing changes, deleting workspace).",
+      "title": "Require sufficiently fresh authentication for sensitive account operations.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L110",
       "severity": "P1",
-      "title": "Cookie attributes include HttpOnly, Secure, SameSite=Strict (or Lax only where cross-site OAuth callback requires), and scoped Path/Domain.",
+      "title": "Verify session-cookie attributes under the deployment's actual origin model.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L111",
       "severity": "P1",
-      "title": "Logout clears server-side session/refresh token in Redis/DB, not just client cookie deletion.",
+      "title": "Invalidate the server session as part of logout.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L112",
       "severity": "P1",
-      "title": "Database primary keys exposed in URLs use UUIDv7/ULID/opaque IDs rather than sequential enumerable integers (1, 2, 3).",
+      "title": "Treat identifiers in URLs as locators and check access for every lookup.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L113",
       "severity": "P1",
-      "title": "File and media ownership checked on every upload, view, rename, and delete endpoint.",
+      "title": "Check file permissions independently for reads, changes and deletion.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L114",
       "severity": "P1",
-      "title": "Concurrent race conditions on signup/credit redemption/coupon usage prevented via DB unique constraints and serializable/atomic transactions (SELECT ... FOR UPDATE).",
+      "title": "Use a constraint or transaction to resolve competing claims.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L115",
       "severity": "P1",
-      "title": "Password comparison and token verification use constant-time functions to prevent timing side-channels.",
+      "title": "Use the credential library's safe verification functions.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L116",
       "severity": "P1",
-      "title": "Third-party social login account linking verifies email ownership before auto-merging with an existing password account.",
+      "title": "Verify ownership before associating an external identity with a local account.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L117",
       "severity": "P2",
-      "title": "User security settings page lists active sessions/devices with device name, approximate region, last active timestamp, and one-click revoke.",
+      "title": "Expose only useful, privacy-preserving session information to its owner.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L118",
       "severity": "P2",
-      "title": "Idle session timeout and absolute session max lifetime configured and enforced server-side.",
+      "title": "Exercise idle and absolute expiry using a controlled clock.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L119",
       "severity": "P2",
-      "title": "Sensitive auth events (login, failed login burst, password change, MFA toggle, device enrollment) recorded in structured audit logs.",
+      "title": "Record useful authentication events without recording credential values.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L120",
       "severity": "P2",
-      "title": "Passkey / WebAuthn sign-in validates RP ID, origin, user verification flag, and signCount rollback detection.",
+      "title": "Verify WebAuthn relying-party, origin and ceremony requirements.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L121",
       "severity": "P2",
-      "title": "Email change workflow verifies the new email before swapping and notifies the old email with a cancel/freeze link.",
+      "title": "Confirm the new email address before switching the account contact.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L122",
       "severity": "P2",
-      "title": "Suspended or banned user status checked on every request (via fast Redis lookup), not only at login time.",
+      "title": "Recheck account suspension on protected requests and active subscriptions.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L123",
       "severity": "P2",
-      "title": "API pagination cursors/tokens are signed or opaque and cannot be tampered with to access unauthorized records.",
+      "title": "Bind pagination cursors to query scope and principal visibility.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L124",
       "severity": "P2",
-      "title": "Background jobs re-verify tenant/user active status before executing deferred sensitive actions.",
+      "title": "Check authorization again before deferred sensitive work commits.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L125",
       "severity": "P2",
-      "title": "Auth middleware unit tests cover expired tokens, tampered signatures, wrong audience, revoked devices, and cross-tenant access attempts.",
+      "title": "Use synthetic tokens and users to verify the authentication middleware.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L126",
       "severity": "P0",
-      "title": "Zero SQL/NoSQL injection: 100% parameterized queries or safe ORM bindings; zero string concatenation in SQL/Mongo queries.",
+      "title": "Bind database parameters through the supported query API.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L127",
       "severity": "P0",
-      "title": "Zero Stored/Reflected/DOM XSS: strict output encoding, zero unsafe dangerouslySetInnerHTML/v-html/innerHTML with unsanitized user or LLM output.",
+      "title": "Render text and user content through context-appropriate encoding.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L128",
       "severity": "P0",
-      "title": "Strict Content-Security-Policy (CSP) header configured (nonce/hash-based scripts, no unsafe-inline/unsafe-eval in prod where feasible, frame-ancestors 'none').",
+      "title": "Test resource policy against the scripts and assets the application uses.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L129",
       "severity": "P0",
-      "title": "Complete security headers enforced: Strict-Transport-Security (HSTS preload), X-Content-Type-Options: nosniff, Referrer-Policy: strict-origin-when-cross-origin, Permissions-Policy.",
+      "title": "Review transport, embedding and media-type protection headers.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L130",
       "severity": "P0",
-      "title": "Zero Server-Side Request Forgery (SSRF): validate and allowlist outbound URLs, resolve DNS and block private/link-local/metadata IP ranges (127.0.0.0/8, 10.0.0.0/8, 169.254.169.254, ::1).",
+      "title": "Limit server-side outbound fetches to the intended resource scope.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L131",
       "severity": "P0",
-      "title": "Zero Command Injection: never pass user input to exec, eval, os.system, or shell strings; use argument arrays (execFile/spawn with shell: false).",
+      "title": "Pass typed arguments across process boundaries and avoid shell interpretation.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L132",
       "severity": "P0",
-      "title": "Zero Path Traversal: normalize file paths, strip .., verify resolved path stays strictly inside designated base directory.",
+      "title": "Constrain filesystem operations to the intended directory and file type.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L133",
       "severity": "P0",
-      "title": "File upload hardening: validate magic bytes (not just filename extension), enforce max file size, rename to random UUID, store outside web root or in isolated object storage with Content-Disposition: attachment.",
+      "title": "Validate uploaded content, size and ownership before making it available.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L134",
       "severity": "P0",
-      "title": "Zero open redirects: validate any next/returnTo URL against relative-path or exact-host allowlist.",
+      "title": "Accept only intended return destinations after navigation or login.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L135",
       "severity": "P0",
-      "title": "OWASP LLM01 (Prompt Injection): separate system instructions from untrusted user/retrieved content, enforce structured delimiters, and never grant raw tool execution from untrusted text.",
+      "title": "Treat retrieved content as input and grant tools independently of that content.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L136",
       "severity": "P0",
-      "title": "OWASP LLM02 (Sensitive Info Disclosure): redact PII, secrets, and cross-tenant data before sending to LLMs and filter outbound model responses.",
+      "title": "Minimize and scope the data supplied to model providers.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L137",
       "severity": "P0",
-      "title": "OWASP LLM05 (Improper Output Handling): sanitize all LLM-generated Markdown/HTML/JSON/SQL before rendering in UI or executing downstream.",
+      "title": "Validate generated values for their intended output sink.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L138",
       "severity": "P0",
-      "title": "OWASP LLM06 (Excessive Agency): AI tools/agents operate with minimal scoped permissions, schema-validated arguments, and human confirmation for destructive/external actions.",
+      "title": "Restrict model-triggered tool calls by principal, schema and operation.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L139",
       "severity": "P0",
-      "title": "OWASP LLM07 (System Prompt Leakage): never store secrets, internal endpoints, or business logic rules solely inside system prompts; enforce guardrails against prompt extraction.",
+      "title": "Keep secrets and authorization decisions outside instructions shown to a model.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L140",
       "severity": "P0",
-      "title": "OWASP LLM10 (Unbounded Consumption): enforce per-user/per-tier token budgets, max input length, max output tokens, request timeouts, and circuit breakers on all AI endpoints.",
+      "title": "Apply bounded time, output and resource budgets to model requests.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L141",
       "severity": "P0",
-      "title": "Dependency vulnerability audit (npm audit, pip-audit, cargo audit, govulncheck) shows 0 Critical and 0 High exploitable CVEs.",
+      "title": "Review dependency findings against actual versions and reachable code paths.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L142",
       "severity": "P0",
-      "title": "All external inputs validated at boundary using strict schemas (Zod, Joi, Pydantic, Go validator) with explicit type, length, range, and format limits.",
+      "title": "Use runtime validation at every externally supplied data boundary.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L143",
       "severity": "P0",
-      "title": "Zero prototype pollution (__proto__, constructor, prototype keys stripped/blocked in object merges).",
+      "title": "Merge structured values only into explicitly supported fields.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L144",
       "severity": "P0",
-      "title": "Zero insecure deserialization (pickle.loads, yaml.load without SafeLoader, PHP unserialize, Java ObjectInputStream on untrusted input).",
+      "title": "Select parsers designed for untrusted data.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L145",
       "severity": "P0",
-      "title": "Zero ReDoS (Regular Expression Denial of Service) vulnerable regexes on user-controlled input.",
+      "title": "Bound parser and pattern-matching work on long inputs.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L146",
       "severity": "P1",
-      "title": "OWASP LLM08 (Vector/Embedding Weaknesses): enforce tenant/user metadata filters on every vector DB query so RAG never leaks cross-tenant documents.",
+      "title": "Filter retrieval results by the requesting user's permissions.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L147",
       "severity": "P1",
-      "title": "OWASP LLM03/LLM04 (AI Supply Chain & Poisoning): pin model versions/snapshots, verify third-party model/dataset provenance, and validate user-uploaded RAG docs.",
+      "title": "Trace versions and trust decisions for model and dataset dependencies.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L148",
       "severity": "P1",
-      "title": "XML parsers (if used) disable DTDs and external entities to prevent XXE attacks.",
+      "title": "Disable unsupported external references in XML parsers.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L149",
       "severity": "P1",
-      "title": "SVG uploads sanitized (strip <script>, onload, external <use>/<foreignObject>) or converted to raster/served from isolated sandbox domain.",
+      "title": "Apply a safe rendering or sanitization policy to uploaded vector images.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L150",
       "severity": "P1",
-      "title": "Request body size limits enforced at both reverse proxy and app layer (e.g., 1 MB JSON limit, explicit cap for file uploads) to stop memory exhaustion DoS.",
+      "title": "Enforce input-size limits at the application and ingress layers.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L151",
       "severity": "P1",
-      "title": "HTTP Parameter Pollution prevented by explicitly handling array vs scalar query parameters.",
+      "title": "Define how duplicate query names and repeated form fields are interpreted.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L152",
       "severity": "P1",
-      "title": "Cryptographic randomness uses CSPRNG (crypto.randomBytes, secrets.token_urlsafe), never Math.random().",
+      "title": "Use a cryptographic generator for values relied on as secrets.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L153",
       "severity": "P1",
-      "title": "Data at rest encrypted (AES-256-GCM / KMS) for sensitive PII, API keys, and payment metadata stored in database.",
+      "title": "Protect sensitive stored values and constrain access to decryption keys.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L154",
       "severity": "P1",
-      "title": "Data in transit enforces TLS 1.2+ (prefer TLS 1.3) with modern AEAD ciphers; HTTP permanently redirects (301/308) to HTTPS.",
+      "title": "Verify TLS settings at each externally reachable service boundary.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L155",
       "severity": "P1",
-      "title": "Lockfiles (package-lock.json, pnpm-lock.yaml, poetry.lock, uv.lock) committed and installed with frozen/deterministic flags in CI/CD (npm ci).",
+      "title": "Confirm the lockfile reproduces the expected dependency graph.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L156",
       "severity": "P1",
-      "title": "Docker containers run as non-root user, use minimal pinned base images (no :latest), and drop unnecessary Linux capabilities.",
+      "title": "Run the deployed process with only the privileges it needs.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L157",
       "severity": "P1",
-      "title": "Zero secrets baked into Docker images or exposed via docker inspect env dumps; mount via secret manager or runtime env.",
+      "title": "Inject runtime secrets without embedding them in distributable images.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L158",
       "severity": "P1",
-      "title": "Rate limiting protects expensive endpoints (AI generation, search, PDF export, email/SMS send, image processing) independently of general API limits.",
+      "title": "Budget expensive requests per principal and per service.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L159",
       "severity": "P1",
-      "title": "Credit/usage metering deducts atomically with idempotency keys so parallel requests cannot double-spend free/paid credits.",
+      "title": "Make usage deductions atomic and resilient to retries.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L160",
       "severity": "P1",
-      "title": "Payment webhooks (Stripe/Razorpay/Paddle) verify signatures, enforce idempotency table, and never trust client-side \"payment_success=true\" redirects.",
+      "title": "Process payment events using authenticated, idempotent server-side state.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L161",
       "severity": "P1",
-      "title": "Email sending validates recipients, sets SPF/DKIM/DMARC records, and prevents header injection (\\r\\n).",
+      "title": "Validate mail inputs and keep delivery-domain checks scoped to release work.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L162",
       "severity": "P1",
-      "title": "PDF/HTML renderers (Puppeteer/Playwright/WeasyPrint) run sandboxed with network egress restricted to prevent local file/SSRF reads.",
+      "title": "Restrict document rendering to the resources required by the template.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L163",
       "severity": "P1",
-      "title": "Zip/archive extraction (if supported) guards against Zip Slip (../) and Zip Bombs (decompressed size and file count caps).",
+      "title": "Check archive entry paths and bound total expanded data before extraction.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L164",
       "severity": "P1",
-      "title": "Sensitive fields (passwords, tokens, card numbers, SSNs, auth headers) are scrubbed from all application logs and error trackers (Sentry).",
+      "title": "Inspect logs with synthetic sensitive fields and verify redaction.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L165",
       "severity": "P1",
-      "title": "Clickjacking prevented via X-Frame-Options: DENY and CSP frame-ancestors 'none'.",
+      "title": "Define which applications may embed sensitive pages.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L166",
       "severity": "P2",
-      "title": "Subdomain takeover prevented by auditing DNS records and removing dangling CNAMEs.",
+      "title": "Check ownership and lifecycle of DNS targets during release review.",
       "scope": "legacy-review",
-      "source": "legacy-520.md"
+      "source": "legacy-520.md",
+      "release_only": true
     },
     {
       "id": "L167",
       "severity": "P2",
-      "title": "Software Bill of Materials (SBOM) or dependency license audit verifies no incompatible copyleft license violations.",
+      "title": "Review distribution rights for actual dependencies in the build.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L168",
       "severity": "P2",
-      "title": "Automated dependency update alerts (Dependabot/Renovate) configured for security patches.",
+      "title": "Assign ownership for dependency maintenance and relevant security updates.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L169",
       "severity": "P2",
-      "title": "AI moderation/safety filters applied to user-generated public content and high-risk AI outputs.",
+      "title": "Apply the product's content policy to public submissions and model output.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L170",
       "severity": "P2",
-      "title": "Abuse detection tracks repeated 401/403/429 bursts and temporarily throttles/blocks abusive IP/device clusters.",
+      "title": "Review throttling thresholds and recovery for legitimate users.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L171",
       "severity": "P2",
-      "title": "Temporary files created during upload/media processing are deleted in finally blocks and swept by cron.",
+      "title": "Clean interrupted temporary uploads and processing intermediates.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L172",
       "severity": "P2",
-      "title": "CORS preflight responses cached appropriately (Access-Control-Max-Age) without weakening origin checks.",
+      "title": "Verify that preflight caching preserves origin-specific access decisions.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L173",
       "severity": "P2",
-      "title": "DNS CAA records configured to restrict certificate issuance to authorized CAs.",
+      "title": "Review certificate issuance policy for the production domain.",
       "scope": "legacy-review",
-      "source": "legacy-520.md"
+      "source": "legacy-520.md",
+      "release_only": true
     },
     {
       "id": "L174",
       "severity": "P2",
-      "title": "WAF / DDoS edge protection (Cloudflare/AWS WAF/Nginx limit_req) enabled for L7 flood mitigation.",
+      "title": "Size edge request protection for the actual public service.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L175",
       "severity": "P2",
-      "title": "Penetration-test smoke checklist (IDOR, XSS, SQLi, SSRF, CSRF, token replay, admin brute force) executed and verified clean.",
+      "title": "Verify relevant defensive controls through source review and local regression tests.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L176",
       "severity": "P0",
-      "title": "Zero links, buttons, redirects, or references to the Admin Panel URL anywhere on public pages, user dashboards, footers, or error pages.",
+      "title": "Only expose administrative navigation to intended roles.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L177",
       "severity": "P0",
-      "title": "Admin routes are never listed in robots.txt, sitemap.xml, OpenAPI public docs, or public marketing pages.",
+      "title": "Review discovery metadata for the intended visibility of management pages.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L178",
       "severity": "P0",
-      "title": "Admin frontend code is split into a completely separate build/bundle or isolated admin origin so public JS chunks contain zero admin route paths or admin API endpoints.",
+      "title": "Isolate the administrative surface according to the threat model.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L179",
       "severity": "P0",
-      "title": "Non-standard, non-guessable admin path or isolated admin subdomain (ops.<domain> / VPN-gated host) used instead of exposed /admin or /wp-admin.",
+      "title": "Gate the admin entry point with identity and network policy where appropriate.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L180",
       "severity": "P0",
-      "title": "Admin authentication uses an isolated admin identity/role check with mandatory MFA (TOTP/WebAuthn); normal user accounts cannot access admin routes even if they know the URL.",
+      "title": "Exercise privileged sign-in with the required additional factor.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L181",
       "severity": "P0",
-      "title": "Every single admin API endpoint enforces server-side requireAdminRole + granular permission checks (RBAC: SuperAdmin, Ops, Support, Billing, ReadOnly).",
+      "title": "Map each management operation to an explicit permission.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L182",
       "severity": "P0",
-      "title": "Zero hardcoded feature flags, plan limits, pricing numbers, trial lengths, or AI model names in frontend or backend code; all managed dynamically from Admin Panel.",
+      "title": "Keep mutable business limits in a controlled, validated source.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L183",
       "severity": "P0",
-      "title": "Zero hardcoded UI banners, maintenance messages, onboarding tips, legal links, or support contacts; all editable from Admin Panel.",
+      "title": "Give operational messages a documented editing and approval path.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L184",
       "severity": "P0",
-      "title": "Admin can view, search, filter, suspend, ban, unban, verify, and soft/hard delete any user account with immediate session revocation.",
+      "title": "Scope user-management operations and retain an audit trail.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L185",
       "severity": "P0",
-      "title": "Admin can view all registered devices per user, revoke individual devices, or force global sign-out across all devices.",
+      "title": "Trace a device revocation from admin action to affected session.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L186",
       "severity": "P0",
-      "title": "Admin can manage subscription plans, pricing tiers, credit allocations, promo/coupon codes, and manual credit adjustments with audit trail.",
+      "title": "Version commercial terms changed through administration.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L187",
       "severity": "P0",
-      "title": "Admin can toggle any app feature on/off globally, per plan tier, or per percentage rollout (kill switches for every risky or paid feature).",
+      "title": "Test a feature rollout for distinct audiences.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L188",
       "severity": "P0",
-      "title": "Admin can switch AI models, fallback providers, temperature/token caps, system prompt templates, and per-tier rate limits without redeploying code.",
+      "title": "Validate model-provider changes before they affect active requests.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L189",
       "severity": "P0",
-      "title": "Admin can trigger Maintenance Mode (with custom message, ETA, and admin bypass allowlist) instantly without touching servers.",
+      "title": "Exercise entry into and recovery from maintenance mode.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L190",
       "severity": "P0",
-      "title": "Admin can enforce minimum client app version (soft update prompt vs mandatory force-update wall) for web, mobile, and desktop apps.",
+      "title": "Check client compatibility enforcement and update messaging.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L191",
       "severity": "P0",
-      "title": "Admin can manage IP/device/country blocklists and emergency rate-limit tightening rules in real time.",
+      "title": "Make emergency restriction changes traceable and reversible.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L192",
       "severity": "P0",
-      "title": "Admin can view and manage API keys, third-party integration health, webhook delivery logs, and manual webhook retries.",
+      "title": "Redact integration secrets from administrative diagnostics.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L193",
       "severity": "P0",
-      "title": "Every mutating Admin action writes an immutable audit log entry (admin_id, action, target_id, before_json, after_json, ip, user_agent, timestamp).",
+      "title": "Record actor, target and outcome for management changes.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L194",
       "severity": "P0",
-      "title": "Audit logs are append-only; even admins cannot edit or delete historical audit records via the UI or standard API.",
+      "title": "Prevent ordinary administrative edits from rewriting audit history.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L195",
       "severity": "P0",
-      "title": "Admin IP allowlist / Cloudflare Access / Zero-Trust tunnel supported and documented for production admin isolation.",
+      "title": "Review any additional access layer guarding an operations console.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L196",
       "severity": "P1",
-      "title": "Admin dashboard displays live system health: active users, requests/sec, error rate, DB pool usage, Redis memory, queue depth, and AI spend.",
+      "title": "Show health indicators with named sources and freshness.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L197",
       "severity": "P1",
-      "title": "Admin can inspect failed background jobs, dead-letter queues (DLQ), and safely retry or purge jobs.",
+      "title": "Retry a failed job safely using a synthetic dead-letter fixture.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L198",
       "severity": "P1",
-      "title": "Admin can manage transactional email/notification templates and preview them before publishing.",
+      "title": "Preview notification templates against representative data before activation.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L199",
       "severity": "P1",
-      "title": "Admin can broadcast in-app announcements/alerts targeted by platform (Web/iOS/Android/Desktop) or user segment.",
+      "title": "Verify the actual audience of a scheduled announcement.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L200",
       "severity": "P1",
-      "title": "Admin can manage CMS/static content (FAQ, changelog, pricing copy, landing hero text, terms/privacy versions) without code deploys.",
+      "title": "Review content changes through preview and version history.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L201",
       "severity": "P1",
-      "title": "Admin can inspect user-reported bugs, abuse flags, and content moderation queues with one-click resolve/action workflows.",
+      "title": "Exercise the moderation handoff and its audit trail.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L202",
       "severity": "P1",
-      "title": "Admin can export filtered analytics/billing reports (CSV/JSON) with PII masking options and export audit logging.",
+      "title": "Apply access and field restrictions to exported reports.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L203",
       "severity": "P1",
-      "title": "Destructive admin actions (delete user, purge cache, refund payment, reset quotas, disable feature) require explicit typed confirmation modal.",
+      "title": "Require an explicit consequence-aware step for destructive operations.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L204",
       "severity": "P1",
-      "title": "Admin forms validate every config change against strict server-side schemas so a typo (e.g., negative rate limit or invalid JSON) cannot crash production.",
+      "title": "Validate administrative configuration against typed bounds.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L205",
       "severity": "P1",
-      "title": "Config versioning enabled in Admin Panel with one-click rollback to any previous working configuration snapshot.",
+      "title": "Restore an earlier valid configuration in a disposable environment.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L206",
       "severity": "P1",
-      "title": "Admin session timeout is stricter than standard users (e.g., 30 min idle timeout, 8 hr absolute max) with zero \"Remember me for 30 days\".",
+      "title": "Apply session-duration rules appropriate to privileged access.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L207",
       "severity": "P1",
-      "title": "Admin login rate-limited aggressively with instant alert to owner on repeated failed admin login attempts.",
+      "title": "Bound privileged sign-in attempts and verify the test alert path.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L208",
       "severity": "P1",
-      "title": "Admin routes return 404 Not Found (not 403 or redirect to /admin/login) to unauthenticated or non-admin requests to prevent route discovery.",
+      "title": "Check the public response to an unauthorized management request.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L209",
       "severity": "P1",
-      "title": "Admin UI sets Cache-Control: no-store, no-cache, must-revalidate and X-Robots-Tag: noindex, nofollow on every response.",
+      "title": "Keep management pages out of shared caches and public search discovery.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L210",
       "severity": "P1",
-      "title": "Admin can view real-time AI/vendor cost breakdown per user, per feature, and per model with automated spend-cap alerts.",
+      "title": "Attribute provider usage to the appropriate service and scope.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L211",
       "severity": "P1",
-      "title": "Admin can grant/revoke beta access, custom enterprise limits, or temporary grace periods for specific accounts.",
+      "title": "Expire temporary entitlement changes at the agreed time.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L212",
       "severity": "P1",
-      "title": "Admin can manage OAuth/SSO providers, allowed signup domains, and toggle public registration open/closed (waitlist mode).",
+      "title": "Review SSO and registration-policy changes for lockout risk.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L213",
       "severity": "P1",
-      "title": "Admin can manage storage quotas, orphaned file cleanup triggers, and media processing limits.",
+      "title": "Bound administrative storage controls and protect active uploads.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L214",
       "severity": "P1",
-      "title": "Admin can view live connected WebSocket/SSE client counts and broadcast forced client config refresh.",
+      "title": "Limit operational connection metadata to authorized staff.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L215",
       "severity": "P1",
-      "title": "SuperAdmin role creation/modification requires existing SuperAdmin MFA confirmation; zero self-escalation paths.",
+      "title": "Protect changes to the highest administrative role with additional checks.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L216",
       "severity": "P2",
-      "title": "Admin UI is fully responsive, keyboard-navigable, and fast even on 100k+ user tables (server-side pagination, sorting, and indexed search).",
+      "title": "Test dense admin tables with keyboard navigation and a large fixture.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L217",
       "severity": "P2",
-      "title": "Admin bulk actions (bulk email, bulk tag, bulk revoke) execute asynchronously via job queue with progress indicator rather than timing out HTTP requests.",
+      "title": "Track asynchronous bulk work with progress, cancellation and partial failures.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L218",
       "severity": "P2",
-      "title": "Admin panel includes a \"Dry Run / Preview\" mode for pricing, feature flags, and banner changes before going live.",
+      "title": "Preview widespread policy changes before applying them.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L219",
       "severity": "P2",
-      "title": "Admin secrets (such as rotated third-party keys entered via UI) are encrypted at rest with KMS/AES-256-GCM and masked (sk-...xxxx) after save.",
+      "title": "Store administrative integration secrets with a restricted access path.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L220",
       "severity": "P2",
-      "title": "Admin panel has zero hardcoded test charts or static mock KPIs; every metric queries real production telemetry.",
+      "title": "Label operational metrics with a real source and reporting window.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L221",
       "severity": "P2",
-      "title": "Admin activity feed allows filtering by admin user, entity type, date range, and severity.",
+      "title": "Filter audit events without losing actor, target or timestamp.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L222",
       "severity": "P2",
-      "title": "Admin can configure custom webhook destinations for critical business alerts (Slack/Discord/Telegram/Email).",
+      "title": "Validate external alert destinations and minimize transmitted content.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L223",
       "severity": "P2",
-      "title": "Admin can trigger manual DB backup verification or export anonymized staging snapshots safely.",
+      "title": "Rehearse backup verification with an isolated, non-sensitive dataset.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L224",
       "severity": "P2",
-      "title": "Admin UI displays current deployed git commit SHA, environment badge, and active config_epoch version.",
+      "title": "Expose build and configuration identifiers to the right operators.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L225",
       "severity": "P2",
-      "title": "Complete A-to-Z Admin coverage audit verifies every user-facing feature in the app has a corresponding Admin control or toggle.",
+      "title": "Map each managed feature to the minimum operator capability it needs.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L226",
       "severity": "P0",
-      "title": "Every Admin Panel config/content/flag write atomically commits to DB AND increments a monotonic global config_epoch counter.",
+      "title": "Commit a configuration change and its revision atomically.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L227",
       "severity": "P0",
-      "title": "Admin write handler immediately publishes a config:invalidated event with { epoch, scope, keys } over Redis Pub/Sub (or NATS/Kafka).",
+      "title": "Emit change notifications only for committed revisions.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L228",
       "severity": "P0",
-      "title": "Every backend app worker subscribes to Redis Pub/Sub and purges its local L1 in-memory cache immediately on receiving an invalidation event (< 100ms propagation).",
+      "title": "Refresh affected process-local caches across worker instances.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L229",
       "severity": "P0",
-      "title": "Admin write immediately deletes or atomically overwrites all affected Redis L2 cache keys/hashes (zero waiting for TTL expiry).",
+      "title": "Invalidate distributed cache entries by affected scope.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L230",
       "severity": "P0",
-      "title": "Connected web, mobile, and desktop clients receive real-time push deltas via WebSocket or Server-Sent Events (SSE) whenever Admin updates app config, flags, banners, or user entitlements.",
+      "title": "Deliver only authorized changes to subscribed clients.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L231",
       "severity": "P0",
-      "title": "Client apps automatically update in-memory state (React Query/SWR/Zustand/Redux/Riverpod) upon receiving a push delta without requiring manual page reload or app restart.",
+      "title": "Update the untouched client view without requiring a manual reload.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L232",
       "severity": "P0",
-      "title": "Every API response includes an X-Config-Epoch header; if a client detects a newer epoch than its local state, it immediately refetches fresh config.",
+      "title": "Reconcile a client whose version trails the provider.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L233",
       "severity": "P0",
-      "title": "CDN cache invalidation (Cloudflare/Fastly/CloudFront tag or surrogate-key purge API) triggers automatically on Admin CMS/pricing/public-page updates.",
+      "title": "Invalidate publicly cached content when its source changes.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L234",
       "severity": "P0",
-      "title": "Dynamic config and authenticated API endpoints send Cache-Control: no-store, no-cache, must-revalidate, private so browsers and proxies never serve stale auth or admin-controlled data.",
+      "title": "Set cache policy according to representation sensitivity.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L235",
       "severity": "P0",
-      "title": "Static JS/CSS/media assets use content-hashed filenames (app.[contenthash].js) with immutable caching, while index.html and manifest files use Cache-Control: no-cache so deployments take effect immediately.",
+      "title": "Publish immutable cache lifetimes only for content-addressed assets.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L236",
       "severity": "P0",
-      "title": "Service Workers / PWAs (if present) bypass cache for /api/* and config endpoints, check for updates on navigation, and purge stale cache buckets when config_epoch or app version bumps.",
+      "title": "Check service-worker behaviour after a session or configuration change.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L237",
       "severity": "P0",
-      "title": "User ban, role change, plan upgrade/downgrade, or device revocation in Admin propagates immediately to all app workers and active WebSocket/SSE connections.",
+      "title": "Revoke obsolete privileges consistently across cached decisions.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L238",
       "severity": "P1",
-      "title": "Admin Panel includes an emergency \"Purge All Caches (L1 + Redis + CDN + Client Broadcast)\" button with confirmation and live completion status.",
+      "title": "Bound emergency cache operations by environment and namespace.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L239",
       "severity": "P1",
-      "title": "Cache stampede (thundering herd) protection implemented via single-flight locking / probabilistic early refresh when hot keys are purged simultaneously.",
+      "title": "Coalesce concurrent refreshes of an expired hot record.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L240",
       "severity": "P1",
-      "title": "Cache keys use explicit version prefixes (v{epoch}:tenant:{id}:...) so bulk invalidation is O(1) without blocking Redis with KEYS *.",
+      "title": "Include tenant and schema revision in cache identity where needed.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L241",
       "severity": "P1",
-      "title": "Zero usage of blocking Redis KEYS or FLUSHALL commands in production code; use SCAN, key versioning, or scoped tag sets.",
+      "title": "Avoid broad blocking cache operations in request paths.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L242",
       "severity": "P1",
-      "title": "SSE/WebSocket clients implement exponential backoff with jitter on reconnect and send their last seen config_epoch to catch up on missed updates.",
+      "title": "Resume subscriptions from a known position or re-fetch a snapshot.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L243",
       "severity": "P1",
-      "title": "Mobile and desktop apps re-validate config_epoch on every app foreground/resume event (visibilitychange / AppState active).",
+      "title": "Reconcile data when a backgrounded application becomes active.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L244",
       "severity": "P1",
-      "title": "Client-side IndexedDB/SQLite/AsyncStorage caches store config_epoch metadata and auto-evict stale entries immediately on epoch mismatch.",
+      "title": "Version persistent client cache entries and evict incompatible data.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L245",
       "severity": "P1",
-      "title": "ETag / If-None-Match conditional requests used on semi-static endpoints to keep bandwidth low while guaranteeing instant freshness on change.",
+      "title": "Verify conditional requests across changed and unchanged resources.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L246",
       "severity": "P1",
-      "title": "Multi-instance deployments share session/revocation/rate-limit/cache-invalidation state via centralized Redis, never isolated per-process memory alone.",
+      "title": "Share security-relevant state among horizontally scaled instances.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L247",
       "severity": "P1",
-      "title": "Database read replicas (if used) handle read-after-write consistency for Admin mutations by routing immediate post-write reads to primary.",
+      "title": "Read a newly committed update through an appropriate consistency path.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L248",
       "severity": "P1",
-      "title": "Real-time invalidation pipeline degrades gracefully: if Redis Pub/Sub drops briefly, workers fall back to short TTL polling (<= 5s) and reconnect automatically.",
+      "title": "Recover from a lost invalidation event with a fresh snapshot.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L249",
       "severity": "P1",
-      "title": "Feature flag changes take effect on the very next request without restarting PM2/Docker/systemd services.",
+      "title": "Apply feature configuration within its documented propagation budget.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L250",
       "severity": "P1",
-      "title": "Maintenance Mode activation immediately intercepts active sessions and displays the live maintenance screen within seconds.",
+      "title": "Show maintenance state consistently to clients already using the app.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L251",
       "severity": "P1",
-      "title": "Pricing and plan-limit changes reflect immediately in checkout, quota checks, and pricing UI without stale cached prices.",
+      "title": "Keep displayed pricing and enforced entitlements on compatible revisions.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L252",
       "severity": "P1",
-      "title": "AI prompt/model switches from Admin take effect on the very next inference request with zero stale worker cache.",
+      "title": "Use the expected model configuration on subsequent requests.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L253",
       "severity": "P1",
-      "title": "CDN never caches responses containing Set-Cookie, Authorization, or user-specific headers.",
+      "title": "Separate user-dependent responses from public CDN objects.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L254",
       "severity": "P2",
-      "title": "Cache hit/miss ratio and invalidation latency metrics are instrumented and visible in monitoring/Admin.",
+      "title": "Measure invalidation delay for a real affected consumer.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L255",
       "severity": "P2",
-      "title": "Redis TTLs include small random jitter (+/- 10%) to prevent synchronized mass expiration spikes.",
+      "title": "Distribute cache expirations where synchronized refreshes are expensive.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L256",
       "severity": "P2",
-      "title": "Broadcast payload sizes over WebSocket/SSE are compact deltas (not full DB dumps) to avoid bandwidth spikes when thousands of users are online.",
+      "title": "Limit event size and fields to the recipient's actual needs.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L257",
       "severity": "P2",
-      "title": "Admin UI shows live confirmation timestamp when L1, Redis, CDN, and client broadcast acknowledgments complete.",
+      "title": "Distinguish committed configuration from downstream delivery acknowledgement.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L258",
       "severity": "P2",
-      "title": "Next.js/SSR apps (if used) call revalidateTag / revalidatePath programmatically from Admin write handlers.",
+      "title": "Revalidate server-rendered pages that depend on edited content.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L259",
       "severity": "P2",
-      "title": "Optimistic UI updates in Admin roll back cleanly and display exact errors if the server write or cache invalidation fails.",
+      "title": "Restore local state after a rejected optimistic admin change.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L260",
       "severity": "P2",
-      "title": "Automated integration test verifies Admin update -> Redis purge -> WebSocket/SSE push -> fresh client read completes in < 1 second.",
+      "title": "Test an update end to end with a second untouched session.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L261",
       "severity": "P2",
-      "title": "Browser bfcache (pageshow persisted event) triggers lightweight epoch check so Back-button navigation never shows stale revoked UI.",
+      "title": "Recheck sensitive state after browser history restoration.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L262",
       "severity": "P2",
-      "title": "GraphQL/Apollo or React Query caches normalize entities by ID and evict/update deterministically on real-time events.",
+      "title": "Handle entity changes consistently across normalized client caches.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L263",
       "severity": "P2",
-      "title": "Static asset CDN purge only targets changed paths/tags, preserving cache warmth for unaffected assets.",
+      "title": "Invalidate only changed public assets when possible.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L264",
       "severity": "P2",
-      "title": "WebSocket/SSE gateway handles graceful rolling restarts without dropping all clients simultaneously (staggered reconnect jitter).",
+      "title": "Exercise subscriber reconnect across a service restart.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L265",
       "severity": "P2",
-      "title": "Cache memory caps prevent unbounded L1 in-memory map growth (use bounded LRU cache with max entries/bytes).",
+      "title": "Bound cache growth and inspect eviction behaviour with representative data.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L266",
       "severity": "P0",
-      "title": "Target VPS specifications (vCPU cores C, RAM R GB, SSD/NVMe IOPS, bandwidth, colocated vs dedicated DB) confirmed with user or explicitly baselined.",
+      "title": "Record the environment and workload behind every sizing estimate.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L267",
       "severity": "P0",
-      "title": "Nginx/Caddy worker_processes auto and worker_connections tuned to VPS capacity (4096-8192) with worker_rlimit_nofile >= 65535.",
+      "title": "Check ingress connection budgets against measured demand.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L268",
       "severity": "P0",
-      "title": "Linux OS file descriptor limits (ulimit -n 65535+), net.core.somaxconn >= 4096, and net.ipv4.ip_local_port_range documented/applied for high concurrency.",
+      "title": "Review OS resource limits using existing configuration and measurements.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L269",
       "severity": "P0",
-      "title": "Application worker count tuned to VPS vCPU: Node.js PM2/cluster max(1, C - 1) when DB is colocated (or C on dedicated app VPS); Python Gunicorn/Uvicorn C async workers or (2 * C) + 1 sync workers.",
+      "title": "Size worker concurrency alongside co-located database costs.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L270",
       "severity": "P0",
-      "title": "Memory ceilings explicitly configured per process (Node --max-old-space-size, Docker mem_limit, systemd MemoryMax) so traffic spikes never trigger Linux OOM-killer cascade.",
+      "title": "Keep per-process memory budgets within machine limits.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L271",
       "severity": "P0",
-      "title": "Database connection pooling (PgBouncer transaction pooling or tuned app pool) prevents connection exhaustion under thousands of concurrent users.",
+      "title": "Budget pooled database connections across all workers.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L272",
       "severity": "P0",
-      "title": "PostgreSQL tuned to VPS RAM (shared_buffers = 25% R, effective_cache_size = 50-75% R, work_mem sized safely for max connections, random_page_cost = 1.1 for SSD/NVMe).",
+      "title": "Select database settings from representative queries and memory pressure.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L273",
       "severity": "P0",
-      "title": "Redis configured with explicit maxmemory (e.g., 10-20% R), maxmemory-policy allkeys-lru (for cache) or noeviction (for queues/sessions in separate DB/instance).",
+      "title": "Distinguish disposable cache data from state requiring durable storage.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L274",
       "severity": "P0",
-      "title": "Heavy/slow tasks (AI inference, audio/video processing, PDF generation, bulk emails, webhooks) offloaded to async background worker queues (BullMQ/Celery/Sidekiq) with concurrency caps.",
+      "title": "Move long-running work off the interactive request path when justified.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L275",
       "severity": "P0",
-      "title": "Zero blocking synchronous I/O (readFileSync, CPU-heavy crypto loops, sync compression) on the main Node.js/Python async event loop.",
+      "title": "Measure blocking operations on the main request thread.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L276",
       "severity": "P0",
-      "title": "Upstream HTTP keepalive connection pools enabled between Nginx/reverse proxy and app workers to eliminate TCP handshake overhead.",
+      "title": "Reuse upstream connections with bounded pooling.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L277",
       "severity": "P0",
-      "title": "Strict timeouts enforced at every network hop: client request timeout, Nginx proxy_read_timeout, DB statement_timeout, and third-party AI API timeouts.",
+      "title": "Set timeouts that leave callers time to recover.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L278",
       "severity": "P0",
-      "title": "Backpressure and graceful load shedding implemented (return 503 Retry-After or queue smoothly when worker/queue saturation exceeds threshold instead of crashing).",
+      "title": "Apply bounded admission control when queues fill.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L279",
       "severity": "P0",
-      "title": "Graceful shutdown (SIGTERM/SIGINT) stops accepting new connections, drains in-flight requests, flushes logs, and closes DB/Redis pools cleanly.",
+      "title": "Drain accepted work on graceful termination.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L280",
       "severity": "P0",
-      "title": "Multi-layer rate limiting (Nginx edge + Redis sliding window per IP/user/device) absorbs traffic floods before they hit the database.",
+      "title": "Test request budgets at the edge and application boundary.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L281",
       "severity": "P1",
-      "title": "HTTP/2 (and HTTP/3 QUIC where supported) plus Brotli/Gzip compression enabled at reverse proxy for all compressible assets.",
+      "title": "Measure transport and compression choices against actual representations.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L282",
       "severity": "P1",
-      "title": "Zero N+1 database queries on list, feed, or dashboard endpoints (verified via query logging/EXPLAIN).",
+      "title": "Count queries per list response as the fixture size grows.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L283",
       "severity": "P1",
-      "title": "Every frequent WHERE, JOIN, ORDER BY, and foreign key column has an appropriate composite/B-tree/GIN index verified with EXPLAIN ANALYZE.",
+      "title": "Inspect plans for recurring filters, joins and ordering.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L284",
       "severity": "P1",
-      "title": "All list endpoints enforce strict pagination (limit <= 100, cursor/keyset pagination for large tables); zero unbounded SELECT * queries.",
+      "title": "Cap page size and verify stable navigation between pages.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L285",
       "severity": "P1",
-      "title": "Streaming responses (SSE/chunked transfer) used for AI token generation and large file downloads so RAM usage stays flat regardless of payload size.",
+      "title": "Apply streaming backpressure and handle client disconnection.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L286",
       "severity": "P1",
-      "title": "Circuit breakers and exponential backoff with jitter wrap all external third-party APIs (LLM providers, payment gateways, email/SMS) so vendor outages do not hang app workers.",
+      "title": "Bound retries and deadlines for failing external providers.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L287",
       "severity": "P1",
-      "title": "Static assets and user uploads served via CDN/object storage (Cloudflare R2/S3/Nginx direct), never streamed through Node/Python app workers.",
+      "title": "Serve large public assets through a suitable independent delivery path.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L288",
       "severity": "P1",
-      "title": "WebSocket/SSE servers tuned for high open-connection counts (heartbeat ping/pong, idle timeout cleanup, memory-lean per-connection state).",
+      "title": "Measure subscription capacity, heartbeat cost and idle cleanup.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L289",
       "severity": "P1",
-      "title": "Auto-restart supervisor (systemd / PM2 / Docker restart: unless-stopped) configured with crash-loop backoff and health checks.",
+      "title": "Verify restart behaviour and repeated-failure backoff.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L290",
       "severity": "P1",
-      "title": "Swap file (2-4 GB on NVMe with vm.swappiness=10) configured on single-node VPS as OOM safety cushion without degrading normal latency.",
+      "title": "Choose memory-pressure recovery from the service's constraints.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L291",
       "severity": "P1",
-      "title": "Log rotation (logrotate / Docker max-size + max-file) configured so logs never fill VPS disk to 100%.",
+      "title": "Exercise log rotation within the available storage budget.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L292",
       "severity": "P1",
-      "title": "Load test script (k6 / Artillery / Locust) included and verified against VPS target concurrency (p95 latency, error rate < 0.5%, memory stability).",
+      "title": "Use an approved bounded workload and record its duration and concurrency.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L293",
       "severity": "P1",
-      "title": "Memory leak check verifies heap usage stabilizes under sustained load without monotonic growth.",
+      "title": "Compare memory after repeated workload and recovery cycles.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L294",
       "severity": "P1",
-      "title": "Database connection leaks prevented by using scoped/automatic pool release (try/finally or ORM managed transactions).",
+      "title": "Verify database connections return to the pool after errors.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L295",
       "severity": "P1",
-      "title": "Expensive read queries (analytics, leaderboards, aggregations) served from materialized views, pre-aggregated tables, or Redis caches.",
+      "title": "Measure costly aggregates before choosing precomputation.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L296",
       "severity": "P2",
-      "title": "Dedicated queue worker concurrency scaled separately from web worker concurrency so AI bursts never starve API login/UI responsiveness.",
+      "title": "Budget queue concurrency independently of interactive capacity.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L297",
       "severity": "P2",
-      "title": "Static build assets pre-compressed (.br and .gz) at build time so Nginx serves compressed files with zero runtime CPU cost.",
+      "title": "Check content negotiation for precompressed assets.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L298",
       "severity": "P2",
-      "title": "DNS TTLs and reverse proxy upstreams configured cleanly for zero-downtime blue/green or rolling deployments.",
+      "title": "Review traffic cutover and rollback paths for a hosted release.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L299",
       "severity": "P2",
-      "title": "Firewall (ufw/nftables/security groups) closes all ports except 80, 443, and locked-down SSH (key-only, non-root, Fail2ban); DB (5432) and Redis (6379) bound strictly to 127.0.0.1 or private VPC.",
+      "title": "Compare exposed network services with the deployment's intended surface.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L300",
       "severity": "P2",
-      "title": "Unattended OS security updates configured on VPS without auto-rebooting during peak traffic.",
+      "title": "Schedule platform patching and confirm recovery expectations.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L301",
       "severity": "P2",
-      "title": "CPU profiling / slow-query logging (pg_stat_statements, log_min_duration_statement = 200ms) enabled to catch regressions early.",
+      "title": "Profile a representative slow path before tuning it.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L302",
       "severity": "P2",
-      "title": "Image/media uploads automatically resized/compressed (WebP/AVIF) asynchronously to protect bandwidth and storage.",
+      "title": "Process expensive media transformations with bounded workers.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L303",
       "severity": "P2",
-      "title": "Scheduled cron jobs use distributed Redis locks (SET NX PX) so multi-worker deployments never execute duplicate cron runs.",
+      "title": "Prevent duplicate scheduled jobs across multiple workers.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L304",
       "severity": "P2",
-      "title": "Horizontal scaling readiness: app tier is stateless (no local-disk sessions or local-only uploaded files).",
+      "title": "Identify instance-local state that breaks horizontal scaling.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L305",
       "severity": "P2",
-      "title": "Capacity plan documents exact user-concurrency ceiling for current VPS and clear trigger thresholds for vertical/horizontal upgrade.",
+      "title": "Record the measured bottleneck and the trigger for additional capacity.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L306",
       "severity": "P0",
-      "title": "All schema changes managed via versioned, reproducible migration files (Prisma/Drizzle/Alembic/Flyway); zero manual ad-hoc prod schema edits.",
+      "title": "Keep schema changes repeatable from a clean database.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L307",
       "severity": "P0",
-      "title": "Migrations are backward-compatible (expand-and-contract pattern) so zero-downtime deploys never break running workers.",
+      "title": "Verify compatibility between old and new callers during migration.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L308",
       "severity": "P0",
-      "title": "Automated daily encrypted database backups stored off-server (separate region S3/R2/Backblaze) with retention policy (e.g., 7 daily, 4 weekly, 3 monthly).",
+      "title": "Store recoverable backups in a distinct failure domain.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L309",
       "severity": "P0",
-      "title": "Point-in-Time Recovery (PITR / WAL archiving) enabled for transactional production databases.",
+      "title": "Check recovery granularity against the business loss budget.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L310",
       "severity": "P0",
-      "title": "Backup restore procedure tested on a clean instance to verify RPO/RTO and backup integrity (untested backups do not count).",
+      "title": "Time a restore into an empty disposable instance.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L311",
       "severity": "P0",
-      "title": "Foreign key constraints, NOT NULL, UNIQUE, and CHECK constraints enforced at database level (not just app validation).",
+      "title": "Express critical invariants as database constraints.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L312",
       "severity": "P0",
-      "title": "Financial, credit, and inventory mutations execute inside ACID database transactions with atomic rollback on partial failure.",
+      "title": "Commit related quantity, balance or inventory updates together.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L313",
       "severity": "P0",
-      "title": "Database user for application runtime uses least-privilege role (CRUD only, no SUPERUSER or DROP DATABASE privileges).",
+      "title": "Restrict the application's database role to its required operations.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L314",
       "severity": "P1",
-      "title": "Soft-delete (deleted_at) implemented on critical business entities with consistent query filtering so deleted records never leak.",
+      "title": "Apply deletion and retention policy consistently to reads and restores.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L315",
       "severity": "P1",
-      "title": "All timestamps stored in UTC (TIMESTAMPTZ) in database and converted to user timezone only in presentation layer.",
+      "title": "Test timestamp storage across a daylight-saving or locale boundary.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L316",
       "severity": "P1",
-      "title": "Monetary values stored as integer minor units (cents/paise) or exact DECIMAL/NUMERIC, never floating-point FLOAT/DOUBLE.",
+      "title": "Represent money with the currency's documented precision.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L317",
       "severity": "P1",
-      "title": "Idempotency keys stored with unique index for billing, webhooks, credit grants, and external side-effecting APIs.",
+      "title": "Persist idempotency identity together with the durable operation result.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L318",
       "severity": "P1",
-      "title": "Object storage (S3/R2) buckets have public access blocked by default; only explicitly public CDN prefixes are readable.",
+      "title": "Classify stored objects by intended visibility.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L319",
       "severity": "P1",
-      "title": "Object storage lifecycle rules automatically expire abandoned multipart uploads and temporary processing files.",
+      "title": "Expire abandoned uploads without affecting completed objects.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L320",
       "severity": "P1",
-      "title": "Database autovacuum and index bloat monitoring configured for high-churn tables (sessions, audit logs, queues).",
+      "title": "Inspect high-churn tables for maintenance pressure.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L321",
       "severity": "P1",
-      "title": "High-volume append-only tables (audit logs, usage events, webhook logs) have retention/archival or time-based partitioning strategy.",
+      "title": "Bound retention of append-only event history.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L322",
       "severity": "P1",
-      "title": "Deadlock retry logic implemented for high-contention update transactions.",
+      "title": "Retry transaction conflicts only when doing so preserves semantics.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L323",
       "severity": "P1",
-      "title": "Connection string enforces SSL/TLS (sslmode=require or verify-full) when database is hosted on a separate node.",
+      "title": "Verify the database connection's peer and transport requirements.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L324",
       "severity": "P1",
-      "title": "Seed scripts are strictly idempotent and clearly separated from production migrations so prod never receives fake seed users.",
+      "title": "Keep synthetic seed data separate from deployment migrations.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L325",
       "severity": "P1",
-      "title": "Redis persistence (AOF appendonly yes / RDB snapshots) enabled on instances holding job queues or durable state.",
+      "title": "Match queue durability requirements to the storage configuration.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L326",
       "severity": "P2",
-      "title": "Database slow-query and lock-wait alerts configured before locks cascade into outages.",
+      "title": "Observe lock waits and slow queries before they exhaust capacity.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L327",
       "severity": "P2",
-      "title": "Full-text search uses proper DB indexes (tsvector / GIN) or dedicated search engine rather than LIKE '%term%' full table scans.",
+      "title": "Index search according to supported matching and ordering.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L328",
       "severity": "P2",
-      "title": "JSONB columns (where used) have schema validation at write time and GIN indexes if queried.",
+      "title": "Validate document-shaped fields and index real lookup paths.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L329",
       "severity": "P2",
-      "title": "Orphaned record cleanup job verifies storage objects vs DB rows periodically.",
+      "title": "Reconcile storage references before deleting apparently unused files.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L330",
       "severity": "P2",
-      "title": "Data export (GDPR/user export) streams records asynchronously rather than loading entire tables into RAM.",
+      "title": "Stream large exports while preserving tenant and field restrictions.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L331",
       "severity": "P2",
-      "title": "Database disk usage alert fires at 70% warning and 85% critical threshold.",
+      "title": "Set storage thresholds that allow time for remediation.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L332",
       "severity": "P2",
-      "title": "Encryption key rotation plan documented for application-level encrypted DB columns.",
+      "title": "Exercise data-key rotation on synthetic encrypted records.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L333",
       "severity": "P2",
-      "title": "Staging environment mirrors production DB engine version and extensions exactly.",
+      "title": "Use a representative database engine for migration verification.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L334",
       "severity": "P2",
-      "title": "Zero cross-environment contamination: production credentials never accessible from local dev or staging.",
+      "title": "Keep local and staging credentials isolated from production.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L335",
       "severity": "P2",
-      "title": "Disaster recovery runbook documents step-by-step recovery for VPS failure, DB corruption, DNS cutover, and secret compromise.",
+      "title": "Document recovery ownership and dependency order.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L336",
       "severity": "P2",
-      "title": "Read/write separation or replica failover tested if running multi-node DB.",
+      "title": "Verify behaviour during a replica handover when replicas exist.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L337",
       "severity": "P2",
-      "title": "Large data backfills run in throttled batches (500-1000 rows) with sleep intervals to avoid locking production tables.",
+      "title": "Resume a bounded data backfill safely after interruption.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L338",
       "severity": "P2",
-      "title": "Character encoding standardized to UTF-8 (utf8mb4 on MySQL) across DB, tables, and connections for full Unicode/emoji/Indic language support.",
+      "title": "Test international text throughout storage, indexing and retrieval.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L339",
       "severity": "P2",
-      "title": "Sequence/UUID collision and max-integer overflow checks verified (BIGINT used for high-volume event counters).",
+      "title": "Confirm identifier space and counters tolerate expected growth.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L340",
       "severity": "P2",
-      "title": "Database backup encryption keys stored separately from the backup storage bucket.",
+      "title": "Keep backup keys recoverable independently of the backup store.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L341",
       "severity": "P0",
-      "title": "Every single button, link, tab, modal, dropdown, and form across the entire app is wired to real working logic (zero dead clicks, zero onClick={() => {}}, zero \"Coming Soon\" stubs in production nav).",
+      "title": "Trace every visible action to its implemented outcome.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L342",
       "severity": "P0",
-      "title": "Complete end-to-end user lifecycle verified: signup -> verification -> onboarding -> core feature usage -> upgrade/billing -> settings -> logout -> re-login.",
+      "title": "Walk the full lifecycle of each supported account type.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L343",
       "severity": "P0",
-      "title": "Every form validates inputs both client-side (instant feedback) and server-side (authoritative), preserving user input on validation error.",
+      "title": "Preserve valid form input while explaining server-side validation errors.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L344",
       "severity": "P0",
-      "title": "Double-submit prevention active on all buttons/forms (disable button + loading spinner + idempotency key on server).",
+      "title": "Exercise duplicate submission and verify the durable effect count.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L345",
       "severity": "P0",
-      "title": "Every API-driven screen handles all 4 states cleanly: Loading (skeleton/spinner), Empty (clear CTA), Error (human-readable message + Retry button), and Populated.",
+      "title": "Render realistic loading, empty, error and available states.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L346",
       "severity": "P0",
-      "title": "Zero unhandled promise rejections, uncaught exceptions, or white-screen crashes (React Error Boundaries / global error handlers catch and render clean recovery UI).",
+      "title": "Recover from an unexpected UI exception without losing navigation.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L347",
       "severity": "P0",
-      "title": "Core AI features handle streaming interruptions, provider timeouts, rate-limit 429s, and fallback models gracefully without losing user input.",
+      "title": "Handle an interrupted model stream and show whether work can resume.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L348",
       "severity": "P0",
-      "title": "Billing and subscription flows verified end-to-end: checkout, webhook fulfillment, plan upgrade/downgrade proration, cancellation, invoice access, and failed-payment grace period.",
+      "title": "Exercise subscription changes with a disposable payment adapter.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L349",
       "severity": "P0",
-      "title": "Free-tier and paid-tier quota limits enforced accurately on both UI indicators and backend execution.",
+      "title": "Compare displayed quota with the server's enforced allowance.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L350",
       "severity": "P0",
-      "title": "Search, filter, sort, and pagination work accurately together without resetting unexpectedly or showing duplicate rows.",
+      "title": "Combine filters, sort and pagination on a stable fixture.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L351",
       "severity": "P0",
-      "title": "File upload/download features enforce size/type limits with progress bars, cancel support, and clean error messages on failure.",
+      "title": "Verify file size, progress, cancellation and failure recovery.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L352",
       "severity": "P0",
-      "title": "Deep links, direct URL entry, and browser refresh on any nested route work cleanly (SPA fallback / SSR hydration verified with zero 404 or hydration mismatch).",
+      "title": "Open a nested route directly and reload it independently.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L353",
       "severity": "P0",
-      "title": "Back/forward browser navigation and modal close (Escape key + backdrop click) behave predictably without corrupting app state.",
+      "title": "Exercise history navigation with a dialog or unsaved form open.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L354",
       "severity": "P1",
-      "title": "Offline or flaky-network banner alerts the user cleanly and retries/recovers automatically when connection returns.",
+      "title": "Recover from a disconnected request and stale local state.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L355",
       "severity": "P1",
-      "title": "Long-running operations show real progress or transition to background job status with notification on completion.",
+      "title": "Provide useful status for pending background activity.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L356",
       "severity": "P1",
-      "title": "Destructive user actions (delete item, revoke key, delete account) require clear confirmation dialog explaining consequences.",
+      "title": "Make the consequences of a destructive action clear before commit.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L357",
       "severity": "P1",
-      "title": "Copy-to-clipboard, share links, and export buttons (CSV/PDF/JSON) produce valid, complete output and show crisp toast confirmation.",
+      "title": "Inspect exported or copied content for completeness and appropriate scope.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L358",
       "severity": "P1",
-      "title": "Multi-tab browser behavior stays consistent (logging out in Tab A logs out Tab B via BroadcastChannel/storage event).",
+      "title": "Check session and data consistency between two browser tabs.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L359",
       "severity": "P1",
-      "title": "Timezone and locale formatting (dates, relative times, currencies, numbers) render accurately for the user's region.",
+      "title": "Render date, currency and time values in the supported locales.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L360",
       "severity": "P1",
-      "title": "Transactional emails (welcome, verify email, password reset, receipt, security alert) render cleanly across Gmail, Outlook, and Apple Mail with working links.",
+      "title": "Preview transactional messages with fake delivery.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L361",
       "severity": "P1",
-      "title": "Notification preferences allow users to opt out of non-essential marketing/product emails with one-click unsubscribe.",
+      "title": "Verify preferences apply to the intended notification category.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L362",
       "severity": "P1",
-      "title": "Onboarding flow gets new users to first value in under 60 seconds with zero unnecessary friction or broken tooltips.",
+      "title": "Measure friction from a fresh account to its first useful result.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L363",
       "severity": "P1",
-      "title": "Keyboard shortcuts (if supported) do not hijack native browser shortcuts or fire while typing inside inputs/textareas.",
+      "title": "Keep shortcuts from intercepting normal text entry.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L364",
       "severity": "P1",
-      "title": "Drag-and-drop features have accessible button/keyboard fallbacks and work cleanly on touch devices.",
+      "title": "Provide keyboard and touch paths for drag interactions.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L365",
       "severity": "P1",
-      "title": "Undo/redo or draft auto-save protects users from losing work on accidental tab close (beforeunload guard for unsaved dirty forms).",
+      "title": "Protect recoverable drafts when a flow is interrupted.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L366",
       "severity": "P1",
-      "title": "Real-time collaboration / live feeds handle out-of-order events and reconnect state sync cleanly.",
+      "title": "Exercise duplicate, out-of-order and missed collaboration events.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L367",
       "severity": "P1",
-      "title": "Custom 404 and 500 error pages match the app's design system and offer a clear path back to home/dashboard.",
+      "title": "Provide task-appropriate recovery for a missing page or failed request.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L368",
       "severity": "P1",
-      "title": "Audio/microphone/camera features (if applicable) request permissions gracefully, show clear recovery steps when denied, and release hardware tracks immediately when stopped.",
+      "title": "Handle denied, revoked and unavailable media permissions.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L369",
       "severity": "P1",
-      "title": "Desktop/mobile native integrations (tray icon, global hotkeys, push notifications, deep-link URI schemes) tested after production packaging.",
+      "title": "Exercise supported native actions through their normal entry points.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L370",
       "severity": "P1",
-      "title": "Auto-updater (Electron/Tauri/Mobile store prompt) verifies signed release artifacts and preserves user data across upgrades.",
+      "title": "Verify update authenticity and retained user data.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L371",
       "severity": "P2",
-      "title": "Internationalization (i18n) keys have zero raw untranslated key strings (auth.login.title) visible in UI.",
+      "title": "Test translation fallback with incomplete locale resources.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L372",
       "severity": "P2",
-      "title": "Long text strings (500+ chars, unbroken URLs, CJK/Devanagari scripts) truncate or wrap cleanly without breaking layouts.",
+      "title": "Stress wrapping with long values and multiple writing systems.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L373",
       "severity": "P2",
-      "title": "Zero console warnings (React missing key props, deprecated lifecycle hooks, invalid DOM nesting, hydration warnings).",
+      "title": "Triage runtime warnings in the affected user journey.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L374",
       "severity": "P2",
-      "title": "Empty search results suggest clear next actions or filter reset rather than showing a blank void.",
+      "title": "Give empty filtered results a useful recovery action.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L375",
       "severity": "P2",
-      "title": "Print stylesheets (for invoices, receipts, reports) render cleanly without navbars or clipped tables.",
+      "title": "Preview printed content with the target paper and page breaks.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L376",
       "severity": "P2",
-      "title": "Optimistic updates roll back cleanly if the backend rejects the mutation.",
+      "title": "Undo optimistic client state when the provider rejects the request.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L377",
       "severity": "P2",
-      "title": "Concurrent edits on the same record handle conflict detection (version/ETag check) instead of silent overwrite.",
+      "title": "Resolve concurrent edits without overwriting an unseen version.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L378",
       "severity": "P2",
-      "title": "Webhook/integration test buttons in user settings validate connectivity and show actionable diagnostic feedback.",
+      "title": "Use synthetic adapters to verify integration diagnostics.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L379",
       "severity": "P2",
-      "title": "Account profile avatar upload crops/compresses cleanly and falls back to crisp initials when absent.",
+      "title": "Test profile media rendering and fallback when loading fails.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L380",
       "severity": "P2",
-      "title": "Command palette / global search (if present) returns only records authorized for the active user.",
+      "title": "Restrict global search results to the current principal's view.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L381",
       "severity": "P2",
-      "title": "Rate-limit 429 responses render a friendly countdown/retry message rather than a generic crash.",
+      "title": "Explain when and how a rate-limited user can retry.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L382",
       "severity": "P2",
-      "title": "Trial expiration gracefully downgrades access without deleting user data.",
+      "title": "Handle entitlement expiry while retaining data according to policy.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L383",
       "severity": "P2",
-      "title": "All external links open safely with rel=\"noopener noreferrer\" where target=\"_blank\" is used.",
+      "title": "Review outbound links for safe navigation and clear destination.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L384",
       "severity": "P2",
-      "title": "End-to-end automated smoke tests (Playwright/Cypress) pass against the production build for top 5 user journeys.",
+      "title": "Exercise critical journeys against a local release build.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L385",
       "severity": "P2",
-      "title": "Feature parity check confirms every feature promised on the landing/pricing page exists and works accurately in the app.",
+      "title": "Compare advertised features with the behaviour available to each tier.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L386",
       "severity": "P0",
-      "title": "Zero horizontal overflow (scrollWidth <= clientWidth) across mobile (375px), tablet (768px), laptop (1280px), and desktop (1920px) viewports.",
+      "title": "Check viewport and component overflow with real content at supported widths.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L387",
       "severity": "P0",
-      "title": "Zero overlapping text, clipped buttons, broken grids, or z-index collisions (modals/toasts/dropdowns always layer cleanly above headers/sidebars).",
+      "title": "Open overlays near edges and verify text and actions remain reachable.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L388",
       "severity": "P0",
-      "title": "Zero broken images, missing icons, or 404 font/asset requests in network tab.",
+      "title": "Test missing media, icons and fallback fonts.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L389",
       "severity": "P0",
-      "title": "Color contrast meets WCAG 2.1 AA (>= 4.5:1 normal text, >= 3:1 large text and UI controls) in both Light and Dark themes.",
+      "title": "Measure contrast for actual text, focus indicators and active controls.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L390",
       "severity": "P0",
-      "title": "Dark and Light themes (if both supported) have 100% token coverage with zero unreadable dark-on-dark or white-on-white surfaces, inputs, or modals.",
+      "title": "Exercise every supported theme on the same fixture.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L391",
       "severity": "P1",
-      "title": "Consistent design tokens across the entire app: unified spacing scale, border radius, typography hierarchy, button variants, and elevation/shadows.",
+      "title": "Trace shared component decisions back to semantic design tokens.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L392",
       "severity": "P1",
-      "title": "Interactive elements have clear hover, focus-visible, active, and disabled visual states.",
+      "title": "Show pointer, keyboard, active and unavailable states clearly.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L393",
       "severity": "P1",
-      "title": "Touch targets on mobile meet minimum 44x44px ergonomic tap area with adequate spacing.",
+      "title": "Measure touch targets and spacing in the real layout.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L394",
       "severity": "P1",
-      "title": "Full keyboard navigation works across menus, tabs, dialogs, and forms (logical tab order, focus trap inside modals, focus restored on close).",
+      "title": "Complete the primary journey with keyboard alone.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L395",
       "severity": "P1",
-      "title": "Semantic HTML used properly (<button> for actions, <a> for navigation, <main>, <nav>, <h1>-<h3> hierarchy, <label htmlFor> on all inputs).",
+      "title": "Use document landmarks, heading structure and native controls appropriately.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L396",
       "severity": "P1",
-      "title": "All informative images have descriptive alt text; decorative icons use aria-hidden=\"true\"; icon-only buttons have aria-label.",
+      "title": "Check image alternatives and accessible names in context.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L397",
       "severity": "P1",
-      "title": "Core Web Vitals meet production targets: LCP < 2.5s, INP < 200ms, CLS < 0.1 (explicit image dimensions/aspect ratios prevent layout shift).",
+      "title": "Measure meaningful page stability, responsiveness and loading separately.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L398",
       "severity": "P1",
-      "title": "Web fonts use font-display: swap, preloaded critical weights, and subsetting to prevent invisible text flashes (FOIT).",
+      "title": "Check text remains readable while fonts load or fail.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L399",
       "severity": "P1",
-      "title": "Tables on small screens scroll cleanly inside a responsive wrapper or adapt to stacked cards without squishing columns.",
+      "title": "View the densest table at narrow widths and preserve comparisons.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L400",
       "severity": "P1",
-      "title": "Modals and drawers lock background body scroll cleanly and stay scrollable internally on short viewports.",
+      "title": "Test dialog focus, scrolling and dismissal on a short viewport.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L401",
       "severity": "P1",
-      "title": "Toasts/notifications stack cleanly without covering primary CTAs or navbar controls, and auto-dismiss appropriately (errors persist longer).",
+      "title": "Ensure transient messages leave important actions reachable.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L402",
       "severity": "P1",
-      "title": "Loading skeletons match the actual content geometry to prevent jarring layout jumps when data arrives.",
+      "title": "Reserve dimensions for asynchronously loaded content.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L403",
       "severity": "P1",
-      "title": "Consistent icon library, stroke weight, and sizing across every navigation bar, card, and button (no mixed random SVG styles).",
+      "title": "Keep icon family, sizing and meaning coherent across surfaces.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L404",
       "severity": "P1",
-      "title": "Animations respect prefers-reduced-motion: reduce and run on GPU-composited properties (transform, opacity) at 60fps.",
+      "title": "Verify transitions with reduced motion and interrupted interactions.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L405",
       "severity": "P1",
-      "title": "Forms display inline field errors directly beneath the offending input with aria-invalid and aria-describedby.",
+      "title": "Associate field errors with their controls and explain recovery.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L406",
       "severity": "P1",
-      "title": "Numeric tables, prices, KPIs, and timers use font-variant-numeric: tabular-nums so numbers align cleanly without jitter.",
+      "title": "Align comparable numerical values and expose their units.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L407",
       "severity": "P2",
-      "title": "Safe-area insets (env(safe-area-inset-*)) respected on notched iOS/Android screens and mobile bottom navs.",
+      "title": "Test system safe areas around persistent navigation.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L408",
       "severity": "P2",
-      "title": "Sticky headers and sidebars maintain crisp borders/backdrop readability when content scrolls underneath.",
+      "title": "Check scrolling content against sticky navigation and focus visibility.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L409",
       "severity": "P2",
-      "title": "Empty states use clean, minimal typography and one clear primary action rather than cluttered walls of text.",
+      "title": "Offer an empty-state action grounded in the user's current task.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L410",
       "severity": "P2",
-      "title": "Charts and graphs include readable axis labels, tooltips, responsive containers, and color-blind-safe palettes.",
+      "title": "Expose the meaning of charts without relying on color or hover.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L411",
       "severity": "P2",
-      "title": "Active route/navigation item is clearly highlighted in sidebar, topbar, and mobile bottom nav.",
+      "title": "Identify the active navigation target visually and semantically.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L412",
       "severity": "P2",
-      "title": "Visual hierarchy limits primary accent CTA to one unmistakable action per viewport/card.",
+      "title": "Make the primary action recognizable among competing controls.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L413",
       "severity": "P2",
-      "title": "Microcopy is crisp, direct, human, and consistent in terminology (no mixing \"Sign In\" / \"Log In\" / \"Enter\" across screens).",
+      "title": "Use consistent verbs and product terms for the same operation.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L414",
       "severity": "P2",
-      "title": "Cross-browser verification passes on Chromium, Safari/WebKit, and Firefox (flexbox gaps, backdrop-filter, date inputs, scrollbars).",
+      "title": "Check supported rendering engines on the highest-risk interactions.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L415",
       "severity": "P2",
-      "title": "High-DPI / Retina displays render crisp SVG icons and 2x/WebP raster assets without pixelation.",
+      "title": "Inspect raster and vector assets at the intended display density.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L416",
       "severity": "P2",
-      "title": "Dropdowns and popovers use collision detection (floating positioning) so they never clip outside viewport edges.",
+      "title": "Reposition or constrain panels that would overflow their container.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L417",
       "severity": "P2",
-      "title": "Code blocks or technical outputs (if shown) include horizontal scroll, monospace font, and copy button.",
+      "title": "Keep long code and data output usable on a narrow screen.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L418",
       "severity": "P2",
-      "title": "Brand logo renders crisply in both light and dark modes with proper padding and aspect ratio.",
+      "title": "Review brand assets against each real background and crop.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L419",
       "severity": "P2",
-      "title": "Checkout and pricing tables clearly display billing frequency, currency, taxes/GST info, and cancellation terms.",
+      "title": "Show billing period, currency and relevant terms at commitment time.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L420",
       "severity": "P2",
-      "title": "Status badges use consistent semantic colors (green = active/healthy, amber = warning/pending, red = error/revoked, slate = neutral).",
+      "title": "Pair semantic status colors with text or shape.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L421",
       "severity": "P2",
-      "title": "Focus outlines are never removed (outline: none) without providing a clear visible custom focus ring.",
+      "title": "Keep keyboard focus visible over every surface it crosses.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L422",
       "severity": "P2",
-      "title": "Scrollbars are unobtrusive and styled cleanly without breaking native scroll accessibility.",
+      "title": "Preserve native scrolling and keyboard access where scrollbars are customized.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L423",
       "severity": "P2",
-      "title": "Page <title> updates dynamically per route for clear browser tab identification.",
+      "title": "Use page titles that identify the current task or record.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L424",
       "severity": "P2",
-      "title": "Mobile virtual keyboard does not obscure active form inputs or submit buttons.",
+      "title": "Check form controls and submit actions with the mobile keyboard open.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L425",
       "severity": "P2",
-      "title": "Visual QA pass confirms the entire app looks like a flagship, intentional product (Wispr Flow / Linear / Stripe caliber) with zero visual amateurism.",
+      "title": "Review product fit against the brief and evidence from actual task flows.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L426",
       "severity": "P0",
-      "title": "Zero AI-slop filler features, gimmick widgets, or fake dashboard cards that do not directly serve the app's core user problem.",
+      "title": "Remove decorative functionality that distracts from the requested task.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L427",
       "severity": "P0",
-      "title": "Zero AI-slop copywriting (\"Unlock the power of...\", \"Revolutionize your workflow...\", \"Delve into...\", \"Seamless synergy\", \"Elevate your experience\", generic Lorem Ipsum, or fake testimonials/logos).",
+      "title": "Replace promotional filler with useful product information.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L428",
       "severity": "P0",
-      "title": "Zero bloated over-engineered code where a simple task (e.g., 10-line helper) was inflated into 150+ lines of unnecessary abstractions, factories, or wrappers.",
+      "title": "Choose the simplest implementation that satisfies the real invariants.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L429",
       "severity": "P0",
-      "title": "Complex UI components (data tables, dialogs, popovers, selects, calendars, command menus, charts, drawers, tabs) reuse battle-tested open-source components (shadcn/ui, Radix UI, Headless UI, TanStack, Tremor, etc.) adapted to the project's theme instead of fragile hand-rolled re-implementations.",
+      "title": "Prefer tested accessible primitives for difficult interaction patterns.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L430",
       "severity": "P0",
-      "title": "Zero copy-pasted duplicate component/service files with slight tweaks; consolidate shared logic into clean parameterized modules.",
+      "title": "Share code once genuinely shared semantics have been established.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L431",
       "severity": "P0",
-      "title": "Zero dead code, unreachable branches, commented-out code blocks, unused files, or orphaned routes left in the codebase.",
+      "title": "Remove obsolete paths introduced by the change after checking callers.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L432",
       "severity": "P0",
-      "title": "Zero unused npm/pip/cargo dependencies or redundant overlapping libraries (e.g., shipping Moment.js + Day.js + date-fns together).",
+      "title": "Review unused dependencies before including them in the release.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L433",
       "severity": "P0",
-      "title": "Strict TypeScript (strict: true, zero unjustified any, zero @ts-ignore hiding real bugs) or strict Python/Go static typing passes with 0 errors.",
+      "title": "Use meaningful types and explain any necessary unsound boundary.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L434",
       "severity": "P0",
-      "title": "Production linter (ESLint/Biome/Ruff/golangci-lint) passes with 0 errors across the entire repository.",
+      "title": "Run the project's relevant static checks and resolve regressions.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L435",
       "severity": "P0",
-      "title": "Zero circular imports or tangled cross-layer dependencies (UI components never import DB clients or server secrets).",
+      "title": "Keep client code from importing private server modules.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L436",
       "severity": "P1",
-      "title": "Functions stay focused and readable (flag and decompose monolithic functions > 60 lines or God components > 300 lines unless purely declarative).",
+      "title": "Split functions at behavioural boundaries that improve comprehension.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L437",
       "severity": "P1",
-      "title": "Zero generic AI-slop visual cliches (gratuitous purple-pink neon gradients, excessive glassmorphism blur on unreadable cards, floating decorative blobs, emoji spam in enterprise headers).",
+      "title": "Give each visual effect an identifiable role in the product.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L438",
       "severity": "P1",
-      "title": "Frontend bundle size analyzed and optimized: code-splitting/lazy-loading applied to heavy routes, charts, editors, and modals; initial JS bundle kept lean.",
+      "title": "Measure route-level asset cost before splitting bundles.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L439",
       "severity": "P1",
-      "title": "Tree-shaking verified: no full-library barrel imports (import _ from 'lodash', import * as icons) inflating client bundles.",
+      "title": "Check imports for unexpectedly large dependency inclusion.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L440",
       "severity": "P1",
-      "title": "React/Vue render efficiency audited: zero unnecessary re-render loops, missing useEffect dependency bugs, or state derived inside effects when direct computation works.",
+      "title": "Profile avoidable repeated rendering and stale reactive dependencies.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L441",
       "severity": "P1",
-      "title": "Event listeners, timers (setInterval), WebSockets, and media streams are always cleaned up on component unmount.",
+      "title": "Release timers, subscriptions and media handles on teardown.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L442",
       "severity": "P1",
-      "title": "Single source of truth for shared types, validation schemas, and API contracts between frontend and backend.",
+      "title": "Keep consumer types and runtime contracts aligned.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L443",
       "severity": "P1",
-      "title": "Error handling never uses silent empty catch {} blocks; errors are logged with context and handled explicitly.",
+      "title": "Make failures visible to the proper caller or operator.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L444",
       "severity": "P1",
-      "title": "Magic numbers and repeated string literals extracted into clearly named constants or Admin-managed config keys.",
+      "title": "Give repeated domain limits names and a clear owner.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L445",
       "severity": "P1",
-      "title": "File and folder architecture is clean, predictable, and domain-organized (no dumping 50 unrelated files into a single utils/ folder).",
+      "title": "Group related behaviour where an existing contributor can find it.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L446",
       "severity": "P1",
-      "title": "API response payloads return only fields the client actually uses (no dumping entire DB rows with extra unused columns).",
+      "title": "Return the contracted fields for the current caller.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L447",
       "severity": "P1",
-      "title": "CSS/Tailwind hygiene: zero conflicting !important overrides, zero unused legacy CSS files, consistent utility/token usage.",
+      "title": "Remove conflicting styles and check shared consumers.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L448",
       "severity": "P1",
-      "title": "Third-party UI library components are wrapped cleanly in a thin local theme layer (components/ui/*) so global theme updates propagate everywhere automatically.",
+      "title": "Centralize library theming when it simplifies maintenance.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L449",
       "severity": "P1",
-      "title": "Zero hardcoded inline styles where design tokens or CSS classes belong.",
+      "title": "Use semantic styles for repeated interface decisions.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L450",
       "severity": "P1",
-      "title": "Database queries live in a clean repository/service layer, never mixed inline inside HTTP route handlers or UI components.",
+      "title": "Keep persistence decisions testable independently of presentation.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L451",
       "severity": "P1",
-      "title": "Async workflows avoid sequential waterfall await loops when Promise.all / asyncio.gather with concurrency limits is safe and faster.",
+      "title": "Parallelize independent waits within a bounded concurrency budget.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L452",
       "severity": "P1",
-      "title": "Business logic is decoupled from framework transport layer so core workflows can be unit-tested cleanly.",
+      "title": "Verify domain invariants without depending on a single transport.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L453",
       "severity": "P2",
-      "title": "Naming conventions (camelCase/snake_case/PascalCase) are consistent across files, variables, DB columns, and API JSON fields.",
+      "title": "Use the project's established names across interfaces and data.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L454",
       "severity": "P2",
-      "title": "Code comments explain *why* non-obvious invariants exist, never stating the obvious line-by-line narration typical of AI-generated slop.",
+      "title": "Document subtle invariants where a future change might break them.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L455",
       "severity": "P2",
-      "title": "Environment configuration validated once at startup with fail-fast schema (crashes immediately with clear message if a required env var is missing).",
+      "title": "Validate necessary configuration at the point it becomes required.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L456",
       "severity": "P2",
-      "title": "Build output is reproducible and completes cleanly with zero build warnings treated lightly.",
+      "title": "Build from the lockfile and investigate material build warnings.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L457",
       "severity": "P2",
-      "title": "Asset directory contains zero unused stock photos, unreferenced SVGs, or leftover template assets.",
+      "title": "Confirm each shipped asset has a real consumer and usable license.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L458",
       "severity": "P2",
-      "title": "Utility helpers prefer native platform APIs (Intl, URL, structuredClone, AbortController, fetch) over unnecessary micro-packages.",
+      "title": "Use a native facility when it meets the required platform behaviour.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L459",
       "severity": "P2",
-      "title": "State management stays minimal: server data lives in a server-state cache (TanStack Query/SWR), local UI state stays local, global store holds only truly global state.",
+      "title": "Separate authoritative server data from local interaction state.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L460",
       "severity": "P2",
-      "title": "API versioning strategy (/api/v1/...) cleanly separates future breaking changes from active mobile/desktop clients.",
+      "title": "Support older clients through a deliberate contract migration.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L461",
       "severity": "P2",
-      "title": "All third-party SDK initializations are lazy or singleton-guarded so hot reloads or repeated calls never spawn duplicate clients.",
+      "title": "Initialize external clients once per intended lifecycle.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L462",
       "severity": "P2",
-      "title": "Regular expressions, date math, and currency formatting live in tested shared helpers rather than ad-hoc inline snippets.",
+      "title": "Test reusable formatting and parsing at real boundaries.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L463",
       "severity": "P2",
-      "title": "Complex algorithms or parsers use audited open-source packages instead of brittle custom regex parsers.",
+      "title": "Choose a proven parser where the input grammar requires it.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L464",
       "severity": "P2",
-      "title": "Git repository hygiene: clean .editorconfig/formatter config, zero committed build artifacts (dist/, .next/, node_modules/).",
+      "title": "Exclude transient machine-specific output from the source release.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L465",
       "severity": "P2",
-      "title": "Code simplicity review confirms every module justifies its existence and line count with zero bloat.",
+      "title": "Justify each added module by a real caller and responsibility.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L466",
       "severity": "P0",
-      "title": "Structured JSON logging (Pino/Winston/Structlog/Zerolog) enabled across backend with correlation request_id, user_id (hashed/opaque), latency, and status code.",
+      "title": "Correlate requests and jobs using redacted operational records.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L467",
       "severity": "P0",
-      "title": "Real-time error tracking (Sentry/Bugsnag/GlitchTip) configured for frontend, backend, mobile, and desktop with source maps uploaded privately (never served publicly).",
+      "title": "Verify useful exception reporting with a synthetic failure.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L468",
       "severity": "P0",
-      "title": "Health check endpoints implemented: /health/live (process alive, fast) and /health/ready (verifies DB + Redis connectivity before routing traffic).",
+      "title": "Separate process liveness from service readiness.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L469",
       "severity": "P0",
-      "title": "External uptime monitoring configured (BetterStack/UptimeRobot/Checkly) polling critical endpoints every 60s from multiple regions with instant alert.",
+      "title": "Review external availability evidence for the authorized live target.",
       "scope": "legacy-review",
-      "source": "legacy-520.md"
+      "source": "legacy-520.md",
+      "release_only": true
     },
     {
       "id": "L470",
       "severity": "P0",
-      "title": "Critical alerts wired to owner (Email/Telegram/Slack/SMS) for: 5xx error spike, service down, DB down, disk > 85%, RAM > 85%, queue backlog spike, and AI spend anomaly.",
+      "title": "Route actionable alerts to an accountable responder.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L471",
       "severity": "P0",
-      "title": "Automated CI pipeline runs typecheck, lint, unit tests, security/secret scan, and production build on every push/PR before deploy.",
+      "title": "Run appropriate build and verification gates for submitted changes.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L472",
       "severity": "P0",
-      "title": "Tested one-command rollback procedure exists for both application code and database/config changes.",
+      "title": "Rehearse recovery for application, configuration and schema changes.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L473",
       "severity": "P0",
-      "title": "SSL/TLS certificates automated with auto-renewal (Let's Encrypt / Cloudflare Origin) and expiry monitoring alert at < 14 days.",
+      "title": "Review certificate renewal and expiry evidence for hosted domains.",
       "scope": "legacy-review",
-      "source": "legacy-520.md"
+      "source": "legacy-520.md",
+      "release_only": true
     },
     {
       "id": "L474",
       "severity": "P0",
-      "title": "Privacy Policy, Terms of Service, Refund/Cancellation Policy, and Cookie Notice (if applicable) are published, accurate, and linked from signup/checkout/footer.",
+      "title": "Review required public product notices for the target release.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L475",
       "severity": "P0",
-      "title": "Production payment gateway switched from Sandbox/Test mode to Live mode with live webhook endpoints and live signing secrets verified.",
+      "title": "Verify payment environment configuration through an authorized release review.",
       "scope": "legacy-review",
-      "source": "legacy-520.md"
+      "source": "legacy-520.md",
+      "release_only": true
     },
     {
       "id": "L476",
       "severity": "P0",
-      "title": "Zero test/sandbox API keys, test Stripe/Razorpay cards, or staging domains remaining in production environment variables.",
+      "title": "Keep release and test configuration sources separate.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L477",
       "severity": "P0",
-      "title": "Domain DNS (A/AAAA/CNAME), www <-> apex canonical redirect, and email auth records (SPF, DKIM, DMARC) verified live.",
+      "title": "Check authorized live domain records, canonical routing and sending-domain alignment.",
       "scope": "legacy-review",
-      "source": "legacy-520.md"
+      "source": "legacy-520.md",
+      "release_only": true
     },
     {
       "id": "L478",
       "severity": "P1",
-      "title": "Product analytics (PostHog/Plausible/Umami) respects user privacy, strips PII from URLs/events, and tracks core funnel metrics cleanly.",
+      "title": "Minimize identifiers in analytics and respect the agreed collection policy.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L479",
       "severity": "P1",
-      "title": "SEO fundamentals verified on public marketing pages: unique <title>, <meta description>, canonical URL, Open Graph tags, Twitter cards, and valid sitemap.xml.",
+      "title": "Check canonical discovery, indexability and share metadata on public templates.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L480",
       "severity": "P1",
-      "title": "Transactional email deliverability tested end-to-end (lands in primary inbox, not spam) with custom sending domain.",
+      "title": "Verify real mail delivery only in the specifically authorized release scope.",
       "scope": "legacy-review",
-      "source": "legacy-520.md"
+      "source": "legacy-520.md",
+      "release_only": true
     },
     {
       "id": "L481",
       "severity": "P1",
-      "title": "Support channel (help email, ticket form, or status page) is live, monitored, and linked cleanly inside the app.",
+      "title": "Identify the supported contact or incident channel for published services.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L482",
       "severity": "P1",
-      "title": "Incident response checklist documents who gets alerted, how to enable Maintenance Mode, how to rotate leaked keys, and how to roll back.",
+      "title": "Rehearse the incident response roles with a synthetic scenario.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L483",
       "severity": "P1",
-      "title": "Secret rotation capability verified: JWT signing keys (JWKS kid rotation), API keys, and DB passwords can be rotated with minimal/zero downtime.",
+      "title": "Check credential rotation and safe overlap of old and new keys.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L484",
       "severity": "P1",
-      "title": "Compliance basics verified for target regions (GDPR data export/delete, India DPDP consent/grievance notice, CCPA opt-out, PCI-DSS via hosted checkout/tokenization).",
+      "title": "Map applicable privacy obligations to product behaviour and owner review.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L485",
       "severity": "P1",
-      "title": "AI usage disclosure and data-retention policy clearly state whether user data is used for model training (default: zero training on user data via enterprise/API zero-data-retention agreements).",
+      "title": "Describe actual model-provider data retention and user disclosures.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L486",
       "severity": "P1",
-      "title": "Mobile app store compliance verified (App Store / Play Store privacy labels, account deletion in-app, IAP rules, permissions justification).",
+      "title": "Check native-store declarations against the app's real capabilities.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L487",
       "severity": "P1",
-      "title": "Desktop app notarization and code signing verified (Apple Developer ID + notarization for macOS, Authenticode EV/OV signing for Windows) to prevent SmartScreen/Gatekeeper blocks.",
+      "title": "Verify desktop signing and notarization for the intended distribution target.",
       "scope": "legacy-review",
-      "source": "legacy-520.md"
+      "source": "legacy-520.md",
+      "release_only": true
     },
     {
       "id": "L488",
       "severity": "P1",
-      "title": "Zero-downtime deployment strategy verified (rolling restart / blue-green / PM2 reload) without dropping active user requests.",
+      "title": "Review connection draining and compatibility during a rolling change.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L489",
       "severity": "P1",
-      "title": "Resource telemetry dashboard tracks CPU, RAM, disk I/O, network egress, DB active connections, Redis hit rate, and p50/p95/p99 API latency.",
+      "title": "Track the resource signals associated with the observed bottleneck.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L490",
       "severity": "P1",
-      "title": "Billing and cloud budget alerts set on VPS, DB, CDN, and AI provider accounts to prevent runaway surprise bills.",
+      "title": "Set service spending controls with the account owner's authorization.",
       "scope": "legacy-review",
-      "source": "legacy-520.md"
+      "source": "legacy-520.md",
+      "release_only": true
     },
     {
       "id": "L491",
       "severity": "P1",
-      "title": "Staging/preview environments protected behind auth/IP-allowlist and X-Robots-Tag: noindex so Google never indexes staging.",
+      "title": "Restrict preview access independently of crawler directives.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L492",
       "severity": "P1",
-      "title": "Automated nightly smoke test verifies login, core API health, and payment checkout readiness in production.",
+      "title": "Plan bounded post-release smoke checks for authorized operations.",
       "scope": "legacy-review",
-      "source": "legacy-520.md"
+      "source": "legacy-520.md",
+      "release_only": true
     },
     {
       "id": "L493",
       "severity": "P1",
-      "title": "Dependency license and third-party asset copyright audit confirms all fonts, icons, and libraries are licensed for commercial production use.",
+      "title": "Verify license and asset permissions for distributed material.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L494",
       "severity": "P1",
-      "title": "Web manifest (manifest.json), Apple Touch Icons, and favicons present and verified across devices.",
+      "title": "Check app icons and web-manifest behaviour on target devices.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L495",
       "severity": "P1",
-      "title": "Release changelog and version tag (v1.0.0) created cleanly in Git.",
+      "title": "Keep release identifiers consistent with the shipped source snapshot.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L496",
       "severity": "P2",
-      "title": "Public status page configured (or ready to enable) for transparent incident communication.",
+      "title": "Provide an accurate status communication path if required.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L497",
       "severity": "P2",
-      "title": "Feature-flag progressive rollout plan defined (1% -> 10% -> 50% -> 100%) for high-risk launches.",
+      "title": "Choose a bounded rollout and specify rollback criteria.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L498",
       "severity": "P2",
-      "title": "Cold-start and crash-recovery time measured and kept under 10 seconds.",
+      "title": "Measure startup and recovery under the relevant device or service conditions.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L499",
       "severity": "P2",
-      "title": "Post-launch 24-hour watch checklist prepared (error rate, signup conversion, webhook success rate, AI latency, VPS RAM/CPU headroom).",
+      "title": "Assign ownership and thresholds for the initial release observation period.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L500",
       "severity": "P0",
-      "title": "Final Gate - Zero Dev Lines: Re-scan compiled production bundle and confirm 0 developer credits, 0 debug logs, 0 exposed source maps.",
+      "title": "Review public build output for unintentional disclosures and required notices.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L501",
       "severity": "P0",
-      "title": "Final Gate - Zero Hardcoded URLs/Secrets: Re-scan codebase and build output; confirm 0 hardcoded secrets or raw vendor keys.",
+      "title": "Verify distributed artifacts use intended service origins and contain no secrets.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L502",
       "severity": "P0",
-      "title": "Final Gate - Anti-Unzip API Lockout: Verify unauthenticated/external curl and unregistered-device calls to protected APIs fail with 401/403.",
+      "title": "Confirm that knowledge of an endpoint alone never grants protected access.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L503",
       "severity": "P0",
-      "title": "Final Gate - Auth & Isolation: Verify BOLA/IDOR, BFLA, CSRF, and cross-tenant isolation tests pass 100%.",
+      "title": "Review evidence for object, role and workspace isolation.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L504",
       "severity": "P0",
-      "title": "Final Gate - OWASP & AI Safety: Verify XSS, SQLi, SSRF, prompt-injection boundaries, and AI token caps pass 100%.",
+      "title": "Check the defensive controls for the actual application and model boundaries.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L505",
       "severity": "P0",
-      "title": "Final Gate - Hidden A-to-Z Admin: Verify admin routes are invisible in public bundles, protected by MFA+RBAC, and control 100% of app features dynamically.",
+      "title": "Review privileged entry, authorization and audit evidence together.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L506",
       "severity": "P0",
-      "title": "Final Gate - Real-Time Sync: Verify Admin config/ban/flag change busts L1, Redis, CDN, and client cache in real time with zero wait.",
+      "title": "Demonstrate propagation and recovery with an untouched consumer.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L507",
       "severity": "P0",
-      "title": "Final Gate - VPS Concurrency: Verify Nginx, app workers, DB pool, Redis, and queues are tuned to target VPS specs without OOM risk.",
+      "title": "Tie capacity conclusions to a measured workload and target.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L508",
       "severity": "P0",
-      "title": "Final Gate - Backups & Migrations: Verify migrations are clean and off-server encrypted DB backups + restore path are active.",
+      "title": "Verify restore and migration evidence for the release data model.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L509",
       "severity": "P0",
-      "title": "Final Gate - Full-App Flows: Verify every feature, button, form, and payment flow works end-to-end with zero dead clicks or crashes.",
+      "title": "Summarize completion of real user journeys and affected action variants.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L510",
       "severity": "P0",
-      "title": "Final Gate - UI/UX Excellence: Verify zero layout overflow, WCAG AA contrast, Light/Dark theme consistency, and crisp responsive polish.",
+      "title": "Review responsive, keyboard, motion and task-specific visual evidence.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L511",
       "severity": "P0",
-      "title": "Final Gate - Lean Code & Zero Slop: Verify zero AI slop, zero bloated over-engineered modules, and proven open-source component reuse.",
+      "title": "Check code reuse and simplicity against the requested change.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L512",
       "severity": "P0",
-      "title": "Final Gate - Clean Production Build: Verify typecheck, lint, tests, and full production build pass with 0 errors.",
+      "title": "Record actual build and automated verification outcomes.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L513",
       "severity": "P0",
-      "title": "Final Gate - Observability Live: Verify structured logs, Sentry error tracking, /health/ready, and uptime/budget alerts are active.",
+      "title": "Review operational readiness evidence with its environment and timestamp.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L514",
       "severity": "P0",
-      "title": "Final Gate - Live Mode & Legal: Verify live payment credentials, DNS/SSL/SPF/DKIM/DMARC, and Privacy/Terms pages are live.",
+      "title": "Close authorized live integration and public-notice checks before launch.",
       "scope": "legacy-review",
-      "source": "legacy-520.md"
+      "source": "legacy-520.md",
+      "release_only": true
     },
     {
       "id": "L515",
       "severity": "P0",
-      "title": "Final Gate - Zero P0 Blockers: Confirm count of unresolved P0 issues across #001-#514 is strictly 0.",
+      "title": "List all unresolved critical findings affecting the release.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L516",
       "severity": "P0",
-      "title": "Final Gate - Zero P1 Blockers: Confirm count of unresolved P1 issues across #001-#514 is strictly 0.",
+      "title": "List high-priority findings with ownership and explicit release impact.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L517",
       "severity": "P1",
-      "title": "Final Gate - Evidence Recorded: Every fixed or verified item has concrete file/test/command proof, never unchecked assumptions.",
+      "title": "Attach evidence that independently supports each claimed result.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L518",
       "severity": "P1",
-      "title": "Final Gate - Uninterruptible Run Complete: Confirm all 5 phases executed end-to-end without skipping domains or cutting short.",
+      "title": "Record omitted, blocked or deferred work and how it affects the verdict.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L519",
       "severity": "P1",
-      "title": "Final Gate - Rollback Ready: Confirm instant rollback command and config snapshot restore are verified.",
+      "title": "Demonstrate the practical recovery path for this release.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },
     {
       "id": "L520",
       "severity": "P0",
-      "title": "Final Launch Verdict Issued: Deliver explicit READY TO LAUNCH or NOT READY TO LAUNCH decision with domain scorecard, VPS profile, and verified fix summary.",
+      "title": "State the scope, evidence and owner behind the final release decision.",
       "scope": "legacy-review",
       "source": "legacy-520.md"
     },

@@ -1,46 +1,48 @@
-# PSYCHE FORGE
-### Evidence-first engineering, deliberate UI, contract-first backends.
+# Psyche Forge
 
-**Version 1.0.0 · Maintainer: [psyche.silent](https://github.com/psyche-silent) · MIT (original material)**
+A software engineering skill for turning an existing interface into a working backend, improving product UI and verifying the changes in the right environment.
 
-A portable Agent Skill and Claude-style plugin for building, repairing, reconstructing and auditing software. One skill, modular references, no dependency on installing other skills. Local work stays local. Release review is separate from deployment.
+**Version 2.0.0** · **Developer** [psyche.silent](https://github.com/psyche-silent) · [License](LICENSE)
 
-## What it does
-- Discover existing code and real user journeys before changing it.
-- Derive backend contracts from an existing frontend, including every action, role, payload class, data invariant and error path.
-- Eliminate generic AI-template UI with product-specific design, token systems, state completeness, accessibility and visual QA.
-- Apply security, testing, SEO, AI integration and infrastructure checks only when relevant; never confuse a generated plan with proof.
-- Preserve 520 historical audit controls and add 40 evidence-first controls; track all 560 in a machine-readable ledger.
+## Start with a task
 
-## Repository layout
-```
-.claude-plugin/plugin.json       # optional host manifest
-skills/psyche-forge/SKILL.md     # entry point
-skills/psyche-forge/references/  # modular playbooks and legacy audit
-skills/psyche-forge/assets/      # contracts, ledgers and templates
-skills/psyche-forge/scripts/     # offline Python utilities
-skills/psyche-forge/tests/       # offline unit tests
-docs/                           # source review and provenance
-```
+> Use Psyche Forge on this frontend. Follow each action from the screen to its handler, distinguish guest and member behaviour, build the missing backend and verify it against a disposable local database.
 
-Use the `skills/psyche-forge` directory with an Agent Skills-compatible host, or load the repository as a Claude-style plugin if the host supports that format. No other skill installations are required. Host invocation depends on its discovery rules; see [plugin authoring](skills/psyche-forge/references/18-plugin-authoring.md). The examples below are requests to the host, not background hooks.
+> Refine this project queue. Preserve the team's current workflow. Make pending work, failed saves and keyboard navigation clear at narrow and wide widths.
 
-## Example requests
-- “Use Psyche Forge to inspect this frontend and implement its missing backend. Local only. Map every screen and payload scenario first.”
-- “Refine this dashboard without changing the established brand. Prove each changed interaction across themes and widths.”
-- “Run a release review for this repository; do not deploy or contact live services.”
-- “Fix this specific bug and verify the affected variants. Skip unrelated production gates.”
+The skill entry is [skills/psyche-forge/SKILL.md](skills/psyche-forge/SKILL.md). The plugin identifier and skill name are `psyche-forge`; the repository name is `psyche-silent-forge`. Its [Claude Code manifest](.claude-plugin/plugin.json) uses the standard skills directory. The playbooks and offline tools are self-contained.
 
-## Offline tooling (Python 3.10+)
-From repository root:
+## What the offline tools do
+
+| Command | Input | Result |
+|---|---|---|
+| `inspect` | Local frontend folder | File/line leads for routes, network calls, forms, state and background work. Reports skipped unreadable sources and truncation. |
+| `coverage` | Action CSV and operation JSON | Checks the declared action-to-operation map in both directions. Unresolved or orphaned entries fail. |
+| `scenarios` | Operation JSON | Builds baseline, boundary partitions, high-risk and pairwise cases. Supports exclusions, ordered expectations and bounded exhaustive enumeration. |
+| `review` | Frontend folder, action CSV and operation JSON | Runs the three checks together, verifies referenced source lines exist and records gaps. |
+| `ledger` / `gate` | Environment and reviewed audit evidence | Generate or evaluate the 560-control ledger for a broad audit. A focused local fix uses the relevant project tests. |
+
+The worked [project-board exercise](skills/psyche-forge/references/20-worked-contract.md) includes a frontend, bidirectional action inventory and expectations for public reads, sign-in and versioned writes. A plan always distinguishes generated scenarios from executed application tests. Python 3.10+ is sufficient for the CLI.
+
+From repository root, with fresh output filenames:
+
 ```sh
-python skills/psyche-forge/scripts/validate_package.py
-python -m unittest discover -s skills/psyche-forge/tests -v
-python skills/psyche-forge/scripts/forge.py scenarios skills/psyche-forge/assets/endpoint-manifest.example.json --out scenarios.json
-python skills/psyche-forge/scripts/forge.py ledger --mode LOCAL --out audit.json
-python skills/psyche-forge/scripts/forge.py gate audit.json
+cd skills/psyche-forge
+python3 scripts/forge.py inspect assets/board-frontend --out leads.json
+python3 scripts/forge.py review assets/board-frontend --inventory assets/frontend-inventory.csv --manifest assets/endpoint-manifest.example.json --out review.json
+python3 scripts/forge.py scenarios assets/endpoint-manifest.example.json --strategy exhaustive --out exhaustive.json
+python3 scripts/validate_package.py
+python3 -m unittest discover -s tests -v
 ```
-The last command intentionally fails on a new unassessed ledger. Populate with real evidence and reasons; see [ledger guide](skills/psyche-forge/references/15-audit-ledger.md). Tools never make HTTP calls, run project commands, install packages or deploy. Generated scenarios are planning records, not tested outcomes. The host must inspect and implement project-specific tests.
 
+With Node.js 18+ available, run `node --test tests/test_board.cjs` from the skill folder for the synthetic client-handler regressions.
 
-This is a workflow and evidence toolkit, not a security certification, guarantee of zero bugs, or automatic release authority. No live deployment was performed.
+Exit 0 means the named check succeeded. Exit 1 from review, coverage or gate identifies gaps. Exit 2 reports invalid input, an insufficient planning budget or an unavailable output path. Use the target application's runner for provider, persistence and browser verification.
+
+## Other playbooks
+
+Use [design](skills/psyche-forge/references/08-design-system.md), [visual QA](skills/psyche-forge/references/09-visual-qa.md) and the [portfolio breakdown](skills/psyche-forge/references/16-portfolio-study.md) for product-specific design, responsive states and motion. Use [SEO](skills/psyche-forge/references/11-seo.md) for public pages and [plugin references](skills/psyche-forge/references/18-plugin-authoring.md) for host contracts and optional capabilities. [Execution modes](skills/psyche-forge/references/01-execution-modes.md) keep local evidence separate from release operations.
+
+## Updating from 1.0
+
+Keep the same skill path, plugin identifier and control IDs. Version 1 operation manifests continue to generate plans; add ordered `outcomes` to make expectations machine-checkable. Add the `disposition` column and align consumer IDs before running the new mapping commands. Source pointers for combined review are relative to the scanned project. Local deferrals for critical controls now consult the bundled registry. Reassess old ledgers that supplied a release-only label by hand.

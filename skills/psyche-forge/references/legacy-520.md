@@ -1,571 +1,563 @@
-# Historical checklist — supplied by project owner
+# Audit controls L001–L520
 
-Read [19-legacy-overrides.md](19-legacy-overrides.md) first. These historical checks are retained verbatim as traceability, not literal mandatory commands. See active skill and scope rules.
+These v2 review questions retain the legacy identifiers and severities for ledger continuity. Select applicable questions using the [scope rules](19-legacy-overrides.md). Apply each question to the project’s actual contract and environment. Record the observable evidence, finding and disposition in the ledger.
 
-# Checklist Part 1: Security, Secret Hygiene, and Device-Bound API Lockout (#001-#175)
 
-Execute every check below. Mark each as PASS, FIXED, or BLOCKED with file and line evidence.
+## Public surfaces
 
-## Domain 1: Zero Developer Lines, Branding Hygiene, and Public Leak Prevention (#001-#035)
+- **#001 [P0]** Check the footer for intended credits and retain license-required attribution.
+- **#002 [P0]** Remove builder badges only when ownership and licensing allow it.
+- **#003 [P0]** Review contact links against the approved public product identity.
+- **#004 [P0]** Inspect generated markup for private editorial comments.
+- **#005 [P0]** Capture a normal flow and review visible debug output.
+- **#006 [P0]** Choose a source-map distribution policy and verify the packaged assets.
+- **#007 [P0]** Resolve service origins for each build target using synthetic configuration.
+- **#008 [P0]** Inspect public response headers for unnecessary implementation details.
+- **#009 [P0]** Trigger an ordinary validation failure and inspect its public error shape.
+- **#010 [P0]** Review the static-file allowlist against the release directory.
+- **#011 [P0]** Check source and build artifacts for accidentally embedded credentials.
+- **#012 [P0]** Load database settings from a scoped runtime configuration.
+- **#013 [P0]** Keep external integration credentials outside source-controlled examples.
+- **#014 [P0]** Verify signing material is absent from distributable files.
+- **#015 [P0]** Route requests through the application's environment-aware API adapter.
+- **#016 [P0]** Identify integrations that require a server-held credential.
+- **#017 [P0]** Inspect every environment variable compiled into the browser bundle.
+- **#018 [P1]** Define who may view interactive API documentation.
+- **#019 [P1]** Restrict operational diagnostics to the expected audience.
+- **#020 [P1]** Render production metadata, icons and share cards with fallback assets.
+- **#021 [P1]** Verify release configuration disables fixture identities and debug switches.
+- **#022 [P1]** Resolve unfinished behaviour in user-visible paths before claiming readiness.
+- **#023 [P1]** Check configuration errors for disclosure of internal details.
+- **#024 [P1]** Restrict public static output to files the browser actually consumes.
+- **#025 [P1]** Confirm upload collections cannot be browsed without an intended listing.
+- **#026 [P1]** Review public response metadata for internal network naming.
+- **#027 [P1]** Distinguish publishable telemetry identifiers from account management credentials.
+- **#028 [P1]** Inspect redacted build logs and image layers for sensitive values.
+- **#029 [P1]** Resolve findings from the project's approved local secret checker.
+- **#030 [P1]** Verify ignore rules cover local configuration, databases and build context.
+- **#031 [P2]** Use crawler directives for discovery and server authorization for private routes.
+- **#032 [P2]** Publish the intended vulnerability contact when a public service needs one.
+- **#033 [P2]** Check the production build's diagnostic integrations against the release policy.
+- **#034 [P2]** Pin or integrity-check supported externally hosted static scripts.
+- **#035 [P2]** Compare public support details across the product and its metadata.
 
-- **#001 [P0]** Zero developer credit lines ("Built by", "Created by", "Developed by", personal handles, agency links) in public HTML, JSX, TSX, Vue, Flutter, or Swift views.
-- **#002 [P0]** Zero "Powered by [AI/Builder/Framework]" badges, watermarks, or footer attributions on public pages.
-- **#003 [P0]** Zero developer personal emails, GitHub URLs, LinkedIn links, or portfolio URLs anywhere in frontend bundles or metadata.
-- **#004 [P0]** Zero HTML comments (`<!-- ... -->`) containing dev notes, author names, internal ticket IDs, or TODOs in production build output.
-- **#005 [P0]** Zero `console.log`, `console.debug`, `console.table`, `print()`, or `debugger` statements left in production client bundles.
-- **#006 [P0]** Zero exposed source maps (`.js.map`, `.css.map`) deployed to public web servers or CDN origins.
-- **#007 [P0]** Zero staging, localhost, `127.0.0.1`, `0.0.0.0`, ngrok, or dev preview URLs in any committed file or compiled bundle.
-- **#008 [P0]** Zero `X-Powered-By`, `Server` version banners, or framework headers (Express, PHP, Nginx version, Next.js version) in HTTP responses.
-- **#009 [P0]** Zero raw stack traces, SQL errors, file paths, or internal hostnames returned in 4xx/5xx API or web responses.
-- **#010 [P0]** Zero `.env`, `.env.local`, `.env.production`, `.git`, `.DS_Store`, or backup `.sql`/`.bak` files accessible via public web root.
-- **#011 [P0]** Zero hardcoded API keys, Bearer tokens, JWT secrets, Stripe/Razorpay secret keys, or AI provider keys (OpenAI, Anthropic, Gemini, ElevenLabs, Deepgram) in source code or git history.
-- **#012 [P0]** Zero hardcoded database connection strings, Redis passwords, or S3/R2 access keys in code or Dockerfiles.
-- **#013 [P0]** Zero hardcoded webhook signing secrets, OAuth client secrets, or SMTP passwords in source files.
-- **#014 [P0]** Zero hardcoded private keys (`.pem`, `.key`, `.p12`, `.jks`) or keystore passwords in repositories.
-- **#015 [P0]** Zero hardcoded production API base URLs scattered across components or services; centralize behind build-time env config or relative same-origin BFF paths.
-- **#016 [P0]** Zero hardcoded third-party service endpoints in client code; route all paid/sensitive third-party APIs through backend BFF proxy.
-- **#017 [P0]** Zero `NEXT_PUBLIC_*`, `VITE_*`, or `REACT_APP_*` environment variables containing sensitive secrets or private tokens.
-- **#018 [P1]** Zero exposed Swagger/OpenAPI (`/docs`, `/swagger`, `/openapi.json`), GraphQL Playground, or Apollo Sandbox endpoints in production.
-- **#019 [P1]** Zero exposed debug endpoints (`/debug`, `/metrics`, `/pprof`, `/actuator`, `/__nextjs_original-stack-frame`) on public interfaces.
-- **#020 [P1]** Zero default framework favicons, placeholder OG images, or starter-template meta tags (`Create Next App`, `Vite + React`).
-- **#021 [P1]** Zero dummy/test user credentials, seeded demo passwords, or bypass flags (`SKIP_AUTH`, `DEV_MODE=true`) active in production code.
-- **#022 [P1]** Zero `TODO`, `FIXME`, `HACK`, or `TEMP` markers left on security-critical or user-facing production code paths.
-- **#023 [P1]** Zero sensitive internal environment variable names leaked in client-side error messages or validation errors.
-- **#024 [P1]** Zero exposed package lockfiles, `package.json`, `composer.json`, or `requirements.txt` via public web server routes.
-- **#025 [P1]** Zero directory listing (`autoindex off` in Nginx/Caddy) enabled on static asset or upload directories.
-- **#026 [P1]** Zero public exposure of internal microservice hostnames, Kubernetes service DNS, or private VPC IP addresses in headers or payloads.
-- **#027 [P1]** Zero leaked analytics/telemetry debug tokens or internal Sentry DSN admin tokens in client bundles.
-- **#028 [P1]** Zero unredacted secrets in CI/CD logs, Docker build args (`ARG`), or container image layers.
-- **#029 [P1]** Automated secret scanning (gitleaks/trufflehog pattern check) passes with 0 findings across working tree and recent commits.
-- **#030 [P1]** `.gitignore` and `.dockerignore` exclude `.env*`, key files, local DBs, build caches, and logs.
-- **#031 [P2]** `robots.txt` explicitly disallows non-public utility paths without revealing secret admin path names.
-- **#032 [P2]** `security.txt` configured cleanly with non-personal security contact email.
-- **#033 [P2]** Production builds strip all React DevTools / Redux DevTools / Vue DevTools hooks where supported.
-- **#034 [P2]** All third-party script embeds use Subresource Integrity (SRI) hashes where static URLs are used.
-- **#035 [P2]** Legal footer, brand name, support email, and domain metadata match the production product identity consistently across every page.
+## Clients and device policy
 
-## Domain 2: Anti-Unzip, Anti-Extraction, and Device-Bound API Lockout (#036-#085)
+- **#036 [P0]** Check protected operations using a synthetic unauthenticated client.
+- **#037 [P0]** Ensure possession of a distributed client identifier cannot establish identity.
+- **#038 [P0]** Document which operation requires sender-constrained tokens and why.
+- **#039 [P0]** Use platform key storage appropriate to the selected binding scheme.
+- **#040 [P0]** Validate the intended audience, request binding and freshness of signed proofs.
+- **#041 [P0]** Record consumed proof identifiers atomically for the accepted replay window.
+- **#042 [P0]** Scope enrolled devices to a principal with an explicit lifecycle.
+- **#043 [P0]** Resolve device ownership and active status on sensitive operations.
+- **#044 [P0]** Cover an unregistered device in the policy test matrix.
+- **#045 [P0]** Enforce configured enrolment limits and provide a recovery path.
+- **#046 [P0]** Trace device revocation across active sessions and subscriptions.
+- **#047 [P0]** Verify Android integrity decisions at the server when required.
+- **#048 [P0]** Test the challenge lifecycle for supported Apple attestation.
+- **#049 [P0]** Review signing and debugging settings for the desktop release target.
+- **#050 [P0]** Keep browser session transport and cross-site protections consistent.
+- **#051 [P0]** Use an exact origin policy for credentialed browser requests.
+- **#052 [P0]** Protect cookie-authenticated writes against cross-site submission.
+- **#053 [P0]** Check expiry and rotation of the selected session credentials.
+- **#054 [P0]** Exercise the policy for reuse of a rotated refresh credential.
+- **#055 [P0]** Keep provider secrets in the service that owns the integration.
+- **#056 [P0]** Limit temporary stream credentials by lifetime and allowed resource.
+- **#057 [P0]** Obtain entitlements, price and remaining quota from server-owned state.
+- **#058 [P1]** For a pinned transport, exercise renewal and failure recovery.
+- **#059 [P1]** Inspect native release builds for unnecessary diagnostic symbols.
+- **#060 [P1]** Restrict renderer privileges and isolate untrusted desktop content.
+- **#061 [P1]** List every exposed desktop bridge method and validate its arguments.
+- **#062 [P1]** Define supported client versions and a recoverable upgrade response.
+- **#063 [P1]** Exercise abuse controls and an accessible fallback with test adapters.
+- **#064 [P1]** Bind signed business requests to the agreed operation and content.
+- **#065 [P1]** Test documented clock tolerance at both boundaries.
+- **#066 [P1]** Recheck access for a long-lived connection after permission changes.
+- **#067 [P1]** Limit shared download links to the intended object and lifetime.
+- **#068 [P1]** Derive identity and origin only from trusted connection metadata.
+- **#069 [P1]** Reject unsupported request media types before interpreting their content.
+- **#070 [P1]** Bound query depth, cost and result size where GraphQL is exposed.
+- **#071 [P1]** Authenticate inbound integration events and deduplicate their processing.
+- **#072 [P1]** Review browser storage for session material and unnecessary private fields.
+- **#073 [P1]** Store native session data in the platform credential facility.
+- **#074 [P1]** Use device risk signals proportionately and provide legitimate-user recovery.
+- **#075 [P1]** Make identity failure responses consistent across comparable cases.
+- **#076 [P1]** Authenticate calls crossing internal service boundaries.
+- **#077 [P2]** Use a fake notifier to verify security notices for new device enrolment.
+- **#078 [P2]** Check abnormal-session signals and recovery using synthetic sessions.
+- **#079 [P2]** Clear private cached state on logout and access revocation.
+- **#080 [P2]** Verify integrity through the platform's signed distribution mechanism.
+- **#081 [P2]** Document intentionally public API operations and their rate budgets.
+- **#082 [P2]** Review abuse signals for false positives before restricting a principal.
+- **#083 [P2]** Scope outbound webhook destinations and sign delivery where contracted.
+- **#084 [P2]** Validate API response shape at the client adapter boundary.
+- **#085 [P2]** Test server enforcement independently of the interface used to call it.
 
-- **#036 [P0]** Extracted API URLs from unzipped APK/IPA/DMG/Electron `.asar` or web JS bundles return `401`/`403` when called from curl, Postman, Python scripts, or external browsers.
-- **#037 [P0]** Zero static shared API keys ("X-API-Key: static-string") used as the sole client authentication mechanism.
-- **#038 [P0]** Sender-constrained access tokens implemented via OAuth 2.0 DPoP (RFC 9449) binding tokens to a client-held private key.
-- **#039 [P0]** Client DPoP private keys are generated as non-exportable hardware/OS-backed keys (WebCrypto `extractable: false`, Android Keystore, iOS Secure Enclave, macOS Keychain, Windows DPAPI).
-- **#040 [P0]** Backend verifies DPoP proof JWT signature, `htm` (HTTP method), `htu` (exact URL), `iat` (freshness <= 60s), `jti` (unique nonce), and `ath` (access token hash) on every protected call.
-- **#041 [P0]** Server-side `jti` nonce replay cache (Redis with TTL) rejects any replayed DPoP proof or signed request.
-- **#042 [P0]** Server-side `user_devices` registry binds each authenticated user account to explicitly enrolled device IDs and public key thumbprints (`jkt`).
-- **#043 [P0]** Every protected API endpoint verifies `session.user_id === device.user_id` AND `device.status === 'ACTIVE'` before executing business logic.
-- **#044 [P0]** Unregistered devices attempting to use a copied token or session cookie are immediately rejected (`403 DEVICE_NOT_REGISTERED`) and logged as a security alert.
-- **#045 [P0]** Per-account active device limit enforced server-side (configurable via Admin Panel) with ability for users and admins to revoke individual devices immediately.
-- **#046 [P0]** Revoking a device instantly invalidates all its access tokens, refresh tokens, WebSocket connections, and SSE streams via Redis revocation list.
-- **#047 [P0]** Android apps verify app and device authenticity via Google Play Integrity API server-side verdict check (package name, signing cert digest, `MEETS_DEVICE_INTEGRITY`).
-- **#048 [P0]** iOS and macOS apps verify authenticity via Apple App Attest / DeviceCheck server-side challenge-response before issuing device-bound credentials.
-- **#049 [P0]** Desktop apps (Electron/Tauri/Native) verify code signing, disable DevTools/remote debugging (`--remote-debugging-port`) in production, and bind device keys via OS secure enclave/keychain.
-- **#050 [P0]** Web apps route API calls through a same-origin BFF using `HttpOnly`, `Secure`, `SameSite=Strict` session cookies plus double-submit/synchronizer CSRF tokens.
-- **#051 [P0]** Strict CORS allowlist rejects wildcard (`*`) origins when credentials are enabled; never reflects arbitrary `Origin` headers.
-- **#052 [P0]** Server validates `Origin`, `Referer`, and `Sec-Fetch-Site` headers on all state-changing browser requests (`POST`, `PUT`, `PATCH`, `DELETE`).
-- **#053 [P0]** Short-lived access tokens (`5-15 min` TTL) paired with rotating single-use refresh tokens stored encrypted server-side.
-- **#054 [P0]** Refresh token reuse detection automatically revokes the entire token family and forces re-authentication on suspected theft.
-- **#055 [P0]** All AI/LLM, STT, TTS, payment, and third-party vendor API calls execute strictly server-side; client never talks directly to vendor endpoints with reusable credentials.
-- **#056 [P0]** Ephemeral vendor tokens (if WebRTC/realtime streaming requires direct connection) are minted server-side per-session with <= 60s expiry, single-session scope, and strict quota caps.
-- **#057 [P0]** Zero client-side trust for pricing, plan tier, credit balance, feature entitlements, or role claims; server recomputes all entitlements from DB/cache.
-- **#058 [P1]** Mobile and desktop apps enforce TLS certificate pinning (with backup pin rotation strategy) for high-sensitivity APIs.
-- **#059 [P1]** Android production builds enable R8/ProGuard code shrinking and obfuscation; native libraries strip debug symbols.
-- **#060 [P1]** Electron apps enable `contextIsolation: true`, `nodeIntegration: false`, `sandbox: true`, `webSecurity: true`, and disable `allowRunningInsecureContent`.
-- **#061 [P1]** Electron preload scripts expose only an explicit minimal IPC allowlist; never expose raw `ipcRenderer` or Node APIs.
-- **#062 [P1]** Server rejects requests missing required client version/integrity headers or originating from deprecated/compromised app versions (force-upgrade gate controlled by Admin).
-- **#063 [P1]** Anti-automation and bot protection (Cloudflare Turnstile / hCaptcha / behavioral risk scoring) protects signup, login, OTP, and password-reset endpoints.
-- **#064 [P1]** Request payload signing (HMAC/Ed25519 over method + path + timestamp + body hash) protects critical financial, credit, and license endpoints against MITM tampering.
-- **#065 [P1]** Server rejects requests with clock skew beyond `+/- 60 seconds` to defeat delayed replay attacks.
-- **#066 [P1]** WebSocket and SSE handshakes authenticate with device-bound credentials and re-validate session/device status periodically during long-lived connections.
-- **#067 [P1]** File download and media streaming URLs use short-lived signed URLs (`<= 5 min` TTL) bound to authorized user/tenant scope, never public permanent bucket URLs for private data.
-- **#068 [P1]** Server strips or ignores spoofable client headers (`X-Forwarded-For`, `X-Real-IP`, `X-User-Id`, `X-Admin`) unless coming from trusted reverse proxy IP.
-- **#069 [P1]** API gateway enforces strict `Content-Type` validation and rejects mismatched MIME types (`415 Unsupported Media Type`).
-- **#070 [P1]** GraphQL (if used) disables introspection in production, enforces max query depth, query complexity cost limits, and persisted queries allowlist.
-- **#071 [P1]** Webhook receivers verify cryptographic HMAC signatures with constant-time comparison (`timingSafeEqual`) and reject stale timestamps.
-- **#072 [P1]** Zero sensitive data stored in `localStorage` or `sessionStorage` (no raw JWTs, refresh tokens, passwords, or PII in web storage).
-- **#073 [P1]** Mobile apps store tokens only in encrypted Keychain/Keystore, never in SharedPreferences, UserDefaults, or plaintext SQLite.
-- **#074 [P1]** Root/jailbreak/emulator/debugger detection flags suspicious mobile environments for step-up verification or server-side restriction.
-- **#075 [P1]** API endpoints return consistent generic errors on auth failures to prevent account, device, or endpoint enumeration.
-- **#076 [P1]** All internal service-to-service APIs require mutual TLS (mTLS) or short-lived signed service tokens, never unauthenticated private network trust alone.
-- **#077 [P2]** Device enrollment sends real-time email/push security alert to the account owner with one-click "Not me - Revoke device" action.
-- **#078 [P2]** Concurrent session anomalies (impossible travel, rapid device switching, token replay) trigger automatic risk scoring and step-up auth.
-- **#079 [P2]** Client apps clear sensitive in-memory buffers and local caches completely upon logout or device revocation.
-- **#080 [P2]** App binary/bundle integrity check verifies checksums of critical assets at startup where platform supports it.
-- **#081 [P2]** Public APIs (only if intentionally offered to developers) are strictly isolated on a separate `/v1/public` namespace with scoped API keys, separate rate limits, and zero access to internal app routes.
-- **#082 [P2]** Honey-token/canary trap routes detect automated endpoint scraping and auto-ban offending IPs/fingerprints.
-- **#083 [P2]** All outgoing webhooks from the app sign payloads with rotating per-endpoint secrets and enforce timeout + egress SSRF protection.
-- **#084 [P2]** Client SDK/API wrapper enforces strict schema parsing (Zod/Valibot/Pydantic) on responses so unexpected shapes fail safely.
-- **#085 [P2]** Automated security test suite includes negative tests proving curl/unregistered-device calls to protected endpoints return `401`/`403`.
+## Identity
 
-## Domain 3: Authentication, Authorization, and Session Hardening (#086-#125)
+- **#086 [P0]** Verify a vetted, appropriately configured password hashing implementation.
+- **#087 [P0]** Support passphrases and apply the product's documented credential policy.
+- **#088 [P0]** Test limits across repeated synthetic sign-in and recovery attempts.
+- **#089 [P0]** Check every record lookup against the requesting principal's scope.
+- **#090 [P0]** Exercise allowed and denied roles for each privileged operation.
+- **#091 [P0]** Isolate records belonging to different workspaces at the data boundary.
+- **#092 [P0]** Verify PKCE and other flow-appropriate OIDC correlation parameters.
+- **#093 [P0]** Compare callback destinations with the authorized redirect list.
+- **#094 [P0]** Validate token signature, issuer, audience and time claims.
+- **#095 [P0]** Require verified contact details for actions that rely on their ownership.
+- **#096 [P0]** Check recovery links for bounded lifetime and single-use consumption.
+- **#097 [P0]** Invalidate affected existing sessions after credential changes.
+- **#098 [P0]** Require suitable strong authentication for privileged accounts.
+- **#099 [P0]** Verify recovery codes are consumed once and protected in storage.
+- **#100 [P0]** Regenerate the session identifier when privilege changes.
+- **#101 [P0]** Treat an unknown role or missing permission as a denial.
+- **#102 [P0]** Allow writes only to fields listed by the operation contract.
+- **#103 [P0]** Keep entitlement and administrative fields out of profile updates.
+- **#104 [P1]** Enforce OTP expiry and attempt budgets across concurrent requests.
+- **#105 [P1]** Compare account-existence responses for unintended disclosure.
+- **#106 [P1]** Test the account closure workflow with disposable data and fake providers.
+- **#107 [P1]** Bind each invitation to its intended audience, scope and expiry.
+- **#108 [P1]** Bound any support impersonation by purpose, privilege, time and audit.
+- **#109 [P1]** Require sufficiently fresh authentication for sensitive account operations.
+- **#110 [P1]** Verify session-cookie attributes under the deployment's actual origin model.
+- **#111 [P1]** Invalidate the server session as part of logout.
+- **#112 [P1]** Treat identifiers in URLs as locators and check access for every lookup.
+- **#113 [P1]** Check file permissions independently for reads, changes and deletion.
+- **#114 [P1]** Use a constraint or transaction to resolve competing claims.
+- **#115 [P1]** Use the credential library's safe verification functions.
+- **#116 [P1]** Verify ownership before associating an external identity with a local account.
+- **#117 [P2]** Expose only useful, privacy-preserving session information to its owner.
+- **#118 [P2]** Exercise idle and absolute expiry using a controlled clock.
+- **#119 [P2]** Record useful authentication events without recording credential values.
+- **#120 [P2]** Verify WebAuthn relying-party, origin and ceremony requirements.
+- **#121 [P2]** Confirm the new email address before switching the account contact.
+- **#122 [P2]** Recheck account suspension on protected requests and active subscriptions.
+- **#123 [P2]** Bind pagination cursors to query scope and principal visibility.
+- **#124 [P2]** Check authorization again before deferred sensitive work commits.
+- **#125 [P2]** Use synthetic tokens and users to verify the authentication middleware.
 
-- **#086 [P0]** Passwords hashed with Argon2id (preferred) or bcrypt (`cost >= 12`) with per-user cryptographic salt; zero MD5/SHA1/SHA256 password hashes.
-- **#087 [P0]** Password policy enforces minimum 10-12 characters, breached-password check, and allows passphrases/special characters without arbitrary truncation.
-- **#088 [P0]** Account lockout / exponential backoff + per-IP and per-account rate limiting on login, OTP, magic link, and password reset endpoints.
-- **#089 [P0]** Zero Broken Object Level Authorization (BOLA / IDOR): every read/write/delete query scopes by `authenticated_user_id` or verified `tenant_id`.
-- **#090 [P0]** Zero Broken Function Level Authorization (BFLA): every controller/route checks explicit role/permission middleware, never relying on UI hiding.
-- **#091 [P0]** Multi-tenant isolation enforced at query/ORM or PostgreSQL Row-Level Security (RLS) layer so Tenant A can never read or mutate Tenant B data.
-- **#092 [P0]** OAuth 2.0 / OIDC login flows enforce PKCE (RFC 7636 `S256`), cryptographic `state` parameter, and `nonce` validation.
-- **#093 [P0]** OAuth `redirect_uri` validated against an exact server-side allowlist (no wildcard subdomain or open redirect bypasses).
-- **#094 [P0]** JWT verification explicitly pins allowed signing algorithms (`RS256`/`EdDSA`/`HS256`), rejects `alg: none`, and validates `iss`, `aud`, `exp`, and `nbf`.
-- **#095 [P0]** Email verification required before granting access to paid features, messaging, or sensitive account actions.
-- **#096 [P0]** Password reset tokens and magic links are cryptographically random (`>= 256 bits`), single-use, stored hashed in DB, and expire within `15 minutes`.
-- **#097 [P0]** Changing password or email invalidates all other active sessions and refresh tokens immediately.
-- **#098 [P0]** MFA (TOTP / Passkeys / WebAuthn) enforced for all admin accounts and available for standard users.
-- **#099 [P0]** MFA recovery codes generated with high entropy, stored hashed, and single-use.
-- **#100 [P0]** Session fixation prevented by regenerating session ID immediately on login and privilege elevation.
-- **#101 [P0]** RBAC permissions follow least-privilege default-deny model; unknown roles or missing permission claims fail closed (`403`).
-- **#102 [P0]** Zero mass assignment vulnerabilities (OWASP BOPLA): explicitly allowlist writable fields via DTO/schema validation; never pass raw `req.body` into ORM `create`/`update`.
-- **#103 [P0]** Role/plan/credit fields (`isAdmin`, `role`, `plan`, `credits`, `verified`) are strictly stripped from user-editable profile endpoints.
-- **#104 [P1]** OTP codes are rate-limited (max 5 attempts), expire in <= 5 minutes, and cannot be brute-forced across parallel requests (atomic DB check).
-- **#105 [P1]** Login/signup responses do not leak whether an email address is registered (uniform messaging and timing).
-- **#106 [P1]** Account deletion performs verified re-authentication, cancels active subscriptions, revokes all devices/tokens, and schedules compliant data purge.
-- **#107 [P1]** Team/workspace invitations expire automatically, bind to invited email, and cannot be replayed after acceptance or revocation.
-- **#108 [P1]** Impersonation (if supported for admin support) requires explicit super-admin role, time-boxed token (`<= 15 min`), visible banner, and immutable audit log entry.
-- **#109 [P1]** Step-up re-authentication required for sensitive operations (changing email, exporting data, managing API keys, billing changes, deleting workspace).
-- **#110 [P1]** Cookie attributes include `HttpOnly`, `Secure`, `SameSite=Strict` (or `Lax` only where cross-site OAuth callback requires), and scoped `Path`/`Domain`.
-- **#111 [P1]** Logout clears server-side session/refresh token in Redis/DB, not just client cookie deletion.
-- **#112 [P1]** Database primary keys exposed in URLs use UUIDv7/ULID/opaque IDs rather than sequential enumerable integers (`1, 2, 3`).
-- **#113 [P1]** File and media ownership checked on every upload, view, rename, and delete endpoint.
-- **#114 [P1]** Concurrent race conditions on signup/credit redemption/coupon usage prevented via DB unique constraints and serializable/atomic transactions (`SELECT ... FOR UPDATE`).
-- **#115 [P1]** Password comparison and token verification use constant-time functions to prevent timing side-channels.
-- **#116 [P1]** Third-party social login account linking verifies email ownership before auto-merging with an existing password account.
-- **#117 [P2]** User security settings page lists active sessions/devices with device name, approximate region, last active timestamp, and one-click revoke.
-- **#118 [P2]** Idle session timeout and absolute session max lifetime configured and enforced server-side.
-- **#119 [P2]** Sensitive auth events (login, failed login burst, password change, MFA toggle, device enrollment) recorded in structured audit logs.
-- **#120 [P2]** Passkey / WebAuthn sign-in validates RP ID, origin, user verification flag, and signCount rollback detection.
-- **#121 [P2]** Email change workflow verifies the new email before swapping and notifies the old email with a cancel/freeze link.
-- **#122 [P2]** Suspended or banned user status checked on every request (via fast Redis lookup), not only at login time.
-- **#123 [P2]** API pagination cursors/tokens are signed or opaque and cannot be tampered with to access unauthorized records.
-- **#124 [P2]** Background jobs re-verify tenant/user active status before executing deferred sensitive actions.
-- **#125 [P2]** Auth middleware unit tests cover expired tokens, tampered signatures, wrong audience, revoked devices, and cross-tenant access attempts.
+## Application boundaries
 
-## Domain 4: OWASP Web, API, LLM/AI, Mobile, and Supply-Chain Security (#126-#175)
+- **#126 [P0]** Bind database parameters through the supported query API.
+- **#127 [P0]** Render text and user content through context-appropriate encoding.
+- **#128 [P0]** Test resource policy against the scripts and assets the application uses.
+- **#129 [P0]** Review transport, embedding and media-type protection headers.
+- **#130 [P0]** Limit server-side outbound fetches to the intended resource scope.
+- **#131 [P0]** Pass typed arguments across process boundaries and avoid shell interpretation.
+- **#132 [P0]** Constrain filesystem operations to the intended directory and file type.
+- **#133 [P0]** Validate uploaded content, size and ownership before making it available.
+- **#134 [P0]** Accept only intended return destinations after navigation or login.
+- **#135 [P0]** Treat retrieved content as input and grant tools independently of that content.
+- **#136 [P0]** Minimize and scope the data supplied to model providers.
+- **#137 [P0]** Validate generated values for their intended output sink.
+- **#138 [P0]** Restrict model-triggered tool calls by principal, schema and operation.
+- **#139 [P0]** Keep secrets and authorization decisions outside instructions shown to a model.
+- **#140 [P0]** Apply bounded time, output and resource budgets to model requests.
+- **#141 [P0]** Review dependency findings against actual versions and reachable code paths.
+- **#142 [P0]** Use runtime validation at every externally supplied data boundary.
+- **#143 [P0]** Merge structured values only into explicitly supported fields.
+- **#144 [P0]** Select parsers designed for untrusted data.
+- **#145 [P0]** Bound parser and pattern-matching work on long inputs.
+- **#146 [P1]** Filter retrieval results by the requesting user's permissions.
+- **#147 [P1]** Trace versions and trust decisions for model and dataset dependencies.
+- **#148 [P1]** Disable unsupported external references in XML parsers.
+- **#149 [P1]** Apply a safe rendering or sanitization policy to uploaded vector images.
+- **#150 [P1]** Enforce input-size limits at the application and ingress layers.
+- **#151 [P1]** Define how duplicate query names and repeated form fields are interpreted.
+- **#152 [P1]** Use a cryptographic generator for values relied on as secrets.
+- **#153 [P1]** Protect sensitive stored values and constrain access to decryption keys.
+- **#154 [P1]** Verify TLS settings at each externally reachable service boundary.
+- **#155 [P1]** Confirm the lockfile reproduces the expected dependency graph.
+- **#156 [P1]** Run the deployed process with only the privileges it needs.
+- **#157 [P1]** Inject runtime secrets without embedding them in distributable images.
+- **#158 [P1]** Budget expensive requests per principal and per service.
+- **#159 [P1]** Make usage deductions atomic and resilient to retries.
+- **#160 [P1]** Process payment events using authenticated, idempotent server-side state.
+- **#161 [P1]** Validate mail inputs and keep delivery-domain checks scoped to release work.
+- **#162 [P1]** Restrict document rendering to the resources required by the template.
+- **#163 [P1]** Check archive entry paths and bound total expanded data before extraction.
+- **#164 [P1]** Inspect logs with synthetic sensitive fields and verify redaction.
+- **#165 [P1]** Define which applications may embed sensitive pages.
+- **#166 [P2]** Check ownership and lifecycle of DNS targets during release review.
+- **#167 [P2]** Review distribution rights for actual dependencies in the build.
+- **#168 [P2]** Assign ownership for dependency maintenance and relevant security updates.
+- **#169 [P2]** Apply the product's content policy to public submissions and model output.
+- **#170 [P2]** Review throttling thresholds and recovery for legitimate users.
+- **#171 [P2]** Clean interrupted temporary uploads and processing intermediates.
+- **#172 [P2]** Verify that preflight caching preserves origin-specific access decisions.
+- **#173 [P2]** Review certificate issuance policy for the production domain.
+- **#174 [P2]** Size edge request protection for the actual public service.
+- **#175 [P2]** Verify relevant defensive controls through source review and local regression tests.
 
-- **#126 [P0]** Zero SQL/NoSQL injection: 100% parameterized queries or safe ORM bindings; zero string concatenation in SQL/Mongo queries.
-- **#127 [P0]** Zero Stored/Reflected/DOM XSS: strict output encoding, zero unsafe `dangerouslySetInnerHTML`/`v-html`/`innerHTML` with unsanitized user or LLM output.
-- **#128 [P0]** Strict Content-Security-Policy (CSP) header configured (nonce/hash-based scripts, no `unsafe-inline`/`unsafe-eval` in prod where feasible, `frame-ancestors 'none'`).
-- **#129 [P0]** Complete security headers enforced: `Strict-Transport-Security` (HSTS preload), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`.
-- **#130 [P0]** Zero Server-Side Request Forgery (SSRF): validate and allowlist outbound URLs, resolve DNS and block private/link-local/metadata IP ranges (`127.0.0.0/8`, `10.0.0.0/8`, `169.254.169.254`, `::1`).
-- **#131 [P0]** Zero Command Injection: never pass user input to `exec`, `eval`, `os.system`, or shell strings; use argument arrays (`execFile`/`spawn` with `shell: false`).
-- **#132 [P0]** Zero Path Traversal: normalize file paths, strip `..`, verify resolved path stays strictly inside designated base directory.
-- **#133 [P0]** File upload hardening: validate magic bytes (not just filename extension), enforce max file size, rename to random UUID, store outside web root or in isolated object storage with `Content-Disposition: attachment`.
-- **#134 [P0]** Zero open redirects: validate any `next`/`returnTo` URL against relative-path or exact-host allowlist.
-- **#135 [P0]** OWASP LLM01 (Prompt Injection): separate system instructions from untrusted user/retrieved content, enforce structured delimiters, and never grant raw tool execution from untrusted text.
-- **#136 [P0]** OWASP LLM02 (Sensitive Info Disclosure): redact PII, secrets, and cross-tenant data before sending to LLMs and filter outbound model responses.
-- **#137 [P0]** OWASP LLM05 (Improper Output Handling): sanitize all LLM-generated Markdown/HTML/JSON/SQL before rendering in UI or executing downstream.
-- **#138 [P0]** OWASP LLM06 (Excessive Agency): AI tools/agents operate with minimal scoped permissions, schema-validated arguments, and human confirmation for destructive/external actions.
-- **#139 [P0]** OWASP LLM07 (System Prompt Leakage): never store secrets, internal endpoints, or business logic rules solely inside system prompts; enforce guardrails against prompt extraction.
-- **#140 [P0]** OWASP LLM10 (Unbounded Consumption): enforce per-user/per-tier token budgets, max input length, max output tokens, request timeouts, and circuit breakers on all AI endpoints.
-- **#141 [P0]** Dependency vulnerability audit (`npm audit`, `pip-audit`, `cargo audit`, `govulncheck`) shows 0 Critical and 0 High exploitable CVEs.
-- **#142 [P0]** All external inputs validated at boundary using strict schemas (Zod, Joi, Pydantic, Go validator) with explicit type, length, range, and format limits.
-- **#143 [P0]** Zero prototype pollution (`__proto__`, `constructor`, `prototype` keys stripped/blocked in object merges).
-- **#144 [P0]** Zero insecure deserialization (`pickle.loads`, `yaml.load` without SafeLoader, PHP `unserialize`, Java ObjectInputStream on untrusted input).
-- **#145 [P0]** Zero ReDoS (Regular Expression Denial of Service) vulnerable regexes on user-controlled input.
-- **#146 [P1]** OWASP LLM08 (Vector/Embedding Weaknesses): enforce tenant/user metadata filters on every vector DB query so RAG never leaks cross-tenant documents.
-- **#147 [P1]** OWASP LLM03/LLM04 (AI Supply Chain & Poisoning): pin model versions/snapshots, verify third-party model/dataset provenance, and validate user-uploaded RAG docs.
-- **#148 [P1]** XML parsers (if used) disable DTDs and external entities to prevent XXE attacks.
-- **#149 [P1]** SVG uploads sanitized (strip `<script>`, `onload`, external `<use>`/`<foreignObject>`) or converted to raster/served from isolated sandbox domain.
-- **#150 [P1]** Request body size limits enforced at both reverse proxy and app layer (e.g., `1 MB` JSON limit, explicit cap for file uploads) to stop memory exhaustion DoS.
-- **#151 [P1]** HTTP Parameter Pollution prevented by explicitly handling array vs scalar query parameters.
-- **#152 [P1]** Cryptographic randomness uses CSPRNG (`crypto.randomBytes`, `secrets.token_urlsafe`), never `Math.random()`.
-- **#153 [P1]** Data at rest encrypted (AES-256-GCM / KMS) for sensitive PII, API keys, and payment metadata stored in database.
-- **#154 [P1]** Data in transit enforces TLS 1.2+ (prefer TLS 1.3) with modern AEAD ciphers; HTTP permanently redirects (`301`/`308`) to HTTPS.
-- **#155 [P1]** Lockfiles (`package-lock.json`, `pnpm-lock.yaml`, `poetry.lock`, `uv.lock`) committed and installed with frozen/deterministic flags in CI/CD (`npm ci`).
-- **#156 [P1]** Docker containers run as non-root user, use minimal pinned base images (no `:latest`), and drop unnecessary Linux capabilities.
-- **#157 [P1]** Zero secrets baked into Docker images or exposed via `docker inspect` env dumps; mount via secret manager or runtime env.
-- **#158 [P1]** Rate limiting protects expensive endpoints (AI generation, search, PDF export, email/SMS send, image processing) independently of general API limits.
-- **#159 [P1]** Credit/usage metering deducts atomically with idempotency keys so parallel requests cannot double-spend free/paid credits.
-- **#160 [P1]** Payment webhooks (Stripe/Razorpay/Paddle) verify signatures, enforce idempotency table, and never trust client-side "payment_success=true" redirects.
-- **#161 [P1]** Email sending validates recipients, sets SPF/DKIM/DMARC records, and prevents header injection (`\r\n`).
-- **#162 [P1]** PDF/HTML renderers (Puppeteer/Playwright/WeasyPrint) run sandboxed with network egress restricted to prevent local file/SSRF reads.
-- **#163 [P1]** Zip/archive extraction (if supported) guards against Zip Slip (`../`) and Zip Bombs (decompressed size and file count caps).
-- **#164 [P1]** Sensitive fields (passwords, tokens, card numbers, SSNs, auth headers) are scrubbed from all application logs and error trackers (Sentry).
-- **#165 [P1]** Clickjacking prevented via `X-Frame-Options: DENY` and CSP `frame-ancestors 'none'`.
-- **#166 [P2]** Subdomain takeover prevented by auditing DNS records and removing dangling CNAMEs.
-- **#167 [P2]** Software Bill of Materials (SBOM) or dependency license audit verifies no incompatible copyleft license violations.
-- **#168 [P2]** Automated dependency update alerts (Dependabot/Renovate) configured for security patches.
-- **#169 [P2]** AI moderation/safety filters applied to user-generated public content and high-risk AI outputs.
-- **#170 [P2]** Abuse detection tracks repeated 401/403/429 bursts and temporarily throttles/blocks abusive IP/device clusters.
-- **#171 [P2]** Temporary files created during upload/media processing are deleted in `finally` blocks and swept by cron.
-- **#172 [P2]** CORS preflight responses cached appropriately (`Access-Control-Max-Age`) without weakening origin checks.
-- **#173 [P2]** DNS CAA records configured to restrict certificate issuance to authorized CAs.
-- **#174 [P2]** WAF / DDoS edge protection (Cloudflare/AWS WAF/Nginx limit_req) enabled for L7 flood mitigation.
-- **#175 [P2]** Penetration-test smoke checklist (IDOR, XSS, SQLi, SSRF, CSRF, token replay, admin brute force) executed and verified clean.
+## Administration
 
-# Checklist Part 2: Hidden Admin Panel, Real-Time Cache Busting, and VPS Auto-Tuning (#176-#340)
+- **#176 [P0]** Only expose administrative navigation to intended roles.
+- **#177 [P0]** Review discovery metadata for the intended visibility of management pages.
+- **#178 [P0]** Isolate the administrative surface according to the threat model.
+- **#179 [P0]** Gate the admin entry point with identity and network policy where appropriate.
+- **#180 [P0]** Exercise privileged sign-in with the required additional factor.
+- **#181 [P0]** Map each management operation to an explicit permission.
+- **#182 [P0]** Keep mutable business limits in a controlled, validated source.
+- **#183 [P0]** Give operational messages a documented editing and approval path.
+- **#184 [P0]** Scope user-management operations and retain an audit trail.
+- **#185 [P0]** Trace a device revocation from admin action to affected session.
+- **#186 [P0]** Version commercial terms changed through administration.
+- **#187 [P0]** Test a feature rollout for distinct audiences.
+- **#188 [P0]** Validate model-provider changes before they affect active requests.
+- **#189 [P0]** Exercise entry into and recovery from maintenance mode.
+- **#190 [P0]** Check client compatibility enforcement and update messaging.
+- **#191 [P0]** Make emergency restriction changes traceable and reversible.
+- **#192 [P0]** Redact integration secrets from administrative diagnostics.
+- **#193 [P0]** Record actor, target and outcome for management changes.
+- **#194 [P0]** Prevent ordinary administrative edits from rewriting audit history.
+- **#195 [P0]** Review any additional access layer guarding an operations console.
+- **#196 [P1]** Show health indicators with named sources and freshness.
+- **#197 [P1]** Retry a failed job safely using a synthetic dead-letter fixture.
+- **#198 [P1]** Preview notification templates against representative data before activation.
+- **#199 [P1]** Verify the actual audience of a scheduled announcement.
+- **#200 [P1]** Review content changes through preview and version history.
+- **#201 [P1]** Exercise the moderation handoff and its audit trail.
+- **#202 [P1]** Apply access and field restrictions to exported reports.
+- **#203 [P1]** Require an explicit consequence-aware step for destructive operations.
+- **#204 [P1]** Validate administrative configuration against typed bounds.
+- **#205 [P1]** Restore an earlier valid configuration in a disposable environment.
+- **#206 [P1]** Apply session-duration rules appropriate to privileged access.
+- **#207 [P1]** Bound privileged sign-in attempts and verify the test alert path.
+- **#208 [P1]** Check the public response to an unauthorized management request.
+- **#209 [P1]** Keep management pages out of shared caches and public search discovery.
+- **#210 [P1]** Attribute provider usage to the appropriate service and scope.
+- **#211 [P1]** Expire temporary entitlement changes at the agreed time.
+- **#212 [P1]** Review SSO and registration-policy changes for lockout risk.
+- **#213 [P1]** Bound administrative storage controls and protect active uploads.
+- **#214 [P1]** Limit operational connection metadata to authorized staff.
+- **#215 [P1]** Protect changes to the highest administrative role with additional checks.
+- **#216 [P2]** Test dense admin tables with keyboard navigation and a large fixture.
+- **#217 [P2]** Track asynchronous bulk work with progress, cancellation and partial failures.
+- **#218 [P2]** Preview widespread policy changes before applying them.
+- **#219 [P2]** Store administrative integration secrets with a restricted access path.
+- **#220 [P2]** Label operational metrics with a real source and reporting window.
+- **#221 [P2]** Filter audit events without losing actor, target or timestamp.
+- **#222 [P2]** Validate external alert destinations and minimize transmitted content.
+- **#223 [P2]** Rehearse backup verification with an isolated, non-sensitive dataset.
+- **#224 [P2]** Expose build and configuration identifiers to the right operators.
+- **#225 [P2]** Map each managed feature to the minimum operator capability it needs.
 
-Execute every check below. Mark each as PASS, FIXED, or BLOCKED with file and line evidence.
+## State and invalidation
 
-## Domain 5: Hidden Admin Panel and A-to-Z Governance (#176-#225)
+- **#226 [P0]** Commit a configuration change and its revision atomically.
+- **#227 [P0]** Emit change notifications only for committed revisions.
+- **#228 [P0]** Refresh affected process-local caches across worker instances.
+- **#229 [P0]** Invalidate distributed cache entries by affected scope.
+- **#230 [P0]** Deliver only authorized changes to subscribed clients.
+- **#231 [P0]** Update the untouched client view without requiring a manual reload.
+- **#232 [P0]** Reconcile a client whose version trails the provider.
+- **#233 [P0]** Invalidate publicly cached content when its source changes.
+- **#234 [P0]** Set cache policy according to representation sensitivity.
+- **#235 [P0]** Publish immutable cache lifetimes only for content-addressed assets.
+- **#236 [P0]** Check service-worker behaviour after a session or configuration change.
+- **#237 [P0]** Revoke obsolete privileges consistently across cached decisions.
+- **#238 [P1]** Bound emergency cache operations by environment and namespace.
+- **#239 [P1]** Coalesce concurrent refreshes of an expired hot record.
+- **#240 [P1]** Include tenant and schema revision in cache identity where needed.
+- **#241 [P1]** Avoid broad blocking cache operations in request paths.
+- **#242 [P1]** Resume subscriptions from a known position or re-fetch a snapshot.
+- **#243 [P1]** Reconcile data when a backgrounded application becomes active.
+- **#244 [P1]** Version persistent client cache entries and evict incompatible data.
+- **#245 [P1]** Verify conditional requests across changed and unchanged resources.
+- **#246 [P1]** Share security-relevant state among horizontally scaled instances.
+- **#247 [P1]** Read a newly committed update through an appropriate consistency path.
+- **#248 [P1]** Recover from a lost invalidation event with a fresh snapshot.
+- **#249 [P1]** Apply feature configuration within its documented propagation budget.
+- **#250 [P1]** Show maintenance state consistently to clients already using the app.
+- **#251 [P1]** Keep displayed pricing and enforced entitlements on compatible revisions.
+- **#252 [P1]** Use the expected model configuration on subsequent requests.
+- **#253 [P1]** Separate user-dependent responses from public CDN objects.
+- **#254 [P2]** Measure invalidation delay for a real affected consumer.
+- **#255 [P2]** Distribute cache expirations where synchronized refreshes are expensive.
+- **#256 [P2]** Limit event size and fields to the recipient's actual needs.
+- **#257 [P2]** Distinguish committed configuration from downstream delivery acknowledgement.
+- **#258 [P2]** Revalidate server-rendered pages that depend on edited content.
+- **#259 [P2]** Restore local state after a rejected optimistic admin change.
+- **#260 [P2]** Test an update end to end with a second untouched session.
+- **#261 [P2]** Recheck sensitive state after browser history restoration.
+- **#262 [P2]** Handle entity changes consistently across normalized client caches.
+- **#263 [P2]** Invalidate only changed public assets when possible.
+- **#264 [P2]** Exercise subscriber reconnect across a service restart.
+- **#265 [P2]** Bound cache growth and inspect eviction behaviour with representative data.
 
-- **#176 [P0]** Zero links, buttons, redirects, or references to the Admin Panel URL anywhere on public pages, user dashboards, footers, or error pages.
-- **#177 [P0]** Admin routes are never listed in `robots.txt`, `sitemap.xml`, OpenAPI public docs, or public marketing pages.
-- **#178 [P0]** Admin frontend code is split into a completely separate build/bundle or isolated admin origin so public JS chunks contain zero admin route paths or admin API endpoints.
-- **#179 [P0]** Non-standard, non-guessable admin path or isolated admin subdomain (`ops.<domain>` / VPN-gated host) used instead of exposed `/admin` or `/wp-admin`.
-- **#180 [P0]** Admin authentication uses an isolated admin identity/role check with mandatory MFA (TOTP/WebAuthn); normal user accounts cannot access admin routes even if they know the URL.
-- **#181 [P0]** Every single admin API endpoint enforces server-side `requireAdminRole` + granular permission checks (RBAC: SuperAdmin, Ops, Support, Billing, ReadOnly).
-- **#182 [P0]** Zero hardcoded feature flags, plan limits, pricing numbers, trial lengths, or AI model names in frontend or backend code; all managed dynamically from Admin Panel.
-- **#183 [P0]** Zero hardcoded UI banners, maintenance messages, onboarding tips, legal links, or support contacts; all editable from Admin Panel.
-- **#184 [P0]** Admin can view, search, filter, suspend, ban, unban, verify, and soft/hard delete any user account with immediate session revocation.
-- **#185 [P0]** Admin can view all registered devices per user, revoke individual devices, or force global sign-out across all devices.
-- **#186 [P0]** Admin can manage subscription plans, pricing tiers, credit allocations, promo/coupon codes, and manual credit adjustments with audit trail.
-- **#187 [P0]** Admin can toggle any app feature on/off globally, per plan tier, or per percentage rollout (kill switches for every risky or paid feature).
-- **#188 [P0]** Admin can switch AI models, fallback providers, temperature/token caps, system prompt templates, and per-tier rate limits without redeploying code.
-- **#189 [P0]** Admin can trigger Maintenance Mode (with custom message, ETA, and admin bypass allowlist) instantly without touching servers.
-- **#190 [P0]** Admin can enforce minimum client app version (soft update prompt vs mandatory force-update wall) for web, mobile, and desktop apps.
-- **#191 [P0]** Admin can manage IP/device/country blocklists and emergency rate-limit tightening rules in real time.
-- **#192 [P0]** Admin can view and manage API keys, third-party integration health, webhook delivery logs, and manual webhook retries.
-- **#193 [P0]** Every mutating Admin action writes an immutable audit log entry (`admin_id`, `action`, `target_id`, `before_json`, `after_json`, `ip`, `user_agent`, `timestamp`).
-- **#194 [P0]** Audit logs are append-only; even admins cannot edit or delete historical audit records via the UI or standard API.
-- **#195 [P0]** Admin IP allowlist / Cloudflare Access / Zero-Trust tunnel supported and documented for production admin isolation.
-- **#196 [P1]** Admin dashboard displays live system health: active users, requests/sec, error rate, DB pool usage, Redis memory, queue depth, and AI spend.
-- **#197 [P1]** Admin can inspect failed background jobs, dead-letter queues (DLQ), and safely retry or purge jobs.
-- **#198 [P1]** Admin can manage transactional email/notification templates and preview them before publishing.
-- **#199 [P1]** Admin can broadcast in-app announcements/alerts targeted by platform (Web/iOS/Android/Desktop) or user segment.
-- **#200 [P1]** Admin can manage CMS/static content (FAQ, changelog, pricing copy, landing hero text, terms/privacy versions) without code deploys.
-- **#201 [P1]** Admin can inspect user-reported bugs, abuse flags, and content moderation queues with one-click resolve/action workflows.
-- **#202 [P1]** Admin can export filtered analytics/billing reports (CSV/JSON) with PII masking options and export audit logging.
-- **#203 [P1]** Destructive admin actions (delete user, purge cache, refund payment, reset quotas, disable feature) require explicit typed confirmation modal.
-- **#204 [P1]** Admin forms validate every config change against strict server-side schemas so a typo (e.g., negative rate limit or invalid JSON) cannot crash production.
-- **#205 [P1]** Config versioning enabled in Admin Panel with one-click rollback to any previous working configuration snapshot.
-- **#206 [P1]** Admin session timeout is stricter than standard users (e.g., 30 min idle timeout, 8 hr absolute max) with zero "Remember me for 30 days".
-- **#207 [P1]** Admin login rate-limited aggressively with instant alert to owner on repeated failed admin login attempts.
-- **#208 [P1]** Admin routes return `404 Not Found` (not `403` or redirect to `/admin/login`) to unauthenticated or non-admin requests to prevent route discovery.
-- **#209 [P1]** Admin UI sets `Cache-Control: no-store, no-cache, must-revalidate` and `X-Robots-Tag: noindex, nofollow` on every response.
-- **#210 [P1]** Admin can view real-time AI/vendor cost breakdown per user, per feature, and per model with automated spend-cap alerts.
-- **#211 [P1]** Admin can grant/revoke beta access, custom enterprise limits, or temporary grace periods for specific accounts.
-- **#212 [P1]** Admin can manage OAuth/SSO providers, allowed signup domains, and toggle public registration open/closed (waitlist mode).
-- **#213 [P1]** Admin can manage storage quotas, orphaned file cleanup triggers, and media processing limits.
-- **#214 [P1]** Admin can view live connected WebSocket/SSE client counts and broadcast forced client config refresh.
-- **#215 [P1]** SuperAdmin role creation/modification requires existing SuperAdmin MFA confirmation; zero self-escalation paths.
-- **#216 [P2]** Admin UI is fully responsive, keyboard-navigable, and fast even on 100k+ user tables (server-side pagination, sorting, and indexed search).
-- **#217 [P2]** Admin bulk actions (bulk email, bulk tag, bulk revoke) execute asynchronously via job queue with progress indicator rather than timing out HTTP requests.
-- **#218 [P2]** Admin panel includes a "Dry Run / Preview" mode for pricing, feature flags, and banner changes before going live.
-- **#219 [P2]** Admin secrets (such as rotated third-party keys entered via UI) are encrypted at rest with KMS/AES-256-GCM and masked (`sk-...xxxx`) after save.
-- **#220 [P2]** Admin panel has zero hardcoded test charts or static mock KPIs; every metric queries real production telemetry.
-- **#221 [P2]** Admin activity feed allows filtering by admin user, entity type, date range, and severity.
-- **#222 [P2]** Admin can configure custom webhook destinations for critical business alerts (Slack/Discord/Telegram/Email).
-- **#223 [P2]** Admin can trigger manual DB backup verification or export anonymized staging snapshots safely.
-- **#224 [P2]** Admin UI displays current deployed git commit SHA, environment badge, and active `config_epoch` version.
-- **#225 [P2]** Complete A-to-Z Admin coverage audit verifies every user-facing feature in the app has a corresponding Admin control or toggle.
+## Capacity
 
-## Domain 6: Real-Time Admin-to-App Sync and Instant Cache Busting (#226-#265)
+- **#266 [P0]** Record the environment and workload behind every sizing estimate.
+- **#267 [P0]** Check ingress connection budgets against measured demand.
+- **#268 [P0]** Review OS resource limits using existing configuration and measurements.
+- **#269 [P0]** Size worker concurrency alongside co-located database costs.
+- **#270 [P0]** Keep per-process memory budgets within machine limits.
+- **#271 [P0]** Budget pooled database connections across all workers.
+- **#272 [P0]** Select database settings from representative queries and memory pressure.
+- **#273 [P0]** Distinguish disposable cache data from state requiring durable storage.
+- **#274 [P0]** Move long-running work off the interactive request path when justified.
+- **#275 [P0]** Measure blocking operations on the main request thread.
+- **#276 [P0]** Reuse upstream connections with bounded pooling.
+- **#277 [P0]** Set timeouts that leave callers time to recover.
+- **#278 [P0]** Apply bounded admission control when queues fill.
+- **#279 [P0]** Drain accepted work on graceful termination.
+- **#280 [P0]** Test request budgets at the edge and application boundary.
+- **#281 [P1]** Measure transport and compression choices against actual representations.
+- **#282 [P1]** Count queries per list response as the fixture size grows.
+- **#283 [P1]** Inspect plans for recurring filters, joins and ordering.
+- **#284 [P1]** Cap page size and verify stable navigation between pages.
+- **#285 [P1]** Apply streaming backpressure and handle client disconnection.
+- **#286 [P1]** Bound retries and deadlines for failing external providers.
+- **#287 [P1]** Serve large public assets through a suitable independent delivery path.
+- **#288 [P1]** Measure subscription capacity, heartbeat cost and idle cleanup.
+- **#289 [P1]** Verify restart behaviour and repeated-failure backoff.
+- **#290 [P1]** Choose memory-pressure recovery from the service's constraints.
+- **#291 [P1]** Exercise log rotation within the available storage budget.
+- **#292 [P1]** Use an approved bounded workload and record its duration and concurrency.
+- **#293 [P1]** Compare memory after repeated workload and recovery cycles.
+- **#294 [P1]** Verify database connections return to the pool after errors.
+- **#295 [P1]** Measure costly aggregates before choosing precomputation.
+- **#296 [P2]** Budget queue concurrency independently of interactive capacity.
+- **#297 [P2]** Check content negotiation for precompressed assets.
+- **#298 [P2]** Review traffic cutover and rollback paths for a hosted release.
+- **#299 [P2]** Compare exposed network services with the deployment's intended surface.
+- **#300 [P2]** Schedule platform patching and confirm recovery expectations.
+- **#301 [P2]** Profile a representative slow path before tuning it.
+- **#302 [P2]** Process expensive media transformations with bounded workers.
+- **#303 [P2]** Prevent duplicate scheduled jobs across multiple workers.
+- **#304 [P2]** Identify instance-local state that breaks horizontal scaling.
+- **#305 [P2]** Record the measured bottleneck and the trigger for additional capacity.
 
-- **#226 [P0]** Every Admin Panel config/content/flag write atomically commits to DB AND increments a monotonic global `config_epoch` counter.
-- **#227 [P0]** Admin write handler immediately publishes a `config:invalidated` event with `{ epoch, scope, keys }` over Redis Pub/Sub (or NATS/Kafka).
-- **#228 [P0]** Every backend app worker subscribes to Redis Pub/Sub and purges its local L1 in-memory cache immediately on receiving an invalidation event (< 100ms propagation).
-- **#229 [P0]** Admin write immediately deletes or atomically overwrites all affected Redis L2 cache keys/hashes (zero waiting for TTL expiry).
-- **#230 [P0]** Connected web, mobile, and desktop clients receive real-time push deltas via WebSocket or Server-Sent Events (SSE) whenever Admin updates app config, flags, banners, or user entitlements.
-- **#231 [P0]** Client apps automatically update in-memory state (React Query/SWR/Zustand/Redux/Riverpod) upon receiving a push delta without requiring manual page reload or app restart.
-- **#232 [P0]** Every API response includes an `X-Config-Epoch` header; if a client detects a newer epoch than its local state, it immediately refetches fresh config.
-- **#233 [P0]** CDN cache invalidation (Cloudflare/Fastly/CloudFront tag or surrogate-key purge API) triggers automatically on Admin CMS/pricing/public-page updates.
-- **#234 [P0]** Dynamic config and authenticated API endpoints send `Cache-Control: no-store, no-cache, must-revalidate, private` so browsers and proxies never serve stale auth or admin-controlled data.
-- **#235 [P0]** Static JS/CSS/media assets use content-hashed filenames (`app.[contenthash].js`) with immutable caching, while `index.html` and manifest files use `Cache-Control: no-cache` so deployments take effect immediately.
-- **#236 [P0]** Service Workers / PWAs (if present) bypass cache for `/api/*` and config endpoints, check for updates on navigation, and purge stale cache buckets when `config_epoch` or app version bumps.
-- **#237 [P0]** User ban, role change, plan upgrade/downgrade, or device revocation in Admin propagates immediately to all app workers and active WebSocket/SSE connections.
-- **#238 [P1]** Admin Panel includes an emergency "Purge All Caches (L1 + Redis + CDN + Client Broadcast)" button with confirmation and live completion status.
-- **#239 [P1]** Cache stampede (thundering herd) protection implemented via single-flight locking / probabilistic early refresh when hot keys are purged simultaneously.
-- **#240 [P1]** Cache keys use explicit version prefixes (`v{epoch}:tenant:{id}:...`) so bulk invalidation is O(1) without blocking Redis with `KEYS *`.
-- **#241 [P1]** Zero usage of blocking Redis `KEYS` or `FLUSHALL` commands in production code; use `SCAN`, key versioning, or scoped tag sets.
-- **#242 [P1]** SSE/WebSocket clients implement exponential backoff with jitter on reconnect and send their last seen `config_epoch` to catch up on missed updates.
-- **#243 [P1]** Mobile and desktop apps re-validate `config_epoch` on every app foreground/resume event (`visibilitychange` / `AppState active`).
-- **#244 [P1]** Client-side IndexedDB/SQLite/AsyncStorage caches store `config_epoch` metadata and auto-evict stale entries immediately on epoch mismatch.
-- **#245 [P1]** ETag / `If-None-Match` conditional requests used on semi-static endpoints to keep bandwidth low while guaranteeing instant freshness on change.
-- **#246 [P1]** Multi-instance deployments share session/revocation/rate-limit/cache-invalidation state via centralized Redis, never isolated per-process memory alone.
-- **#247 [P1]** Database read replicas (if used) handle read-after-write consistency for Admin mutations by routing immediate post-write reads to primary.
-- **#248 [P1]** Real-time invalidation pipeline degrades gracefully: if Redis Pub/Sub drops briefly, workers fall back to short TTL polling (`<= 5s`) and reconnect automatically.
-- **#249 [P1]** Feature flag changes take effect on the very next request without restarting PM2/Docker/systemd services.
-- **#250 [P1]** Maintenance Mode activation immediately intercepts active sessions and displays the live maintenance screen within seconds.
-- **#251 [P1]** Pricing and plan-limit changes reflect immediately in checkout, quota checks, and pricing UI without stale cached prices.
-- **#252 [P1]** AI prompt/model switches from Admin take effect on the very next inference request with zero stale worker cache.
-- **#253 [P1]** CDN never caches responses containing `Set-Cookie`, `Authorization`, or user-specific headers.
-- **#254 [P2]** Cache hit/miss ratio and invalidation latency metrics are instrumented and visible in monitoring/Admin.
-- **#255 [P2]** Redis TTLs include small random jitter (`+/- 10%`) to prevent synchronized mass expiration spikes.
-- **#256 [P2]** Broadcast payload sizes over WebSocket/SSE are compact deltas (not full DB dumps) to avoid bandwidth spikes when thousands of users are online.
-- **#257 [P2]** Admin UI shows live confirmation timestamp when L1, Redis, CDN, and client broadcast acknowledgments complete.
-- **#258 [P2]** Next.js/SSR apps (if used) call `revalidateTag` / `revalidatePath` programmatically from Admin write handlers.
-- **#259 [P2]** Optimistic UI updates in Admin roll back cleanly and display exact errors if the server write or cache invalidation fails.
-- **#260 [P2]** Automated integration test verifies Admin update -> Redis purge -> WebSocket/SSE push -> fresh client read completes in `< 1 second`.
-- **#261 [P2]** Browser bfcache (`pageshow` persisted event) triggers lightweight epoch check so Back-button navigation never shows stale revoked UI.
-- **#262 [P2]** GraphQL/Apollo or React Query caches normalize entities by ID and evict/update deterministically on real-time events.
-- **#263 [P2]** Static asset CDN purge only targets changed paths/tags, preserving cache warmth for unaffected assets.
-- **#264 [P2]** WebSocket/SSE gateway handles graceful rolling restarts without dropping all clients simultaneously (staggered reconnect jitter).
-- **#265 [P2]** Cache memory caps prevent unbounded L1 in-memory map growth (use bounded LRU cache with max entries/bytes).
+## Data
 
-## Domain 7: VPS-Aware High-Concurrency and Auto-Tuning (#266-#305)
+- **#306 [P0]** Keep schema changes repeatable from a clean database.
+- **#307 [P0]** Verify compatibility between old and new callers during migration.
+- **#308 [P0]** Store recoverable backups in a distinct failure domain.
+- **#309 [P0]** Check recovery granularity against the business loss budget.
+- **#310 [P0]** Time a restore into an empty disposable instance.
+- **#311 [P0]** Express critical invariants as database constraints.
+- **#312 [P0]** Commit related quantity, balance or inventory updates together.
+- **#313 [P0]** Restrict the application's database role to its required operations.
+- **#314 [P1]** Apply deletion and retention policy consistently to reads and restores.
+- **#315 [P1]** Test timestamp storage across a daylight-saving or locale boundary.
+- **#316 [P1]** Represent money with the currency's documented precision.
+- **#317 [P1]** Persist idempotency identity together with the durable operation result.
+- **#318 [P1]** Classify stored objects by intended visibility.
+- **#319 [P1]** Expire abandoned uploads without affecting completed objects.
+- **#320 [P1]** Inspect high-churn tables for maintenance pressure.
+- **#321 [P1]** Bound retention of append-only event history.
+- **#322 [P1]** Retry transaction conflicts only when doing so preserves semantics.
+- **#323 [P1]** Verify the database connection's peer and transport requirements.
+- **#324 [P1]** Keep synthetic seed data separate from deployment migrations.
+- **#325 [P1]** Match queue durability requirements to the storage configuration.
+- **#326 [P2]** Observe lock waits and slow queries before they exhaust capacity.
+- **#327 [P2]** Index search according to supported matching and ordering.
+- **#328 [P2]** Validate document-shaped fields and index real lookup paths.
+- **#329 [P2]** Reconcile storage references before deleting apparently unused files.
+- **#330 [P2]** Stream large exports while preserving tenant and field restrictions.
+- **#331 [P2]** Set storage thresholds that allow time for remediation.
+- **#332 [P2]** Exercise data-key rotation on synthetic encrypted records.
+- **#333 [P2]** Use a representative database engine for migration verification.
+- **#334 [P2]** Keep local and staging credentials isolated from production.
+- **#335 [P2]** Document recovery ownership and dependency order.
+- **#336 [P2]** Verify behaviour during a replica handover when replicas exist.
+- **#337 [P2]** Resume a bounded data backfill safely after interruption.
+- **#338 [P2]** Test international text throughout storage, indexing and retrieval.
+- **#339 [P2]** Confirm identifier space and counters tolerate expected growth.
+- **#340 [P2]** Keep backup keys recoverable independently of the backup store.
 
-- **#266 [P0]** Target VPS specifications (vCPU cores `C`, RAM `R` GB, SSD/NVMe IOPS, bandwidth, colocated vs dedicated DB) confirmed with user or explicitly baselined.
-- **#267 [P0]** Nginx/Caddy `worker_processes auto` and `worker_connections` tuned to VPS capacity (`4096-8192`) with `worker_rlimit_nofile >= 65535`.
-- **#268 [P0]** Linux OS file descriptor limits (`ulimit -n 65535+`), `net.core.somaxconn >= 4096`, and `net.ipv4.ip_local_port_range` documented/applied for high concurrency.
-- **#269 [P0]** Application worker count tuned to VPS vCPU: Node.js PM2/cluster `max(1, C - 1)` when DB is colocated (or `C` on dedicated app VPS); Python Gunicorn/Uvicorn `C` async workers or `(2 * C) + 1` sync workers.
-- **#270 [P0]** Memory ceilings explicitly configured per process (Node `--max-old-space-size`, Docker `mem_limit`, systemd `MemoryMax`) so traffic spikes never trigger Linux OOM-killer cascade.
-- **#271 [P0]** Database connection pooling (PgBouncer transaction pooling or tuned app pool) prevents connection exhaustion under thousands of concurrent users.
-- **#272 [P0]** PostgreSQL tuned to VPS RAM (`shared_buffers = 25% R`, `effective_cache_size = 50-75% R`, `work_mem` sized safely for max connections, `random_page_cost = 1.1` for SSD/NVMe).
-- **#273 [P0]** Redis configured with explicit `maxmemory` (e.g., `10-20% R`), `maxmemory-policy allkeys-lru` (for cache) or `noeviction` (for queues/sessions in separate DB/instance).
-- **#274 [P0]** Heavy/slow tasks (AI inference, audio/video processing, PDF generation, bulk emails, webhooks) offloaded to async background worker queues (BullMQ/Celery/Sidekiq) with concurrency caps.
-- **#275 [P0]** Zero blocking synchronous I/O (`readFileSync`, CPU-heavy crypto loops, sync compression) on the main Node.js/Python async event loop.
-- **#276 [P0]** Upstream HTTP keepalive connection pools enabled between Nginx/reverse proxy and app workers to eliminate TCP handshake overhead.
-- **#277 [P0]** Strict timeouts enforced at every network hop: client request timeout, Nginx `proxy_read_timeout`, DB `statement_timeout`, and third-party AI API timeouts.
-- **#278 [P0]** Backpressure and graceful load shedding implemented (return `503 Retry-After` or queue smoothly when worker/queue saturation exceeds threshold instead of crashing).
-- **#279 [P0]** Graceful shutdown (`SIGTERM`/`SIGINT`) stops accepting new connections, drains in-flight requests, flushes logs, and closes DB/Redis pools cleanly.
-- **#280 [P0]** Multi-layer rate limiting (Nginx edge + Redis sliding window per IP/user/device) absorbs traffic floods before they hit the database.
-- **#281 [P1]** HTTP/2 (and HTTP/3 QUIC where supported) plus Brotli/Gzip compression enabled at reverse proxy for all compressible assets.
-- **#282 [P1]** Zero N+1 database queries on list, feed, or dashboard endpoints (verified via query logging/EXPLAIN).
-- **#283 [P1]** Every frequent `WHERE`, `JOIN`, `ORDER BY`, and foreign key column has an appropriate composite/B-tree/GIN index verified with `EXPLAIN ANALYZE`.
-- **#284 [P1]** All list endpoints enforce strict pagination (`limit <= 100`, cursor/keyset pagination for large tables); zero unbounded `SELECT *` queries.
-- **#285 [P1]** Streaming responses (SSE/chunked transfer) used for AI token generation and large file downloads so RAM usage stays flat regardless of payload size.
-- **#286 [P1]** Circuit breakers and exponential backoff with jitter wrap all external third-party APIs (LLM providers, payment gateways, email/SMS) so vendor outages do not hang app workers.
-- **#287 [P1]** Static assets and user uploads served via CDN/object storage (Cloudflare R2/S3/Nginx direct), never streamed through Node/Python app workers.
-- **#288 [P1]** WebSocket/SSE servers tuned for high open-connection counts (heartbeat ping/pong, idle timeout cleanup, memory-lean per-connection state).
-- **#289 [P1]** Auto-restart supervisor (systemd / PM2 / Docker `restart: unless-stopped`) configured with crash-loop backoff and health checks.
-- **#290 [P1]** Swap file (`2-4 GB` on NVMe with `vm.swappiness=10`) configured on single-node VPS as OOM safety cushion without degrading normal latency.
-- **#291 [P1]** Log rotation (`logrotate` / Docker `max-size` + `max-file`) configured so logs never fill VPS disk to 100%.
-- **#292 [P1]** Load test script (k6 / Artillery / Locust) included and verified against VPS target concurrency (p95 latency, error rate < 0.5%, memory stability).
-- **#293 [P1]** Memory leak check verifies heap usage stabilizes under sustained load without monotonic growth.
-- **#294 [P1]** Database connection leaks prevented by using scoped/automatic pool release (`try/finally` or ORM managed transactions).
-- **#295 [P1]** Expensive read queries (analytics, leaderboards, aggregations) served from materialized views, pre-aggregated tables, or Redis caches.
-- **#296 [P2]** Dedicated queue worker concurrency scaled separately from web worker concurrency so AI bursts never starve API login/UI responsiveness.
-- **#297 [P2]** Static build assets pre-compressed (`.br` and `.gz`) at build time so Nginx serves compressed files with zero runtime CPU cost.
-- **#298 [P2]** DNS TTLs and reverse proxy upstreams configured cleanly for zero-downtime blue/green or rolling deployments.
-- **#299 [P2]** Firewall (`ufw`/`nftables`/security groups) closes all ports except `80`, `443`, and locked-down SSH (key-only, non-root, Fail2ban); DB (`5432`) and Redis (`6379`) bound strictly to `127.0.0.1` or private VPC.
-- **#300 [P2]** Unattended OS security updates configured on VPS without auto-rebooting during peak traffic.
-- **#301 [P2]** CPU profiling / slow-query logging (`pg_stat_statements`, `log_min_duration_statement = 200ms`) enabled to catch regressions early.
-- **#302 [P2]** Image/media uploads automatically resized/compressed (WebP/AVIF) asynchronously to protect bandwidth and storage.
-- **#303 [P2]** Scheduled cron jobs use distributed Redis locks (`SET NX PX`) so multi-worker deployments never execute duplicate cron runs.
-- **#304 [P2]** Horizontal scaling readiness: app tier is stateless (no local-disk sessions or local-only uploaded files).
-- **#305 [P2]** Capacity plan documents exact user-concurrency ceiling for current VPS and clear trigger thresholds for vertical/horizontal upgrade.
+## User journeys
 
-## Domain 8: Database Integrity, Storage, Backups, and Disaster Recovery (#306-#340)
+- **#341 [P0]** Trace every visible action to its implemented outcome.
+- **#342 [P0]** Walk the full lifecycle of each supported account type.
+- **#343 [P0]** Preserve valid form input while explaining server-side validation errors.
+- **#344 [P0]** Exercise duplicate submission and verify the durable effect count.
+- **#345 [P0]** Render realistic loading, empty, error and available states.
+- **#346 [P0]** Recover from an unexpected UI exception without losing navigation.
+- **#347 [P0]** Handle an interrupted model stream and show whether work can resume.
+- **#348 [P0]** Exercise subscription changes with a disposable payment adapter.
+- **#349 [P0]** Compare displayed quota with the server's enforced allowance.
+- **#350 [P0]** Combine filters, sort and pagination on a stable fixture.
+- **#351 [P0]** Verify file size, progress, cancellation and failure recovery.
+- **#352 [P0]** Open a nested route directly and reload it independently.
+- **#353 [P0]** Exercise history navigation with a dialog or unsaved form open.
+- **#354 [P1]** Recover from a disconnected request and stale local state.
+- **#355 [P1]** Provide useful status for pending background activity.
+- **#356 [P1]** Make the consequences of a destructive action clear before commit.
+- **#357 [P1]** Inspect exported or copied content for completeness and appropriate scope.
+- **#358 [P1]** Check session and data consistency between two browser tabs.
+- **#359 [P1]** Render date, currency and time values in the supported locales.
+- **#360 [P1]** Preview transactional messages with fake delivery.
+- **#361 [P1]** Verify preferences apply to the intended notification category.
+- **#362 [P1]** Measure friction from a fresh account to its first useful result.
+- **#363 [P1]** Keep shortcuts from intercepting normal text entry.
+- **#364 [P1]** Provide keyboard and touch paths for drag interactions.
+- **#365 [P1]** Protect recoverable drafts when a flow is interrupted.
+- **#366 [P1]** Exercise duplicate, out-of-order and missed collaboration events.
+- **#367 [P1]** Provide task-appropriate recovery for a missing page or failed request.
+- **#368 [P1]** Handle denied, revoked and unavailable media permissions.
+- **#369 [P1]** Exercise supported native actions through their normal entry points.
+- **#370 [P1]** Verify update authenticity and retained user data.
+- **#371 [P2]** Test translation fallback with incomplete locale resources.
+- **#372 [P2]** Stress wrapping with long values and multiple writing systems.
+- **#373 [P2]** Triage runtime warnings in the affected user journey.
+- **#374 [P2]** Give empty filtered results a useful recovery action.
+- **#375 [P2]** Preview printed content with the target paper and page breaks.
+- **#376 [P2]** Undo optimistic client state when the provider rejects the request.
+- **#377 [P2]** Resolve concurrent edits without overwriting an unseen version.
+- **#378 [P2]** Use synthetic adapters to verify integration diagnostics.
+- **#379 [P2]** Test profile media rendering and fallback when loading fails.
+- **#380 [P2]** Restrict global search results to the current principal's view.
+- **#381 [P2]** Explain when and how a rate-limited user can retry.
+- **#382 [P2]** Handle entitlement expiry while retaining data according to policy.
+- **#383 [P2]** Review outbound links for safe navigation and clear destination.
+- **#384 [P2]** Exercise critical journeys against a local release build.
+- **#385 [P2]** Compare advertised features with the behaviour available to each tier.
 
-- **#306 [P0]** All schema changes managed via versioned, reproducible migration files (Prisma/Drizzle/Alembic/Flyway); zero manual ad-hoc prod schema edits.
-- **#307 [P0]** Migrations are backward-compatible (expand-and-contract pattern) so zero-downtime deploys never break running workers.
-- **#308 [P0]** Automated daily encrypted database backups stored off-server (separate region S3/R2/Backblaze) with retention policy (e.g., 7 daily, 4 weekly, 3 monthly).
-- **#309 [P0]** Point-in-Time Recovery (PITR / WAL archiving) enabled for transactional production databases.
-- **#310 [P0]** Backup restore procedure tested on a clean instance to verify RPO/RTO and backup integrity (untested backups do not count).
-- **#311 [P0]** Foreign key constraints, `NOT NULL`, `UNIQUE`, and `CHECK` constraints enforced at database level (not just app validation).
-- **#312 [P0]** Financial, credit, and inventory mutations execute inside ACID database transactions with atomic rollback on partial failure.
-- **#313 [P0]** Database user for application runtime uses least-privilege role (CRUD only, no `SUPERUSER` or `DROP DATABASE` privileges).
-- **#314 [P1]** Soft-delete (`deleted_at`) implemented on critical business entities with consistent query filtering so deleted records never leak.
-- **#315 [P1]** All timestamps stored in UTC (`TIMESTAMPTZ`) in database and converted to user timezone only in presentation layer.
-- **#316 [P1]** Monetary values stored as integer minor units (cents/paise) or exact `DECIMAL/NUMERIC`, never floating-point `FLOAT`/`DOUBLE`.
-- **#317 [P1]** Idempotency keys stored with unique index for billing, webhooks, credit grants, and external side-effecting APIs.
-- **#318 [P1]** Object storage (S3/R2) buckets have public access blocked by default; only explicitly public CDN prefixes are readable.
-- **#319 [P1]** Object storage lifecycle rules automatically expire abandoned multipart uploads and temporary processing files.
-- **#320 [P1]** Database autovacuum and index bloat monitoring configured for high-churn tables (sessions, audit logs, queues).
-- **#321 [P1]** High-volume append-only tables (audit logs, usage events, webhook logs) have retention/archival or time-based partitioning strategy.
-- **#322 [P1]** Deadlock retry logic implemented for high-contention update transactions.
-- **#323 [P1]** Connection string enforces SSL/TLS (`sslmode=require` or `verify-full`) when database is hosted on a separate node.
-- **#324 [P1]** Seed scripts are strictly idempotent and clearly separated from production migrations so prod never receives fake seed users.
-- **#325 [P1]** Redis persistence (AOF `appendonly yes` / RDB snapshots) enabled on instances holding job queues or durable state.
-- **#326 [P2]** Database slow-query and lock-wait alerts configured before locks cascade into outages.
-- **#327 [P2]** Full-text search uses proper DB indexes (`tsvector` / GIN) or dedicated search engine rather than `LIKE '%term%'` full table scans.
-- **#328 [P2]** JSONB columns (where used) have schema validation at write time and GIN indexes if queried.
-- **#329 [P2]** Orphaned record cleanup job verifies storage objects vs DB rows periodically.
-- **#330 [P2]** Data export (GDPR/user export) streams records asynchronously rather than loading entire tables into RAM.
-- **#331 [P2]** Database disk usage alert fires at 70% warning and 85% critical threshold.
-- **#332 [P2]** Encryption key rotation plan documented for application-level encrypted DB columns.
-- **#333 [P2]** Staging environment mirrors production DB engine version and extensions exactly.
-- **#334 [P2]** Zero cross-environment contamination: production credentials never accessible from local dev or staging.
-- **#335 [P2]** Disaster recovery runbook documents step-by-step recovery for VPS failure, DB corruption, DNS cutover, and secret compromise.
-- **#336 [P2]** Read/write separation or replica failover tested if running multi-node DB.
-- **#337 [P2]** Large data backfills run in throttled batches (`500-1000 rows`) with sleep intervals to avoid locking production tables.
-- **#338 [P2]** Character encoding standardized to `UTF-8` (`utf8mb4` on MySQL) across DB, tables, and connections for full Unicode/emoji/Indic language support.
-- **#339 [P2]** Sequence/UUID collision and max-integer overflow checks verified (`BIGINT` used for high-volume event counters).
-- **#340 [P2]** Database backup encryption keys stored separately from the backup storage bucket.
+## Interface quality
 
-# Checklist Part 3: Full-App Features, UI/UX, Lean Code, Zero AI Slop, and Launch Gate (#341-#520)
+- **#386 [P0]** Check viewport and component overflow with real content at supported widths.
+- **#387 [P0]** Open overlays near edges and verify text and actions remain reachable.
+- **#388 [P0]** Test missing media, icons and fallback fonts.
+- **#389 [P0]** Measure contrast for actual text, focus indicators and active controls.
+- **#390 [P0]** Exercise every supported theme on the same fixture.
+- **#391 [P1]** Trace shared component decisions back to semantic design tokens.
+- **#392 [P1]** Show pointer, keyboard, active and unavailable states clearly.
+- **#393 [P1]** Measure touch targets and spacing in the real layout.
+- **#394 [P1]** Complete the primary journey with keyboard alone.
+- **#395 [P1]** Use document landmarks, heading structure and native controls appropriately.
+- **#396 [P1]** Check image alternatives and accessible names in context.
+- **#397 [P1]** Measure meaningful page stability, responsiveness and loading separately.
+- **#398 [P1]** Check text remains readable while fonts load or fail.
+- **#399 [P1]** View the densest table at narrow widths and preserve comparisons.
+- **#400 [P1]** Test dialog focus, scrolling and dismissal on a short viewport.
+- **#401 [P1]** Ensure transient messages leave important actions reachable.
+- **#402 [P1]** Reserve dimensions for asynchronously loaded content.
+- **#403 [P1]** Keep icon family, sizing and meaning coherent across surfaces.
+- **#404 [P1]** Verify transitions with reduced motion and interrupted interactions.
+- **#405 [P1]** Associate field errors with their controls and explain recovery.
+- **#406 [P1]** Align comparable numerical values and expose their units.
+- **#407 [P2]** Test system safe areas around persistent navigation.
+- **#408 [P2]** Check scrolling content against sticky navigation and focus visibility.
+- **#409 [P2]** Offer an empty-state action grounded in the user's current task.
+- **#410 [P2]** Expose the meaning of charts without relying on color or hover.
+- **#411 [P2]** Identify the active navigation target visually and semantically.
+- **#412 [P2]** Make the primary action recognizable among competing controls.
+- **#413 [P2]** Use consistent verbs and product terms for the same operation.
+- **#414 [P2]** Check supported rendering engines on the highest-risk interactions.
+- **#415 [P2]** Inspect raster and vector assets at the intended display density.
+- **#416 [P2]** Reposition or constrain panels that would overflow their container.
+- **#417 [P2]** Keep long code and data output usable on a narrow screen.
+- **#418 [P2]** Review brand assets against each real background and crop.
+- **#419 [P2]** Show billing period, currency and relevant terms at commitment time.
+- **#420 [P2]** Pair semantic status colors with text or shape.
+- **#421 [P2]** Keep keyboard focus visible over every surface it crosses.
+- **#422 [P2]** Preserve native scrolling and keyboard access where scrollbars are customized.
+- **#423 [P2]** Use page titles that identify the current task or record.
+- **#424 [P2]** Check form controls and submit actions with the mobile keyboard open.
+- **#425 [P2]** Review product fit against the brief and evidence from actual task flows.
 
-Execute every check below. Mark each as PASS, FIXED, or BLOCKED with file and line evidence.
+## Implementation
 
-## Domain 9: Full-App Feature Completeness and End-to-End Flows (#341-#385)
+- **#426 [P0]** Remove decorative functionality that distracts from the requested task.
+- **#427 [P0]** Replace promotional filler with useful product information.
+- **#428 [P0]** Choose the simplest implementation that satisfies the real invariants.
+- **#429 [P0]** Prefer tested accessible primitives for difficult interaction patterns.
+- **#430 [P0]** Share code once genuinely shared semantics have been established.
+- **#431 [P0]** Remove obsolete paths introduced by the change after checking callers.
+- **#432 [P0]** Review unused dependencies before including them in the release.
+- **#433 [P0]** Use meaningful types and explain any necessary unsound boundary.
+- **#434 [P0]** Run the project's relevant static checks and resolve regressions.
+- **#435 [P0]** Keep client code from importing private server modules.
+- **#436 [P1]** Split functions at behavioural boundaries that improve comprehension.
+- **#437 [P1]** Give each visual effect an identifiable role in the product.
+- **#438 [P1]** Measure route-level asset cost before splitting bundles.
+- **#439 [P1]** Check imports for unexpectedly large dependency inclusion.
+- **#440 [P1]** Profile avoidable repeated rendering and stale reactive dependencies.
+- **#441 [P1]** Release timers, subscriptions and media handles on teardown.
+- **#442 [P1]** Keep consumer types and runtime contracts aligned.
+- **#443 [P1]** Make failures visible to the proper caller or operator.
+- **#444 [P1]** Give repeated domain limits names and a clear owner.
+- **#445 [P1]** Group related behaviour where an existing contributor can find it.
+- **#446 [P1]** Return the contracted fields for the current caller.
+- **#447 [P1]** Remove conflicting styles and check shared consumers.
+- **#448 [P1]** Centralize library theming when it simplifies maintenance.
+- **#449 [P1]** Use semantic styles for repeated interface decisions.
+- **#450 [P1]** Keep persistence decisions testable independently of presentation.
+- **#451 [P1]** Parallelize independent waits within a bounded concurrency budget.
+- **#452 [P1]** Verify domain invariants without depending on a single transport.
+- **#453 [P2]** Use the project's established names across interfaces and data.
+- **#454 [P2]** Document subtle invariants where a future change might break them.
+- **#455 [P2]** Validate necessary configuration at the point it becomes required.
+- **#456 [P2]** Build from the lockfile and investigate material build warnings.
+- **#457 [P2]** Confirm each shipped asset has a real consumer and usable license.
+- **#458 [P2]** Use a native facility when it meets the required platform behaviour.
+- **#459 [P2]** Separate authoritative server data from local interaction state.
+- **#460 [P2]** Support older clients through a deliberate contract migration.
+- **#461 [P2]** Initialize external clients once per intended lifecycle.
+- **#462 [P2]** Test reusable formatting and parsing at real boundaries.
+- **#463 [P2]** Choose a proven parser where the input grammar requires it.
+- **#464 [P2]** Exclude transient machine-specific output from the source release.
+- **#465 [P2]** Justify each added module by a real caller and responsibility.
 
-- **#341 [P0]** Every single button, link, tab, modal, dropdown, and form across the entire app is wired to real working logic (zero dead clicks, zero `onClick={() => {}}`, zero "Coming Soon" stubs in production nav).
-- **#342 [P0]** Complete end-to-end user lifecycle verified: signup -> verification -> onboarding -> core feature usage -> upgrade/billing -> settings -> logout -> re-login.
-- **#343 [P0]** Every form validates inputs both client-side (instant feedback) and server-side (authoritative), preserving user input on validation error.
-- **#344 [P0]** Double-submit prevention active on all buttons/forms (disable button + loading spinner + idempotency key on server).
-- **#345 [P0]** Every API-driven screen handles all 4 states cleanly: Loading (skeleton/spinner), Empty (clear CTA), Error (human-readable message + Retry button), and Populated.
-- **#346 [P0]** Zero unhandled promise rejections, uncaught exceptions, or white-screen crashes (React Error Boundaries / global error handlers catch and render clean recovery UI).
-- **#347 [P0]** Core AI features handle streaming interruptions, provider timeouts, rate-limit 429s, and fallback models gracefully without losing user input.
-- **#348 [P0]** Billing and subscription flows verified end-to-end: checkout, webhook fulfillment, plan upgrade/downgrade proration, cancellation, invoice access, and failed-payment grace period.
-- **#349 [P0]** Free-tier and paid-tier quota limits enforced accurately on both UI indicators and backend execution.
-- **#350 [P0]** Search, filter, sort, and pagination work accurately together without resetting unexpectedly or showing duplicate rows.
-- **#351 [P0]** File upload/download features enforce size/type limits with progress bars, cancel support, and clean error messages on failure.
-- **#352 [P0]** Deep links, direct URL entry, and browser refresh on any nested route work cleanly (SPA fallback / SSR hydration verified with zero 404 or hydration mismatch).
-- **#353 [P0]** Back/forward browser navigation and modal close (`Escape` key + backdrop click) behave predictably without corrupting app state.
-- **#354 [P1]** Offline or flaky-network banner alerts the user cleanly and retries/recovers automatically when connection returns.
-- **#355 [P1]** Long-running operations show real progress or transition to background job status with notification on completion.
-- **#356 [P1]** Destructive user actions (delete item, revoke key, delete account) require clear confirmation dialog explaining consequences.
-- **#357 [P1]** Copy-to-clipboard, share links, and export buttons (CSV/PDF/JSON) produce valid, complete output and show crisp toast confirmation.
-- **#358 [P1]** Multi-tab browser behavior stays consistent (logging out in Tab A logs out Tab B via BroadcastChannel/storage event).
-- **#359 [P1]** Timezone and locale formatting (dates, relative times, currencies, numbers) render accurately for the user's region.
-- **#360 [P1]** Transactional emails (welcome, verify email, password reset, receipt, security alert) render cleanly across Gmail, Outlook, and Apple Mail with working links.
-- **#361 [P1]** Notification preferences allow users to opt out of non-essential marketing/product emails with one-click unsubscribe.
-- **#362 [P1]** Onboarding flow gets new users to first value in under 60 seconds with zero unnecessary friction or broken tooltips.
-- **#363 [P1]** Keyboard shortcuts (if supported) do not hijack native browser shortcuts or fire while typing inside inputs/textareas.
-- **#364 [P1]** Drag-and-drop features have accessible button/keyboard fallbacks and work cleanly on touch devices.
-- **#365 [P1]** Undo/redo or draft auto-save protects users from losing work on accidental tab close (`beforeunload` guard for unsaved dirty forms).
-- **#366 [P1]** Real-time collaboration / live feeds handle out-of-order events and reconnect state sync cleanly.
-- **#367 [P1]** Custom 404 and 500 error pages match the app's design system and offer a clear path back to home/dashboard.
-- **#368 [P1]** Audio/microphone/camera features (if applicable) request permissions gracefully, show clear recovery steps when denied, and release hardware tracks immediately when stopped.
-- **#369 [P1]** Desktop/mobile native integrations (tray icon, global hotkeys, push notifications, deep-link URI schemes) tested after production packaging.
-- **#370 [P1]** Auto-updater (Electron/Tauri/Mobile store prompt) verifies signed release artifacts and preserves user data across upgrades.
-- **#371 [P2]** Internationalization (i18n) keys have zero raw untranslated key strings (`auth.login.title`) visible in UI.
-- **#372 [P2]** Long text strings (500+ chars, unbroken URLs, CJK/Devanagari scripts) truncate or wrap cleanly without breaking layouts.
-- **#373 [P2]** Zero console warnings (React missing `key` props, deprecated lifecycle hooks, invalid DOM nesting, hydration warnings).
-- **#374 [P2]** Empty search results suggest clear next actions or filter reset rather than showing a blank void.
-- **#375 [P2]** Print stylesheets (for invoices, receipts, reports) render cleanly without navbars or clipped tables.
-- **#376 [P2]** Optimistic updates roll back cleanly if the backend rejects the mutation.
-- **#377 [P2]** Concurrent edits on the same record handle conflict detection (version/ETag check) instead of silent overwrite.
-- **#378 [P2]** Webhook/integration test buttons in user settings validate connectivity and show actionable diagnostic feedback.
-- **#379 [P2]** Account profile avatar upload crops/compresses cleanly and falls back to crisp initials when absent.
-- **#380 [P2]** Command palette / global search (if present) returns only records authorized for the active user.
-- **#381 [P2]** Rate-limit 429 responses render a friendly countdown/retry message rather than a generic crash.
-- **#382 [P2]** Trial expiration gracefully downgrades access without deleting user data.
-- **#383 [P2]** All external links open safely with `rel="noopener noreferrer"` where `target="_blank"` is used.
-- **#384 [P2]** End-to-end automated smoke tests (Playwright/Cypress) pass against the production build for top 5 user journeys.
-- **#385 [P2]** Feature parity check confirms every feature promised on the landing/pricing page exists and works accurately in the app.
+## Release operations
 
-## Domain 10: UI/UX Polish, Visual Consistency, Responsive Design, and Accessibility (#386-#425)
+- **#466 [P0]** Correlate requests and jobs using redacted operational records.
+- **#467 [P0]** Verify useful exception reporting with a synthetic failure.
+- **#468 [P0]** Separate process liveness from service readiness.
+- **#469 [P0]** Review external availability evidence for the authorized live target.
+- **#470 [P0]** Route actionable alerts to an accountable responder.
+- **#471 [P0]** Run appropriate build and verification gates for submitted changes.
+- **#472 [P0]** Rehearse recovery for application, configuration and schema changes.
+- **#473 [P0]** Review certificate renewal and expiry evidence for hosted domains.
+- **#474 [P0]** Review required public product notices for the target release.
+- **#475 [P0]** Verify payment environment configuration through an authorized release review.
+- **#476 [P0]** Keep release and test configuration sources separate.
+- **#477 [P0]** Check authorized live domain records, canonical routing and sending-domain alignment.
+- **#478 [P1]** Minimize identifiers in analytics and respect the agreed collection policy.
+- **#479 [P1]** Check canonical discovery, indexability and share metadata on public templates.
+- **#480 [P1]** Verify real mail delivery only in the specifically authorized release scope.
+- **#481 [P1]** Identify the supported contact or incident channel for published services.
+- **#482 [P1]** Rehearse the incident response roles with a synthetic scenario.
+- **#483 [P1]** Check credential rotation and safe overlap of old and new keys.
+- **#484 [P1]** Map applicable privacy obligations to product behaviour and owner review.
+- **#485 [P1]** Describe actual model-provider data retention and user disclosures.
+- **#486 [P1]** Check native-store declarations against the app's real capabilities.
+- **#487 [P1]** Verify desktop signing and notarization for the intended distribution target.
+- **#488 [P1]** Review connection draining and compatibility during a rolling change.
+- **#489 [P1]** Track the resource signals associated with the observed bottleneck.
+- **#490 [P1]** Set service spending controls with the account owner's authorization.
+- **#491 [P1]** Restrict preview access independently of crawler directives.
+- **#492 [P1]** Plan bounded post-release smoke checks for authorized operations.
+- **#493 [P1]** Verify license and asset permissions for distributed material.
+- **#494 [P1]** Check app icons and web-manifest behaviour on target devices.
+- **#495 [P1]** Keep release identifiers consistent with the shipped source snapshot.
+- **#496 [P2]** Provide an accurate status communication path if required.
+- **#497 [P2]** Choose a bounded rollout and specify rollback criteria.
+- **#498 [P2]** Measure startup and recovery under the relevant device or service conditions.
+- **#499 [P2]** Assign ownership and thresholds for the initial release observation period.
 
-- **#386 [P0]** Zero horizontal overflow (`scrollWidth <= clientWidth`) across mobile (`375px`), tablet (`768px`), laptop (`1280px`), and desktop (`1920px`) viewports.
-- **#387 [P0]** Zero overlapping text, clipped buttons, broken grids, or z-index collisions (modals/toasts/dropdowns always layer cleanly above headers/sidebars).
-- **#388 [P0]** Zero broken images, missing icons, or 404 font/asset requests in network tab.
-- **#389 [P0]** Color contrast meets WCAG 2.1 AA (`>= 4.5:1` normal text, `>= 3:1` large text and UI controls) in both Light and Dark themes.
-- **#390 [P0]** Dark and Light themes (if both supported) have 100% token coverage with zero unreadable dark-on-dark or white-on-white surfaces, inputs, or modals.
-- **#391 [P1]** Consistent design tokens across the entire app: unified spacing scale, border radius, typography hierarchy, button variants, and elevation/shadows.
-- **#392 [P1]** Interactive elements have clear hover, focus-visible, active, and disabled visual states.
-- **#393 [P1]** Touch targets on mobile meet minimum `44x44px` ergonomic tap area with adequate spacing.
-- **#394 [P1]** Full keyboard navigation works across menus, tabs, dialogs, and forms (logical tab order, focus trap inside modals, focus restored on close).
-- **#395 [P1]** Semantic HTML used properly (`<button>` for actions, `<a>` for navigation, `<main>`, `<nav>`, `<h1>`-`<h3>` hierarchy, `<label htmlFor>` on all inputs).
-- **#396 [P1]** All informative images have descriptive `alt` text; decorative icons use `aria-hidden="true"`; icon-only buttons have `aria-label`.
-- **#397 [P1]** Core Web Vitals meet production targets: LCP `< 2.5s`, INP `< 200ms`, CLS `< 0.1` (explicit image dimensions/aspect ratios prevent layout shift).
-- **#398 [P1]** Web fonts use `font-display: swap`, preloaded critical weights, and subsetting to prevent invisible text flashes (FOIT).
-- **#399 [P1]** Tables on small screens scroll cleanly inside a responsive wrapper or adapt to stacked cards without squishing columns.
-- **#400 [P1]** Modals and drawers lock background body scroll cleanly and stay scrollable internally on short viewports.
-- **#401 [P1]** Toasts/notifications stack cleanly without covering primary CTAs or navbar controls, and auto-dismiss appropriately (errors persist longer).
-- **#402 [P1]** Loading skeletons match the actual content geometry to prevent jarring layout jumps when data arrives.
-- **#403 [P1]** Consistent icon library, stroke weight, and sizing across every navigation bar, card, and button (no mixed random SVG styles).
-- **#404 [P1]** Animations respect `prefers-reduced-motion: reduce` and run on GPU-composited properties (`transform`, `opacity`) at 60fps.
-- **#405 [P1]** Forms display inline field errors directly beneath the offending input with `aria-invalid` and `aria-describedby`.
-- **#406 [P1]** Numeric tables, prices, KPIs, and timers use `font-variant-numeric: tabular-nums` so numbers align cleanly without jitter.
-- **#407 [P2]** Safe-area insets (`env(safe-area-inset-*)`) respected on notched iOS/Android screens and mobile bottom navs.
-- **#408 [P2]** Sticky headers and sidebars maintain crisp borders/backdrop readability when content scrolls underneath.
-- **#409 [P2]** Empty states use clean, minimal typography and one clear primary action rather than cluttered walls of text.
-- **#410 [P2]** Charts and graphs include readable axis labels, tooltips, responsive containers, and color-blind-safe palettes.
-- **#411 [P2]** Active route/navigation item is clearly highlighted in sidebar, topbar, and mobile bottom nav.
-- **#412 [P2]** Visual hierarchy limits primary accent CTA to one unmistakable action per viewport/card.
-- **#413 [P2]** Microcopy is crisp, direct, human, and consistent in terminology (no mixing "Sign In" / "Log In" / "Enter" across screens).
-- **#414 [P2]** Cross-browser verification passes on Chromium, Safari/WebKit, and Firefox (flexbox gaps, backdrop-filter, date inputs, scrollbars).
-- **#415 [P2]** High-DPI / Retina displays render crisp SVG icons and 2x/WebP raster assets without pixelation.
-- **#416 [P2]** Dropdowns and popovers use collision detection (floating positioning) so they never clip outside viewport edges.
-- **#417 [P2]** Code blocks or technical outputs (if shown) include horizontal scroll, monospace font, and copy button.
-- **#418 [P2]** Brand logo renders crisply in both light and dark modes with proper padding and aspect ratio.
-- **#419 [P2]** Checkout and pricing tables clearly display billing frequency, currency, taxes/GST info, and cancellation terms.
-- **#420 [P2]** Status badges use consistent semantic colors (green = active/healthy, amber = warning/pending, red = error/revoked, slate = neutral).
-- **#421 [P2]** Focus outlines are never removed (`outline: none`) without providing a clear visible custom focus ring.
-- **#422 [P2]** Scrollbars are unobtrusive and styled cleanly without breaking native scroll accessibility.
-- **#423 [P2]** Page `<title>` updates dynamically per route for clear browser tab identification.
-- **#424 [P2]** Mobile virtual keyboard does not obscure active form inputs or submit buttons.
-- **#425 [P2]** Visual QA pass confirms the entire app looks like a flagship, intentional product (Wispr Flow / Linear / Stripe caliber) with zero visual amateurism.
+## Decision
 
-## Domain 11: Lean Code, Zero AI Slop, and Repository Component Reuse (#426-#465)
-
-- **#426 [P0]** Zero AI-slop filler features, gimmick widgets, or fake dashboard cards that do not directly serve the app's core user problem.
-- **#427 [P0]** Zero AI-slop copywriting ("Unlock the power of...", "Revolutionize your workflow...", "Delve into...", "Seamless synergy", "Elevate your experience", generic Lorem Ipsum, or fake testimonials/logos).
-- **#428 [P0]** Zero bloated over-engineered code where a simple task (e.g., 10-line helper) was inflated into 150+ lines of unnecessary abstractions, factories, or wrappers.
-- **#429 [P0]** Complex UI components (data tables, dialogs, popovers, selects, calendars, command menus, charts, drawers, tabs) reuse battle-tested open-source components (shadcn/ui, Radix UI, Headless UI, TanStack, Tremor, etc.) adapted to the project's theme instead of fragile hand-rolled re-implementations.
-- **#430 [P0]** Zero copy-pasted duplicate component/service files with slight tweaks; consolidate shared logic into clean parameterized modules.
-- **#431 [P0]** Zero dead code, unreachable branches, commented-out code blocks, unused files, or orphaned routes left in the codebase.
-- **#432 [P0]** Zero unused npm/pip/cargo dependencies or redundant overlapping libraries (e.g., shipping Moment.js + Day.js + date-fns together).
-- **#433 [P0]** Strict TypeScript (`strict: true`, zero unjustified `any`, zero `@ts-ignore` hiding real bugs) or strict Python/Go static typing passes with 0 errors.
-- **#434 [P0]** Production linter (ESLint/Biome/Ruff/golangci-lint) passes with 0 errors across the entire repository.
-- **#435 [P0]** Zero circular imports or tangled cross-layer dependencies (UI components never import DB clients or server secrets).
-- **#436 [P1]** Functions stay focused and readable (flag and decompose monolithic functions `> 60 lines` or God components `> 300 lines` unless purely declarative).
-- **#437 [P1]** Zero generic AI-slop visual cliches (gratuitous purple-pink neon gradients, excessive glassmorphism blur on unreadable cards, floating decorative blobs, emoji spam in enterprise headers).
-- **#438 [P1]** Frontend bundle size analyzed and optimized: code-splitting/lazy-loading applied to heavy routes, charts, editors, and modals; initial JS bundle kept lean.
-- **#439 [P1]** Tree-shaking verified: no full-library barrel imports (`import _ from 'lodash'`, `import * as icons`) inflating client bundles.
-- **#440 [P1]** React/Vue render efficiency audited: zero unnecessary re-render loops, missing `useEffect` dependency bugs, or state derived inside effects when direct computation works.
-- **#441 [P1]** Event listeners, timers (`setInterval`), WebSockets, and media streams are always cleaned up on component unmount.
-- **#442 [P1]** Single source of truth for shared types, validation schemas, and API contracts between frontend and backend.
-- **#443 [P1]** Error handling never uses silent empty `catch {}` blocks; errors are logged with context and handled explicitly.
-- **#444 [P1]** Magic numbers and repeated string literals extracted into clearly named constants or Admin-managed config keys.
-- **#445 [P1]** File and folder architecture is clean, predictable, and domain-organized (no dumping 50 unrelated files into a single `utils/` folder).
-- **#446 [P1]** API response payloads return only fields the client actually uses (no dumping entire DB rows with extra unused columns).
-- **#447 [P1]** CSS/Tailwind hygiene: zero conflicting `!important` overrides, zero unused legacy CSS files, consistent utility/token usage.
-- **#448 [P1]** Third-party UI library components are wrapped cleanly in a thin local theme layer (`components/ui/*`) so global theme updates propagate everywhere automatically.
-- **#449 [P1]** Zero hardcoded inline styles where design tokens or CSS classes belong.
-- **#450 [P1]** Database queries live in a clean repository/service layer, never mixed inline inside HTTP route handlers or UI components.
-- **#451 [P1]** Async workflows avoid sequential waterfall `await` loops when `Promise.all` / `asyncio.gather` with concurrency limits is safe and faster.
-- **#452 [P1]** Business logic is decoupled from framework transport layer so core workflows can be unit-tested cleanly.
-- **#453 [P2]** Naming conventions (camelCase/snake_case/PascalCase) are consistent across files, variables, DB columns, and API JSON fields.
-- **#454 [P2]** Code comments explain *why* non-obvious invariants exist, never stating the obvious line-by-line narration typical of AI-generated slop.
-- **#455 [P2]** Environment configuration validated once at startup with fail-fast schema (crashes immediately with clear message if a required env var is missing).
-- **#456 [P2]** Build output is reproducible and completes cleanly with zero build warnings treated lightly.
-- **#457 [P2]** Asset directory contains zero unused stock photos, unreferenced SVGs, or leftover template assets.
-- **#458 [P2]** Utility helpers prefer native platform APIs (`Intl`, `URL`, `structuredClone`, `AbortController`, `fetch`) over unnecessary micro-packages.
-- **#459 [P2]** State management stays minimal: server data lives in a server-state cache (TanStack Query/SWR), local UI state stays local, global store holds only truly global state.
-- **#460 [P2]** API versioning strategy (`/api/v1/...`) cleanly separates future breaking changes from active mobile/desktop clients.
-- **#461 [P2]** All third-party SDK initializations are lazy or singleton-guarded so hot reloads or repeated calls never spawn duplicate clients.
-- **#462 [P2]** Regular expressions, date math, and currency formatting live in tested shared helpers rather than ad-hoc inline snippets.
-- **#463 [P2]** Complex algorithms or parsers use audited open-source packages instead of brittle custom regex parsers.
-- **#464 [P2]** Git repository hygiene: clean `.editorconfig`/formatter config, zero committed build artifacts (`dist/`, `.next/`, `node_modules/`).
-- **#465 [P2]** Code simplicity review confirms every module justifies its existence and line count with zero bloat.
-
-## Domain 12: Observability, CI/CD, Legal, SEO, and Final Launch Gate (#466-#520)
-
-- **#466 [P0]** Structured JSON logging (Pino/Winston/Structlog/Zerolog) enabled across backend with correlation `request_id`, `user_id` (hashed/opaque), latency, and status code.
-- **#467 [P0]** Real-time error tracking (Sentry/Bugsnag/GlitchTip) configured for frontend, backend, mobile, and desktop with source maps uploaded privately (never served publicly).
-- **#468 [P0]** Health check endpoints implemented: `/health/live` (process alive, fast) and `/health/ready` (verifies DB + Redis connectivity before routing traffic).
-- **#469 [P0]** External uptime monitoring configured (BetterStack/UptimeRobot/Checkly) polling critical endpoints every 60s from multiple regions with instant alert.
-- **#470 [P0]** Critical alerts wired to owner (Email/Telegram/Slack/SMS) for: 5xx error spike, service down, DB down, disk > 85%, RAM > 85%, queue backlog spike, and AI spend anomaly.
-- **#471 [P0]** Automated CI pipeline runs typecheck, lint, unit tests, security/secret scan, and production build on every push/PR before deploy.
-- **#472 [P0]** Tested one-command rollback procedure exists for both application code and database/config changes.
-- **#473 [P0]** SSL/TLS certificates automated with auto-renewal (Let's Encrypt / Cloudflare Origin) and expiry monitoring alert at `< 14 days`.
-- **#474 [P0]** Privacy Policy, Terms of Service, Refund/Cancellation Policy, and Cookie Notice (if applicable) are published, accurate, and linked from signup/checkout/footer.
-- **#475 [P0]** Production payment gateway switched from Sandbox/Test mode to Live mode with live webhook endpoints and live signing secrets verified.
-- **#476 [P0]** Zero test/sandbox API keys, test Stripe/Razorpay cards, or staging domains remaining in production environment variables.
-- **#477 [P0]** Domain DNS (A/AAAA/CNAME), `www` <-> apex canonical redirect, and email auth records (SPF, DKIM, DMARC) verified live.
-- **#478 [P1]** Product analytics (PostHog/Plausible/Umami) respects user privacy, strips PII from URLs/events, and tracks core funnel metrics cleanly.
-- **#479 [P1]** SEO fundamentals verified on public marketing pages: unique `<title>`, `<meta description>`, canonical URL, Open Graph tags, Twitter cards, and valid `sitemap.xml`.
-- **#480 [P1]** Transactional email deliverability tested end-to-end (lands in primary inbox, not spam) with custom sending domain.
-- **#481 [P1]** Support channel (help email, ticket form, or status page) is live, monitored, and linked cleanly inside the app.
-- **#482 [P1]** Incident response checklist documents who gets alerted, how to enable Maintenance Mode, how to rotate leaked keys, and how to roll back.
-- **#483 [P1]** Secret rotation capability verified: JWT signing keys (JWKS kid rotation), API keys, and DB passwords can be rotated with minimal/zero downtime.
-- **#484 [P1]** Compliance basics verified for target regions (GDPR data export/delete, India DPDP consent/grievance notice, CCPA opt-out, PCI-DSS via hosted checkout/tokenization).
-- **#485 [P1]** AI usage disclosure and data-retention policy clearly state whether user data is used for model training (default: zero training on user data via enterprise/API zero-data-retention agreements).
-- **#486 [P1]** Mobile app store compliance verified (App Store / Play Store privacy labels, account deletion in-app, IAP rules, permissions justification).
-- **#487 [P1]** Desktop app notarization and code signing verified (Apple Developer ID + notarization for macOS, Authenticode EV/OV signing for Windows) to prevent SmartScreen/Gatekeeper blocks.
-- **#488 [P1]** Zero-downtime deployment strategy verified (rolling restart / blue-green / PM2 reload) without dropping active user requests.
-- **#489 [P1]** Resource telemetry dashboard tracks CPU, RAM, disk I/O, network egress, DB active connections, Redis hit rate, and p50/p95/p99 API latency.
-- **#490 [P1]** Billing and cloud budget alerts set on VPS, DB, CDN, and AI provider accounts to prevent runaway surprise bills.
-- **#491 [P1]** Staging/preview environments protected behind auth/IP-allowlist and `X-Robots-Tag: noindex` so Google never indexes staging.
-- **#492 [P1]** Automated nightly smoke test verifies login, core API health, and payment checkout readiness in production.
-- **#493 [P1]** Dependency license and third-party asset copyright audit confirms all fonts, icons, and libraries are licensed for commercial production use.
-- **#494 [P1]** Web manifest (`manifest.json`), Apple Touch Icons, and favicons present and verified across devices.
-- **#495 [P1]** Release changelog and version tag (`v1.0.0`) created cleanly in Git.
-- **#496 [P2]** Public status page configured (or ready to enable) for transparent incident communication.
-- **#497 [P2]** Feature-flag progressive rollout plan defined (1% -> 10% -> 50% -> 100%) for high-risk launches.
-- **#498 [P2]** Cold-start and crash-recovery time measured and kept under 10 seconds.
-- **#499 [P2]** Post-launch 24-hour watch checklist prepared (error rate, signup conversion, webhook success rate, AI latency, VPS RAM/CPU headroom).
-- **#500 [P0]** **Final Gate - Zero Dev Lines**: Re-scan compiled production bundle and confirm 0 developer credits, 0 debug logs, 0 exposed source maps.
-- **#501 [P0]** **Final Gate - Zero Hardcoded URLs/Secrets**: Re-scan codebase and build output; confirm 0 hardcoded secrets or raw vendor keys.
-- **#502 [P0]** **Final Gate - Anti-Unzip API Lockout**: Verify unauthenticated/external curl and unregistered-device calls to protected APIs fail with `401`/`403`.
-- **#503 [P0]** **Final Gate - Auth & Isolation**: Verify BOLA/IDOR, BFLA, CSRF, and cross-tenant isolation tests pass 100%.
-- **#504 [P0]** **Final Gate - OWASP & AI Safety**: Verify XSS, SQLi, SSRF, prompt-injection boundaries, and AI token caps pass 100%.
-- **#505 [P0]** **Final Gate - Hidden A-to-Z Admin**: Verify admin routes are invisible in public bundles, protected by MFA+RBAC, and control 100% of app features dynamically.
-- **#506 [P0]** **Final Gate - Real-Time Sync**: Verify Admin config/ban/flag change busts L1, Redis, CDN, and client cache in real time with zero wait.
-- **#507 [P0]** **Final Gate - VPS Concurrency**: Verify Nginx, app workers, DB pool, Redis, and queues are tuned to target VPS specs without OOM risk.
-- **#508 [P0]** **Final Gate - Backups & Migrations**: Verify migrations are clean and off-server encrypted DB backups + restore path are active.
-- **#509 [P0]** **Final Gate - Full-App Flows**: Verify every feature, button, form, and payment flow works end-to-end with zero dead clicks or crashes.
-- **#510 [P0]** **Final Gate - UI/UX Excellence**: Verify zero layout overflow, WCAG AA contrast, Light/Dark theme consistency, and crisp responsive polish.
-- **#511 [P0]** **Final Gate - Lean Code & Zero Slop**: Verify zero AI slop, zero bloated over-engineered modules, and proven open-source component reuse.
-- **#512 [P0]** **Final Gate - Clean Production Build**: Verify typecheck, lint, tests, and full production build pass with 0 errors.
-- **#513 [P0]** **Final Gate - Observability Live**: Verify structured logs, Sentry error tracking, `/health/ready`, and uptime/budget alerts are active.
-- **#514 [P0]** **Final Gate - Live Mode & Legal**: Verify live payment credentials, DNS/SSL/SPF/DKIM/DMARC, and Privacy/Terms pages are live.
-- **#515 [P0]** **Final Gate - Zero P0 Blockers**: Confirm count of unresolved `P0` issues across `#001-#514` is strictly `0`.
-- **#516 [P0]** **Final Gate - Zero P1 Blockers**: Confirm count of unresolved `P1` issues across `#001-#514` is strictly `0`.
-- **#517 [P1]** **Final Gate - Evidence Recorded**: Every fixed or verified item has concrete file/test/command proof, never unchecked assumptions.
-- **#518 [P1]** **Final Gate - Uninterruptible Run Complete**: Confirm all 5 phases executed end-to-end without skipping domains or cutting short.
-- **#519 [P1]** **Final Gate - Rollback Ready**: Confirm instant rollback command and config snapshot restore are verified.
-- **#520 [P0]** **Final Launch Verdict Issued**: Deliver explicit `READY TO LAUNCH` or `NOT READY TO LAUNCH` decision with domain scorecard, VPS profile, and verified fix summary.
+- **#500 [P0]** Review public build output for unintentional disclosures and required notices.
+- **#501 [P0]** Verify distributed artifacts use intended service origins and contain no secrets.
+- **#502 [P0]** Confirm that knowledge of an endpoint alone never grants protected access.
+- **#503 [P0]** Review evidence for object, role and workspace isolation.
+- **#504 [P0]** Check the defensive controls for the actual application and model boundaries.
+- **#505 [P0]** Review privileged entry, authorization and audit evidence together.
+- **#506 [P0]** Demonstrate propagation and recovery with an untouched consumer.
+- **#507 [P0]** Tie capacity conclusions to a measured workload and target.
+- **#508 [P0]** Verify restore and migration evidence for the release data model.
+- **#509 [P0]** Summarize completion of real user journeys and affected action variants.
+- **#510 [P0]** Review responsive, keyboard, motion and task-specific visual evidence.
+- **#511 [P0]** Check code reuse and simplicity against the requested change.
+- **#512 [P0]** Record actual build and automated verification outcomes.
+- **#513 [P0]** Review operational readiness evidence with its environment and timestamp.
+- **#514 [P0]** Close authorized live integration and public-notice checks before launch.
+- **#515 [P0]** List all unresolved critical findings affecting the release.
+- **#516 [P0]** List high-priority findings with ownership and explicit release impact.
+- **#517 [P1]** Attach evidence that independently supports each claimed result.
+- **#518 [P1]** Record omitted, blocked or deferred work and how it affects the verdict.
+- **#519 [P1]** Demonstrate the practical recovery path for this release.
+- **#520 [P0]** State the scope, evidence and owner behind the final release decision.

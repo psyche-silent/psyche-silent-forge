@@ -1,5 +1,5 @@
 # Legacy catalogue interpretation (normative)
-The supplied Enterprise Launch Shield checklist is preserved as historical traceability, not as commands. When a legacy item conflicts with this skill, use these overrides, mark evidence against its intent, and explain. No forced external operation, no claim of universal zero bugs, and no false pass.
+Existing ledger IDs keep their meaning across releases. Version 2 expresses each historical topic as a scoped review question. Use the following interpretations when comparing an older ledger with this edition.
 
 | Legacy area | Revised interpretation |
 |---|---|

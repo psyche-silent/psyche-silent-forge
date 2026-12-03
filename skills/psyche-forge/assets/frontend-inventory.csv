@@ -1,2 +1,15 @@
-route,role,theme,state,action_id,control,handler_source,network_operation,classification,expected_ui,expected_server_effect,evidence,status
-/projects,owner,light,loaded,EXAMPLE_EDIT,Edit project,src/example.ts:1,updateProject,proposed,updated project,one committed update,synthetic example,NOT_RUN
+route,role,theme,state,action_id,control,handler_source,network_operation,classification,disposition,expected_ui,expected_server_effect,evidence,status
+/index.html,anonymous,default,first-load,open-board,initial load,board.js:136,listProjects,observed,server,"list, empty state or sign-in",read within visibility scope,fixture source; expectations proposed,NOT_RUN
+/index.html,anonymous,default,loaded,refresh-board,Refresh projects,board.js:133,listProjects,observed,server,refresh or recover,read within visibility scope,fixture source; expectations proposed,NOT_RUN
+/index.html,member,default,first-load,open-board,initial load,board.js:136,listProjects,observed,server,"list, empty state or sign-in",read within visibility scope,fixture source; expectations proposed,NOT_RUN
+/index.html,member,default,loaded,refresh-board,Refresh projects,board.js:133,listProjects,observed,server,refresh or recover,read within visibility scope,fixture source; expectations proposed,NOT_RUN
+/index.html,expired,default,first-load,open-board,initial load,board.js:136,listProjects,observed,server,"list, empty state or sign-in",read within visibility scope,fixture source; expectations proposed,NOT_RUN
+/index.html,expired,default,loaded,refresh-board,Refresh projects,board.js:133,listProjects,observed,server,refresh or recover,read within visibility scope,fixture source; expectations proposed,NOT_RUN
+/index.html,anonymous,default,password,continue-sign-in,Continue,board.js:92,startSession,observed,server,session or mailbox hint or error,session or test delivery where permitted,fixture source; expectations proposed,NOT_RUN
+/index.html,anonymous,default,link,continue-sign-in,Continue,board.js:92,startSession,observed,server,session or mailbox hint or error,session or test delivery where permitted,fixture source; expectations proposed,NOT_RUN
+/index.html,member,default,session-established,after-sign-in,automatic reload,board.js:95,listProjects,observed,server,show member board,read member list,fixture source; expectations proposed,NOT_RUN
+/index.html,owner,default,loaded,begin-edit,Edit,board.js:71,,observed,local,show current name and focus input,none,fixture source; expectations proposed,NOT_RUN
+/index.html,owner,default,editing,save-name,Save name,board.js:113,updateProject,observed,server,reload or preserve draft,one conditional update on success,fixture source; expectations proposed,NOT_RUN
+/index.html,owner,default,saved,after-save,automatic reload,board.js:117,listProjects,observed,server,canonical name,read member list,fixture source; expectations proposed,NOT_RUN
+/index.html,former-owner,default,access-changed,after-access-change,automatic reload,board.js:120,listProjects,observed,server,hide inaccessible editor,read current scope,fixture source; expectations proposed,NOT_RUN
+/index.html,owner,default,editing,cancel-edit,Cancel edit,board.js:134,,observed,local,hide editor without saving,none,fixture source; expectations proposed,NOT_RUN

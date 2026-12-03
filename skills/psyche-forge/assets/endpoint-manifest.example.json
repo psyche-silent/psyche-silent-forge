@@ -1,12 +1,377 @@
 {
   "operations": [
     {
+      "id": "listProjects",
+      "method": "GET",
+      "path": "/v1/projects",
+      "source": "board.js:50",
+      "consumers": [
+        "open-board",
+        "refresh-board",
+        "after-sign-in",
+        "after-save",
+        "after-access-change"
+      ],
+      "policy": "Anonymous sees public summaries. Active member sees permitted projects. Expired presented session requires reauthentication.",
+      "dimensions": [
+        {
+          "name": "principal",
+          "values": [
+            "anonymous",
+            "member",
+            "expired"
+          ],
+          "baseline": "anonymous"
+        },
+        {
+          "name": "resultSet",
+          "values": [
+            "some",
+            "empty"
+          ],
+          "baseline": "some"
+        }
+      ],
+      "oracle": "A successful read never changes state. The member representation is private to that principal.",
+      "outcomes": [
+        {
+          "when": {
+            "principal": [
+              "expired"
+            ]
+          },
+          "expected": {
+            "result": "401",
+            "response": "session-required",
+            "effect": "No write or project data.",
+            "ui": "Clear stale rows and prompt sign-in."
+          }
+        },
+        {
+          "when": {
+            "resultSet": [
+              "empty"
+            ]
+          },
+          "expected": {
+            "result": "200",
+            "response": "items is an empty array",
+            "effect": "No write.",
+            "ui": "Show empty list."
+          }
+        },
+        {
+          "when": {
+            "principal": [
+              "anonymous"
+            ]
+          },
+          "expected": {
+            "result": "200",
+            "response": "public entries with id and displayName only",
+            "effect": "No write.",
+            "ui": "List without editing."
+          }
+        },
+        {
+          "when": {},
+          "expected": {
+            "result": "200",
+            "response": "permitted entries; editable entries include version and canEdit",
+            "effect": "No write.",
+            "ui": "Offer edit only where permitted."
+          }
+        }
+      ],
+      "example_origin": "synthetic frontend fixture",
+      "required_variants": [
+        {
+          "action": "open-board",
+          "role": "anonymous",
+          "state": "first-load"
+        },
+        {
+          "action": "refresh-board",
+          "role": "anonymous",
+          "state": "loaded"
+        },
+        {
+          "action": "open-board",
+          "role": "member",
+          "state": "first-load"
+        },
+        {
+          "action": "refresh-board",
+          "role": "member",
+          "state": "loaded"
+        },
+        {
+          "action": "open-board",
+          "role": "expired",
+          "state": "first-load"
+        },
+        {
+          "action": "refresh-board",
+          "role": "expired",
+          "state": "loaded"
+        },
+        {
+          "action": "after-sign-in",
+          "role": "member",
+          "state": "session-established"
+        },
+        {
+          "action": "after-save",
+          "role": "owner",
+          "state": "saved"
+        },
+        {
+          "action": "after-access-change",
+          "role": "former-owner",
+          "state": "access-changed"
+        }
+      ]
+    },
+    {
+      "id": "startSession",
+      "method": "POST",
+      "path": "/v1/session",
+      "source": "board.js:92",
+      "consumers": [
+        "continue-sign-in"
+      ],
+      "policy": "Same-origin submission. Password and link request are separate JSON shapes. Handle an existing valid session without switching identity.",
+      "dimensions": [
+        {
+          "name": "session",
+          "values": [
+            "none",
+            "active"
+          ],
+          "baseline": "none"
+        },
+        {
+          "name": "shape",
+          "values": [
+            "password",
+            "link",
+            "unsupported",
+            "mixed",
+            "missing-email",
+            "malformed"
+          ],
+          "baseline": "password"
+        },
+        {
+          "name": "account",
+          "values": [
+            "eligible",
+            "unknown",
+            "credential-mismatch",
+            "unread"
+          ],
+          "baseline": "eligible"
+        },
+        {
+          "name": "quota",
+          "values": [
+            "available",
+            "limited"
+          ],
+          "baseline": "available"
+        }
+      ],
+      "oracle": "Check quota, envelope and active session first. Link requests conceal account existence. Run the link adapter with a disposable in-memory mailbox.",
+      "outcomes": [
+        {
+          "when": {
+            "quota": [
+              "limited"
+            ]
+          },
+          "expected": {
+            "result": "429",
+            "response": "retry-later",
+            "effect": "No new session or queued link.",
+            "ui": "Allow retry after the indicated delay."
+          }
+        },
+        {
+          "when": {
+            "shape": [
+              "malformed"
+            ]
+          },
+          "expected": {
+            "result": "400",
+            "response": "invalid-json",
+            "effect": "No side effects.",
+            "ui": "Display sign-in feedback."
+          }
+        },
+        {
+          "when": {
+            "shape": [
+              "unsupported",
+              "mixed",
+              "missing-email"
+            ]
+          },
+          "expected": {
+            "result": "422",
+            "response": "invalid-form",
+            "effect": "No side effects.",
+            "ui": "Display sign-in feedback."
+          }
+        },
+        {
+          "when": {
+            "session": [
+              "active"
+            ]
+          },
+          "expected": {
+            "result": "200",
+            "response": "current-session",
+            "effect": "Preserve identity. No second session or email.",
+            "ui": "Reload member board."
+          }
+        },
+        {
+          "when": {
+            "shape": [
+              "link"
+            ],
+            "account": [
+              "unknown"
+            ]
+          },
+          "expected": {
+            "result": "202",
+            "response": "generic link acknowledgement",
+            "effect": "No delivery or new session.",
+            "ui": "Show the same mailbox hint."
+          }
+        },
+        {
+          "when": {
+            "shape": [
+              "link"
+            ]
+          },
+          "expected": {
+            "result": "202",
+            "response": "generic link acknowledgement",
+            "effect": "Queue one local test link for an eligible address. No session yet.",
+            "ui": "Show mailbox hint."
+          }
+        },
+        {
+          "when": {
+            "account": [
+              "unknown",
+              "credential-mismatch"
+            ]
+          },
+          "expected": {
+            "result": "401",
+            "response": "generic sign-in failure",
+            "effect": "No new session or delivery.",
+            "ui": "Show generic error."
+          }
+        },
+        {
+          "when": {},
+          "expected": {
+            "result": "200",
+            "response": "signed-in session summary",
+            "effect": "Rotate session and set cookie.",
+            "ui": "Reload member board."
+          }
+        }
+      ],
+      "example_origin": "synthetic frontend fixture",
+      "high_risk": [
+        {
+          "session": "none",
+          "shape": "link",
+          "account": "unknown",
+          "quota": "available"
+        },
+        {
+          "session": "active",
+          "shape": "password",
+          "account": "credential-mismatch",
+          "quota": "available"
+        },
+        {
+          "session": "none",
+          "shape": "password",
+          "account": "eligible",
+          "quota": "limited"
+        }
+      ],
+      "required_variants": [
+        {
+          "action": "continue-sign-in",
+          "role": "anonymous",
+          "state": "password"
+        },
+        {
+          "action": "continue-sign-in",
+          "role": "anonymous",
+          "state": "link"
+        }
+      ],
+      "exclude": [
+        {
+          "when": {
+            "shape": [
+              "link"
+            ],
+            "account": [
+              "credential-mismatch"
+            ]
+          },
+          "reason": "A link request has no password to compare."
+        },
+        {
+          "when": {
+            "shape": [
+              "malformed",
+              "mixed",
+              "unsupported",
+              "missing-email"
+            ],
+            "account": [
+              "eligible",
+              "unknown",
+              "credential-mismatch"
+            ]
+          },
+          "reason": "Malformed or rejected input does not resolve an account."
+        },
+        {
+          "when": {
+            "shape": [
+              "password",
+              "link"
+            ],
+            "account": [
+              "unread"
+            ]
+          },
+          "reason": "For supported shapes the fixture identifies the target account class, even when quota rejects the request."
+        }
+      ]
+    },
+    {
       "id": "updateProject",
       "method": "PATCH",
       "path": "/v1/projects/{id}",
-      "source": "synthetic example; proposed",
+      "source": "board.js:113",
       "consumers": [
-        "project-edit-form"
+        "save-name"
       ],
       "policy": "active project owner in same tenant; version precondition",
       "dimensions": [
@@ -31,7 +396,8 @@
             "wrong-type",
             "length-1",
             "length-80",
-            "length-81"
+            "length-81",
+            "unparsed"
           ],
           "baseline": "valid"
         },
@@ -39,7 +405,10 @@
           "name": "version",
           "values": [
             "current",
-            "stale"
+            "stale",
+            "missing",
+            "wrong-type",
+            "unparsed"
           ],
           "baseline": "current"
         },
@@ -66,6 +435,193 @@
           "displayName": "valid",
           "version": "stale",
           "body": "valid"
+        },
+        {
+          "principal": "owner",
+          "body": "malformed",
+          "displayName": "unparsed",
+          "version": "unparsed"
+        },
+        {
+          "principal": "owner",
+          "body": "valid",
+          "displayName": "valid",
+          "version": "missing"
+        }
+      ],
+      "outcomes": [
+        {
+          "when": {
+            "principal": [
+              "anonymous",
+              "expired"
+            ]
+          },
+          "expected": {
+            "result": "401",
+            "response": "session-required",
+            "effect": "No project update.",
+            "ui": "Return to sign-in."
+          }
+        },
+        {
+          "when": {
+            "principal": [
+              "other-owner",
+              "cross-tenant"
+            ]
+          },
+          "expected": {
+            "result": "404",
+            "response": "unavailable",
+            "effect": "No update or ownership disclosure.",
+            "ui": "Refresh scope and hide editor."
+          }
+        },
+        {
+          "when": {
+            "body": [
+              "malformed"
+            ]
+          },
+          "expected": {
+            "result": "400",
+            "response": "invalid-json",
+            "effect": "No update.",
+            "ui": "Display validation feedback."
+          }
+        },
+        {
+          "when": {
+            "body": [
+              "unknown-field"
+            ]
+          },
+          "expected": {
+            "result": "422",
+            "response": "unknown-field",
+            "effect": "No update.",
+            "ui": "Display validation feedback."
+          }
+        },
+        {
+          "when": {
+            "displayName": [
+              "omitted",
+              "null",
+              "empty",
+              "wrong-type",
+              "length-81"
+            ]
+          },
+          "expected": {
+            "result": "422",
+            "response": "invalid-name",
+            "effect": "No update.",
+            "ui": "Show name validation feedback."
+          }
+        },
+        {
+          "when": {
+            "version": [
+              "missing",
+              "wrong-type"
+            ]
+          },
+          "expected": {
+            "result": "422",
+            "response": "invalid-version",
+            "effect": "No update.",
+            "ui": "Display form error."
+          }
+        },
+        {
+          "when": {
+            "version": [
+              "stale"
+            ]
+          },
+          "expected": {
+            "result": "409",
+            "response": "version-conflict",
+            "effect": "Keep committed name and version.",
+            "ui": "Keep draft and offer refresh."
+          }
+        },
+        {
+          "when": {},
+          "expected": {
+            "result": "200",
+            "response": "updated project with advanced version",
+            "effect": "One conditional update.",
+            "ui": "Reload canonical name."
+          }
+        }
+      ],
+      "example_origin": "synthetic frontend fixture",
+      "exclude": [
+        {
+          "when": {
+            "body": [
+              "malformed"
+            ],
+            "displayName": [
+              "valid",
+              "omitted",
+              "null",
+              "empty",
+              "wrong-type",
+              "length-1",
+              "length-80",
+              "length-81"
+            ]
+          },
+          "reason": "Malformed bytes cannot expose a parsed field."
+        },
+        {
+          "when": {
+            "body": [
+              "malformed"
+            ],
+            "version": [
+              "current",
+              "stale",
+              "missing",
+              "wrong-type"
+            ]
+          },
+          "reason": "Malformed bytes have no parsed version."
+        },
+        {
+          "when": {
+            "body": [
+              "valid",
+              "unknown-field"
+            ],
+            "displayName": [
+              "unparsed"
+            ]
+          },
+          "reason": "Parsed bodies have a field partition, including omitted."
+        },
+        {
+          "when": {
+            "body": [
+              "valid",
+              "unknown-field"
+            ],
+            "version": [
+              "unparsed"
+            ]
+          },
+          "reason": "Parsed bodies have a version partition, including missing."
+        }
+      ],
+      "required_variants": [
+        {
+          "action": "save-name",
+          "role": "owner",
+          "state": "editing"
         }
       ]
     }

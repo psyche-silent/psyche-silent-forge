@@ -43,7 +43,7 @@ class ForgeTests(unittest.TestCase):
         data=self.fixture(); data['controls'][0]['severity']='P9'
         with self.assertRaises(ValueError): forge.gate(data)
     def test_local_deferral(self):
-        data=self.fixture('LOCAL'); data['controls'][0].update(status='DEFERRED',reason='test',next_action='review',release_only=True)
+        data=self.fixture('LOCAL'); next(c for c in data['controls'] if c['id']=='L477').update(status='DEFERRED',reason='test',next_action='review',release_only=True)
         self.assertEqual(forge.gate(data)['verdict'],'LOCAL_COMPLETE_WITH_DEFERRALS')
         data['mode']='RELEASE_REVIEW'; self.assertTrue(forge.gate(data)['blocked'])
     def test_release_p2_acceptance(self):

@@ -18,3 +18,18 @@ Select stack based on repo and deployment constraints. Start with contract + tes
 
 ## Phase E: verify coverage
 Build request scenarios using 05; test policies directly against local server and run browser E2E using synthetic identities. Assert HTTP/status/schema, data effect or no effect, audit and UI result. Verify server access independent of frontend guard. For every action, prove its operation or local-only behaviour, and every endpoint maps to consumers or documented internal caller. Repeat all affected variants (role, theme, platform, route, refresh and offline where applicable). Report gaps in a coverage table: total screens/actions/operations, mapped, tested, unresolved and excluded with reasons. Never claim complete solely from route count, generated types or a green UI screenshot.
+
+## From screens to an implementable backlog
+
+| Evidence encountered | Follow it to | Decision |
+|---|---|---|
+| Route or deep link with parameter | Loader, router guard, 404 branch, URL decoding, direct reload | Document what can be seen before login, after logout and on a pasted URL. |
+| SDK or typed client call | Wrapper, request construction, token/cookie handling, returned projection | Share one contract across components only when policy, schema and side effects agree. |
+| Dialog, form wizard, filter, sort | All submit paths, Enter, cancel, defaults and retained draft | Separate disposable UI state from state that must survive a new tab or device. |
+| Mock array, local storage, optimistic cache | Every reader and writer, migration of old saved data, cache invalidation | Decide if persistence is server-owned, local-only, synchronised, or still unresolved. |
+| Upload, webhook, job or stream | Enqueue/commit boundary, status updates, disconnect, permission change | Map background callers even if the initiating button already has a contract. Include deduplication and status recovery. |
+| Existing API or partial provider | Current routes, migrations, serializers, published client types and tests | Reuse the existing endpoint where compatible. For a breaking response, support the old client through the migration. |
+
+Start with one visible end-to-end journey. Write a provider test using a real disposable database and the frontend's actual adapter. Move a single mock behind the adapter and verify both persisted success and rollback. Repeat for other branches. During cutover isolate old fixtures under test imports, check reload/deep link, and record how to revert the adapter without losing committed data.
+
+In the inventory record a separate row when one click causes several distinct operations. Use the same action ID for the same logical consumer. A handler calling the same operation twice for different reasons may need separate consumer IDs. A background task can have a named internal caller. Static discovery skips hidden directories, build output, dependencies and symlinks. It recognizes common code patterns, not the semantics of every framework. Availability of both source and a running UI should produce two independent discovery passes. Review unmatched leads and refer to the [worked example](20-worked-contract.md).
