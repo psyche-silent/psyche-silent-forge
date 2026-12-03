@@ -5,7 +5,6 @@ on:
 
 permissions:
   contents: write
-  workflows: write
 
 jobs:
   update:
@@ -31,7 +30,7 @@ jobs:
       - name: Replace repo contents with v2.0.0 and push one commit
         run: |
           set -euo pipefail
-          rsync -a --delete --exclude=.git /tmp/pkg/psyche-silent-forge/ ./
+          rsync -a --delete --exclude=.git --exclude=.github/workflows/ /tmp/pkg/psyche-silent-forge/ ./
           git status --porcelain
           git add -A
           git -c user.name="$GITHUB_ACTOR" -c user.email="$GITHUB_ACTOR_ID+$GITHUB_ACTOR@users.noreply.github.com" commit -m "Update to psyche-forge v2.0.0"
